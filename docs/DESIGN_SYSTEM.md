@@ -25,7 +25,9 @@ Vale sobre tudo o que está abaixo; as seções seguintes guardam o histórico d
 - Os tokens em `src/design/tokens.css` já têm esses valores (1.0-b2, parte 4a): superfícies `--surface-0…4`, texto
   `--text-1…3`, destaque `--accent` (oliva), raios zerados e `--shadow-2` dura.
 - **Exceções**: cores escolhidas pelo usuário (campanhas, fichas, cartas, livros) e os seletores de cor ficam como
-  estão; o **vermelho** continua indicando perigo e erro; o tema de **Natal** continua, desenhado em 8 bits.
+  estão; a **arte das peças de RPG** (cartas de personagem por tipo, cartas de item e habilidade, raridade) e a
+  aparência das **páginas do livro** (`page.css`, igual no PDF) também; o Planejador continua sempre escuro (tema
+  noir, agora com os tokens escuros do ADR-017); o **vermelho** continua indicando perigo e erro; o tema de **Natal** continua, desenhado em 8 bits.
 - **Cogito**: mascote e logo; olho em pixel art chapada com bracinhos e perninhas, desenhado em código. Animações em
   passos de pixel; com "reduzir movimento", param (o olhar continua seguindo o mouse).
 - **Tela Início**: constelação dos pilares em volta do Cogito; planetas em pixel art de 1 bit; o que não existe ainda
