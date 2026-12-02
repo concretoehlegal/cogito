@@ -1,19 +1,15 @@
 /*
- * Tela inicial em estilo terminal (ADR-017): preto, branco e suas variações, e verde-oliva como único destaque.
- * As cores ficam em variáveis --hub-* nesta tela até a paleta valer para o app inteiro (BACKLOG, 1.0-b2).
+ * Tela inicial em estilo terminal (ADR-017). As variáveis --hub-* são nomes locais para os tokens do Design System
+ * (src/design/tokens.css); só a faixa dos cartões tem cor própria.
  */
 .hub {
-  --hub-bg: #0a0a0a; --hub-panel: #0d0d0d; --hub-card: #0b0b0b;
-  --hub-ink: #f0f0f0; --hub-ink2: #a0a0a0; --hub-ink3: #5e5e5e;
-  --hub-line: #3a3a3a; --hub-dot: #2a2a2a; --hub-strip: #575757; --hub-shadow: #262626; --hub-olive: #a3ae5e;
-  --hub-font: 'IBM Plex Mono', 'Cascadia Mono', Consolas, monospace;
+  --hub-bg: var(--surface-0); --hub-panel: var(--surface-1); --hub-card: var(--surface-2);
+  --hub-ink: var(--text-1); --hub-ink2: var(--text-2); --hub-ink3: var(--text-3);
+  --hub-line: var(--line-2); --hub-dot: var(--line-1); --hub-strip: #575757; --hub-shadow: var(--shadow-hard); --hub-olive: var(--accent);
+  --hub-font: var(--font-ui);
   background: var(--hub-bg); color: var(--hub-ink); font: 13px/1.45 var(--hub-font);
 }
-:root[data-theme='light'] .hub {
-  --hub-bg: #ebe6d3; --hub-panel: #efeadb; --hub-card: #f4f0e3;
-  --hub-ink: #191915; --hub-ink2: #5c5848; --hub-ink3: #948e7a;
-  --hub-line: #b8b19b; --hub-dot: #c4bda6; --hub-strip: #8e8878; --hub-shadow: #cbc4ad; --hub-olive: #5f6b28;
-}
+:root[data-theme='light'] .hub { --hub-strip: #8e8878; }
 .hub .titlestrip { background: var(--hub-bg); border-bottom-color: var(--hub-line); }
 
 /* ── cabeçalho ── */
@@ -45,7 +41,7 @@
 .hub-crumb-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 26px; }
 .hub-btn.small { height: 26px; padding: 0 8px; }
 .hub-crumb { margin: 0; font: 600 14px/1.3 var(--hub-font); text-transform: uppercase; color: var(--hub-ink); letter-spacing: 0; }
-.hub-page { min-height: 0; overflow: auto; border: 1px dotted var(--hub-line); background: var(--hub-panel); font-family: var(--f-ui); }
+.hub-page { min-height: 0; overflow: auto; border: 1px dotted var(--hub-line); background: var(--hub-panel); }
 
 /* ── constelação ── */
 /* A constelação foi feita para caber: não rola (uma barra de rolagem mudaria o tamanho e as posições). Só a lista rola,

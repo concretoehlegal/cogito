@@ -19,7 +19,7 @@ passando) → **concluído** (testado, documentado e entregue). Atualize a cada 
 | Identidade (ADR-017): decisões e documentação | concluído | 1.0-b2; 2026-12-02; `DECISIONS.md`, `ROADMAP.md`, `MODULES.md`, `DESIGN_SYSTEM.md`, `MIGRATION.md` |
 | Mascote Cogito (componente animado, desenhado em código) | testado | 1.0-b2; `src/lib/cogito.ts` (6 testes de unidade) e `src/components/Cogito.tsx`; na Início e como logo (roteiro `inicio-constelacao`) |
 | Tela Início em constelação no lugar da tela inicial atual | testado | 1.0-b2; `src/components/Home.tsx`, `Constellation.tsx`, `home.css`, `src/lib/constellation.ts` (6 testes de unidade); roteiro `inicio-constelacao` (21 verificações); o app sempre abre na Início |
-| Paleta preto/branco/oliva e estilo terminal em todo o app | planejado | 1.0-b2; cores escolhidas pelo usuário e seletores de cor mantidos; vermelho de perigo mantido; RPG sem verde-limão |
+| Paleta preto/branco/oliva e estilo terminal em todo o app | em andamento | 1.0-b2; cores escolhidas pelo usuário e seletores de cor mantidos; vermelho de perigo mantido; RPG sem verde-limão. **4a testado**: tokens (paleta, IBM Plex Mono, cantos retos, sombra dura), botões base, verde-limão → oliva, barra lateral antiga removida. Faltam as cores escritas direto: 4b Escritor e diálogos (`app.css`, `page.css`), 4c Planejador e RPG (`planner.css`, `game.css`) |
 | Enfeites de Natal em 8 bits/terminal | planejado | 1.0-b2 (ADR-010) |
 | Ícone do aplicativo com o Cogito | planejado | 1.0-b2 |
 | Shell: barra superior com abas, lateral, painel direito, barra de status | planejado | 1.0-c |

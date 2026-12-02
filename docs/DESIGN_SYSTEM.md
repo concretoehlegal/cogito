@@ -17,10 +17,13 @@ Vale sobre tudo o que está abaixo; as seções seguintes guardam o histórico d
   | Painel / quadro | `#0d0d0d` | `#efeadb` |
   | Cartão | `#0b0b0b` | `#f4f0e3` |
   | Texto principal / secundário / apagado | `#f0f0f0` / `#a0a0a0` / `#5e5e5e` | `#191915` / `#5c5848` / `#948e7a` |
-  | Linha / pontos da grade / faixa / sombra | `#3a3a3a` / `#2a2a2a` / `#575757` / `#262626` | `#b8b19b` / `#c4bda6` / `#8e8878` / `#cbc4ad` |
+  | Linha discreta / forte (`--line-1` / `--line-2`) | `#2a2a2a` / `#3a3a3a` | `#cdc6af` / `#b2ab93` |
+  | Faixa dos cartões da Início / sombra dura (`--shadow-hard`) | `#575757` / `#262626` | `#8e8878` / `#cbc4ad` |
   | Destaque (oliva) | `#a3ae5e` | `#5f6b28` |
   | Cogito (oliva, igual nos dois temas) | `#7b8a3b` | `#7b8a3b` |
 
+- Os tokens em `src/design/tokens.css` já têm esses valores (1.0-b2, parte 4a): superfícies `--surface-0…4`, texto
+  `--text-1…3`, destaque `--accent` (oliva), raios zerados e `--shadow-2` dura.
 - **Exceções**: cores escolhidas pelo usuário (campanhas, fichas, cartas, livros) e os seletores de cor ficam como
   estão; o **vermelho** continua indicando perigo e erro; o tema de **Natal** continua, desenhado em 8 bits.
 - **Cogito**: mascote e logo; olho em pixel art chapada com bracinhos e perninhas, desenhado em código. Animações em

@@ -1,71 +1,60 @@
 /*
  * COGITO — tokens do Design System (fonte única de cores, tipografia, espaçamento, raios, sombras e movimento).
- * Neutros dominam; um único destaque (--accent), usado com moderação: seleção, foco e a ação principal.
- * Módulos com identidade própria (RPG, Suas Finanças) redefinem só os tokens de destaque no seu escopo
- * (ex.: :root[data-module='rpg']), nunca os neutros. Ver docs/DESIGN_SYSTEM.md.
+ * Identidade do ADR-017: estilo terminal minimalista; base em preto, branco e suas variações; um único destaque,
+ * verde-oliva (--accent), usado em seleção, foco e na ação principal; vermelho só para perigo e erro.
+ * Tema escuro sobre preto; tema claro sobre creme (variação de branco). Cantos retos e sombras duras, sem desfoque.
+ * As cores escolhidas pelo usuário (fichas, cartas, livros) não passam por aqui. Ver docs/DESIGN_SYSTEM.md.
  */
 :root {
   /* superfícies (escuro) */
-  --surface-0: #0e0e0f;      /* fundo da janela */
-  --surface-1: #141415;      /* barras e painéis */
-  --surface-2: #19191b;      /* cartões, menus, diálogos */
-  --surface-3: #212124;      /* itens dentro de cartões */
-  --surface-4: #2a2a2e;      /* selecionado, botões */
-  --surface-field: #111112;  /* campos rebaixados */
-  --surface-hover: rgba(255, 255, 255, .05);
+  --surface-0: #0a0a0a;      /* fundo da janela */
+  --surface-1: #0d0d0d;      /* barras, painéis e quadros */
+  --surface-2: #121212;      /* cartões, menus, diálogos */
+  --surface-3: #181818;      /* itens dentro de cartões */
+  --surface-4: #232323;      /* selecionado, botões */
+  --surface-field: #0b0b0b;  /* campos rebaixados */
+  --surface-hover: rgba(240, 240, 240, .06);
   /* linhas */
-  --line-1: #232326; --line-2: #36363b;
+  --line-1: #2a2a2a; --line-2: #3a3a3a;
   /* texto */
-  --text-1: #f2f2f3; --text-2: #a3a3a8; --text-3: #6f6f76;
-  /* destaque */
-  --accent: #8f98f5; --accent-hover: #a7aef8; --accent-ink: #0d0e1a;
-  --accent-soft: rgba(143, 152, 245, .14); --accent-glow: transparent;
-  /* preenchimento da ação principal (pode diferir do destaque de linhas e textos) */
+  --text-1: #f0f0f0; --text-2: #a0a0a0; --text-3: #5e5e5e;
+  /* destaque: verde-oliva */
+  --accent: #a3ae5e; --accent-hover: #b8c274; --accent-ink: #0a0a0a;
+  --accent-soft: rgba(163, 174, 94, .16); --accent-glow: transparent;
+  /* preenchimento da ação principal */
   --accent-fill: var(--accent); --accent-fill-hover: var(--accent-hover);
-  --focus-ring: rgba(143, 152, 245, .55);
-  /* estados */
-  --ok: #7cc79a; --warn: #e3c37e; --danger: #f08b8b;
-  --ok-soft: rgba(124, 199, 154, .12); --warn-soft: rgba(227, 195, 126, .12); --danger-soft: rgba(240, 139, 139, .12);
+  --focus-ring: rgba(163, 174, 94, .7);
+  /* estados: certo e atenção em oliva e branco; o vermelho fica só para perigo e erro */
+  --ok: #a3ae5e; --warn: #d6d6d6; --danger: #f08b8b;
+  --ok-soft: rgba(163, 174, 94, .14); --warn-soft: rgba(214, 214, 214, .1); --danger-soft: rgba(240, 139, 139, .12);
   /* espaçamento (4 px) */
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-8: 32px;
-  /* raios */
-  --radius-s: 4px; --radius-m: 6px; --radius-l: 8px; --radius-xl: 10px;
-  /* tipografia */
-  --font-ui: 'Inter Variable', 'Inter', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  /* raios: cantos retos */
+  --radius-s: 0; --radius-m: 0; --radius-l: 0; --radius-xl: 0;
+  /* tipografia: IBM Plex Mono na interface (embutida) */
+  --font-ui: 'IBM Plex Mono', 'Cascadia Mono', Consolas, monospace;
   --font-mono: 'IBM Plex Mono', 'Cascadia Mono', Consolas, monospace;
-  --text-xs: 11px; --text-s: 12.5px; --text-m: 13.5px; --text-l: 15px; --text-xl: 20px;
-  /* elevação */
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, .45);
-  --shadow-2: 0 16px 44px rgba(0, 0, 0, .55), 0 0 0 1px var(--line-1);
+  --text-xs: 11px; --text-s: 12.5px; --text-m: 13px; --text-l: 15px; --text-xl: 20px;
+  /* elevação: sombra dura deslocada, sem desfoque */
+  --shadow-hard: #262626;
+  --shadow-1: none;
+  --shadow-2: 6px 6px 0 var(--shadow-hard), 0 0 0 1px var(--line-2);
   /* movimento */
   --ease: cubic-bezier(.2, .7, .2, 1); --dur-fast: 120ms; --dur: 180ms;
   color-scheme: dark;
 }
 :root[data-theme='light'] {
-  --surface-0: #f3f3f4; --surface-1: #f9f9fa; --surface-2: #ffffff; --surface-3: #f6f6f7; --surface-4: #e6e6e9;
-  --surface-field: #f3f3f4; --surface-hover: rgba(0, 0, 0, .045);
-  --line-1: #e3e3e6; --line-2: #d0d0d5;
-  --text-1: #141416; --text-2: #55555c; --text-3: #9e9ea6;
-  --accent: #4a55c9; --accent-hover: #3c46b0; --accent-ink: #ffffff;
-  --accent-soft: rgba(74, 85, 201, .1); --focus-ring: rgba(74, 85, 201, .45);
-  --ok: #2f7d52; --warn: #8a6410; --danger: #c03b3b;
-  --ok-soft: rgba(47, 125, 82, .1); --warn-soft: rgba(138, 100, 16, .1); --danger-soft: rgba(192, 59, 59, .1);
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, .08);
-  --shadow-2: 0 16px 44px rgba(0, 0, 0, .12), 0 0 0 1px var(--line-1);
+  --surface-0: #ebe6d3; --surface-1: #efeadb; --surface-2: #f4f0e3; --surface-3: #e7e1cc; --surface-4: #ddd6bf;
+  --surface-field: #f6f3e8; --surface-hover: rgba(25, 25, 21, .06);
+  --line-1: #cdc6af; --line-2: #b2ab93;
+  --text-1: #191915; --text-2: #5c5848; --text-3: #948e7a;
+  --accent: #5f6b28; --accent-hover: #4c5620; --accent-ink: #f4f0e3;
+  --accent-soft: rgba(95, 107, 40, .14); --focus-ring: rgba(95, 107, 40, .55);
+  --ok: #5f6b28; --warn: #5c5848; --danger: #c03b3b;
+  --ok-soft: rgba(95, 107, 40, .12); --warn-soft: rgba(92, 88, 72, .1); --danger-soft: rgba(192, 59, 59, .1);
+  --shadow-hard: #cbc4ad;
   color-scheme: light;
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --dur-fast: 0ms; --dur: 0ms; }
-}
-
-/* ── Módulo RPG: o verde-limão e o brilho continuam só aqui (ADR-011) ── */
-:root[data-module='rpg'] {
-  --accent: #b8ff2c; --accent-hover: #ccff66; --accent-ink: #0a0a0a;
-  --accent-soft: rgba(184, 255, 44, .12); --accent-glow: rgba(184, 255, 44, .55); --focus-ring: rgba(184, 255, 44, .6);
-  --accent-fill: #b8ff2c; --accent-fill-hover: #ccff66;
-}
-:root[data-module='rpg'][data-theme='light'] {
-  --accent: #4d8a00; --accent-hover: #3b6b00; --accent-ink: #0a0a0a;
-  --accent-soft: rgba(132, 204, 22, .16); --accent-glow: rgba(132, 204, 22, .5); --focus-ring: rgba(77, 138, 0, .5);
-  --accent-fill: #b8ff2c; --accent-fill-hover: #a6ee14;
 }

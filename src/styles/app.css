@@ -1,8 +1,7 @@
 /*
- * COGITO — interface.
- * Base quase preta, painéis com divisórias finas, cartões arredondados, controles segmentados,
- * campos rebaixados e Inter em toda a interface. Cores, raios e tipografia vêm dos tokens (src/design/tokens.css);
- * os nomes antigos (--bg, --card, --brand…) são apelidos. O verde-limão é só do módulo RPG.
+ * COGITO — interface, no estilo terminal do ADR-017: base preta (ou creme no tema claro), divisórias finas, cantos
+ * retos, IBM Plex Mono e o verde-oliva como único destaque. Cores, raios e tipografia vêm dos tokens
+ * (src/design/tokens.css); os nomes antigos (--bg, --card, --brand…) são apelidos.
  * (A tipografia das páginas do livro fica em page.css e não depende destas variáveis.)
  */
 
@@ -49,25 +48,24 @@
   --f-ui: var(--font-ui); --f-mono: var(--font-mono);
   --f-title: var(--f-ui); --f-head: var(--f-ui); --f-topic: var(--f-ui); --f-num: var(--f-ui); --f-text: var(--f-ui);
   --f-chapter: 'Cogito Chapter Bold', 'Cogito Chapter', Georgia, serif;
-  /* verde-limão: só o módulo RPG e os enfeites usam (ADR-011) */
-  --lime: #b8ff2c; --lime-hover: #ccff66; --lime-ink: #0a0a0a; --lime-glow: rgba(184, 255, 44, .55);
+  /* o antigo verde-limão do RPG agora é o destaque oliva (ADR-017) */
+  --lime: var(--accent); --lime-hover: var(--accent-hover); --lime-ink: var(--accent-ink); --lime-glow: transparent;
 }
 :root[data-theme='light'] {
   --lift: var(--shadow-1);
   --page-shadow: 0 2px 6px rgba(0, 0, 0, .1), 0 14px 36px rgba(0, 0, 0, .14);
-  --lime-hover: #a6ee14; --lime-glow: rgba(132, 204, 22, .5);
 }
 
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 13.5px/1.5 var(--f-ui); font-feature-settings: 'cv11', 'ss01'; overflow: hidden; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.5 var(--f-ui); overflow: hidden; -webkit-font-smoothing: antialiased; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; opacity: .4; }
 h1, h2, h3, h4, p { margin: 0; }
 ::selection { background: var(--accent-soft); }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: rgba(140, 140, 140, .28); border-radius: 8px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb { background: rgba(140, 140, 140, .28); border-radius: 0; border: 3px solid transparent; background-clip: content-box; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(170, 170, 170, .5); background-clip: content-box; border: 3px solid transparent; }
 ::-webkit-scrollbar-corner { background: transparent; }
 :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
@@ -382,36 +380,8 @@ button.rail-logo:hover { transform: scale(1.05); }
 .toast .icon-btn { width: 22px; height: 22px; }
 .busy { position: fixed; inset: 0; z-index: 120; background: rgba(0, 0, 0, .6); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; gap: 10px; color: #fff; font: 500 15px var(--f-ui); }
 
-/* ── tela inicial ── */
-.home-body { flex: 1; min-height: 0; display: flex; }
-.home-main { flex: 1; overflow: auto; min-width: 0; margin: 8px 8px 8px 0; border-radius: 18px; border: 1px solid var(--border); background: linear-gradient(170deg, var(--center-a), var(--center-b) 55%); }
-.home-crumb { display: flex; align-items: center; gap: 8px; margin: -8px 0 22px; color: var(--muted); font: 500 14px/1 var(--f-ui); }
-
-/* ── barra lateral da tela inicial ── */
-.side-nav { width: 268px; flex: none; display: flex; flex-direction: column; gap: 6px; padding: 18px 14px 14px; margin: 8px; border-radius: var(--radius-xl); background: var(--surface-1); border: 1px solid var(--border); overflow-y: auto; }
-.sn-brand { display: flex; align-items: center; gap: 10px; padding: 2px 8px 16px; margin-bottom: 6px; border-bottom: 1px solid var(--border); cursor: default; user-select: none; }
-.sn-logo { width: 34px; height: 34px; display: grid; place-items: center; color: var(--text); transition: color .2s, filter .25s, transform .25s; }
-.sn-brand strong { font: 700 15px/1 var(--f-ui); letter-spacing: .26em; color: var(--text); transition: color .2s, text-shadow .25s; }
-.sn-brand:hover .sn-logo, .rail-logo:hover, .titlestrip .strip-name:hover { color: var(--brand); filter: drop-shadow(0 0 4px var(--accent-glow)) drop-shadow(0 0 14px var(--accent-glow)); }
-.sn-brand:hover .sn-logo { transform: scale(1.06); }
-.sn-brand:hover strong { color: var(--brand); text-shadow: 0 0 10px var(--accent-glow), 0 0 22px var(--accent-glow); }
-.sn-group { display: flex; flex-direction: column; gap: 3px; padding: 6px 0 10px; border-bottom: 1px solid var(--border); }
-.sn-group + .sn-group { padding-top: 10px; }
-.sn-item { display: flex; align-items: center; gap: 11px; height: 36px; white-space: nowrap; padding: 0 10px; border: 1px solid transparent; border-radius: 9px; background: none; color: var(--muted); font: 500 13.5px/1 var(--f-ui); text-align: left; transition: background .12s, color .12s; }
-.sn-item svg { flex: none; }
-.sn-item .mode-text strong { font: inherit; }
-.sn-item:hover { background: var(--hover); color: var(--text); }
-.sn-item.on { background: var(--surface-4); border-color: var(--line-2); color: var(--text); box-shadow: var(--shadow-1); }
-.sn-item.on svg { color: var(--brand); }
-:root[data-theme='light'] .sn-item.on svg { color: var(--brand); }
-.sn-card { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: var(--radius-xl); background: var(--surface-2); border: 1px solid var(--border-strong); }
-.sn-card-icon { width: 40px; height: 40px; display: grid; place-items: center; margin-bottom: 4px; border-radius: 11px; background: var(--raised); color: var(--brand); box-shadow: var(--lift); }
-:root[data-theme='light'] .sn-card-icon { color: var(--brand); }
-.sn-card strong { font: 600 14px/1.25 var(--f-ui); }
-.sn-card p { font-size: 12.5px; line-height: 1.45; color: var(--muted); }
-.sn-path { font-size: 11px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sn-card .btn { margin-top: 6px; }
-@media (max-width: 900px) { .side-nav { width: 64px; padding: 14px 8px; } .side-nav .sn-item span, .sn-brand strong, .sn-card { display: none; } .sn-item { justify-content: center; padding: 0; } }
+/* ── tela inicial: a moldura fica em src/components/home.css; aqui, a lista de livros ── */
+.rail-logo:hover, .titlestrip .strip-name:hover { color: var(--brand); }
 .home-inner { max-width: 1240px; margin: 0 auto; padding: 34px 36px 40px; }
 .home-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
 .home-head h1, .home-head h2 { font: 650 28px/1.15 var(--f-ui); letter-spacing: -.03em; color: var(--text); }
@@ -452,7 +422,6 @@ button.rail-logo:hover { transform: scale(1.05); }
 .dice-history strong.min { color: #ff6b6b; }
 .die-btn .fx-die { filter: none; }
 .die-btn .fx-die b { font-size: 11px !important; }
-:root[data-theme='light'] .sn-brand:hover strong, :root[data-theme='light'] .sn-brand:hover .sn-logo { color: var(--accent); }
 .page-num-seg { margin: 6px 0 4px 24px; }
 
 /* Escritor: ferramenta Mover */
@@ -465,7 +434,5 @@ button.rail-logo:hover { transform: scale(1.05); }
 .tool-btn:has(.tool-text) { display: inline-flex; align-items: center; gap: 0; }
 
 .titlestrip { position: relative; }  /* âncora dos enfeites sazonais */
-.sn-card { position: relative; }
 .brand-logo { position: relative; display: inline-grid; place-items: center; flex: none; }
 .brand-logo > svg:first-child { width: 100%; height: 100%; }
-.sn-brand { padding-top: 8px; }
