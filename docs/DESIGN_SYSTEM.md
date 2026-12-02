@@ -30,6 +30,8 @@ Vale sobre tudo o que está abaixo; as seções seguintes guardam o histórico d
   noir, agora com os tokens escuros do ADR-017); o **vermelho** continua indicando perigo e erro; o tema de **Natal** continua, desenhado em 8 bits.
 - **Cogito**: mascote e logo; olho em pixel art chapada com bracinhos e perninhas, desenhado em código. Animações em
   passos de pixel; com "reduzir movimento", param (o olhar continua seguindo o mouse).
+- **Ícone do aplicativo**: o Cogito em pixels inteiros num quadrado escuro de cantos retos (`build/icon.*`), gerado
+  por `npm run icons` (`scripts/icons.mjs`) do mesmo desenho do app; em 16 e 32 px, sem os bracinhos.
 - **Tela Início**: constelação dos pilares em volta do Cogito; planetas em pixel art de 1 bit; o que não existe ainda
   aparece apagado com "Em breve / versão".
 

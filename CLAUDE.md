@@ -34,6 +34,7 @@ npm test               # testes de unidade (node:test, tests/*.test.ts)
 npm run build          # assets do pdf.js + tsc + vite build
 npm run test:e2e       # testes de interface (Playwright + Electron); pede build antes e, no Linux, xvfb-run
 npm run dist           # instalador e .zip para Windows
+npm run icons          # refaz build/icon.svg/png/ico a partir do desenho do Cogito (src/lib/cogito.ts)
 ```
 Antes de entregar qualquer mudança: `npm run typecheck && npm run lint && npm test && npm run build && npm run test:e2e`.
 
