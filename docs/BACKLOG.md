@@ -17,7 +17,7 @@ passando) → **concluído** (testado, documentado e entregue). Atualize a cada 
 | Bestiário removido, dados preservados | testado | 2026-11-26 (ADR-015); 34 testes de unidade, 11 roteiros de interface |
 | RPG e Natal isolados do CSS principal | testado | 1.0-b; verde só em `data-module=rpg`; Natal em `seasonal.css` com modo automático (ADR-010, ADR-013) |
 | Identidade (ADR-017): decisões e documentação | concluído | 1.0-b2; 2026-12-02; `DECISIONS.md`, `ROADMAP.md`, `MODULES.md`, `DESIGN_SYSTEM.md`, `MIGRATION.md` |
-| Mascote Cogito (componente animado, desenhado em código) | planejado | 1.0-b2 |
+| Mascote Cogito (componente animado, desenhado em código) | implementado | 1.0-b2; `src/lib/cogito.ts` (lógica, 6 testes em `tests/cogito.test.ts`) e `src/components/Cogito.tsx`; ainda sem tela que o use — entra na Início (próximo item) |
 | Tela Início em constelação no lugar da tela inicial atual | planejado | 1.0-b2; Escrita abre a lista de livros, RPG a de campanhas; pilares futuros apagados |
 | Paleta preto/branco/oliva e estilo terminal em todo o app | planejado | 1.0-b2; cores escolhidas pelo usuário e seletores de cor mantidos; vermelho de perigo mantido; RPG sem verde-limão |
 | Enfeites de Natal em 8 bits/terminal | planejado | 1.0-b2 (ADR-010) |

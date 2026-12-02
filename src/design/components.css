@@ -24,3 +24,9 @@
 .mini-select, .tool-select { height: 28px; border-radius: var(--radius-m); border: 1px solid var(--line-1); background: var(--surface-field); padding: 0 6px; font: 500 12.5px var(--f-ui); }
 .tool-sep { width: 1px; height: 16px; background: var(--border-strong); margin: 0 5px; flex: none; }
 
+/* ── Cogito, o mascote (ADR-017): pixels nítidos e um pulinho em passos ── */
+.cogito { display: inline-block; line-height: 0; }
+.cogito canvas { display: block; image-rendering: pixelated; }
+.cogito.hop canvas { animation: cogito-hop .45s steps(4); }
+@keyframes cogito-hop { 40% { transform: translateY(-14%); } }
+@media (prefers-reduced-motion: reduce) { .cogito.hop canvas { animation: none; } }
