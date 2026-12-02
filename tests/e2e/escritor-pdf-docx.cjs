@@ -1,4 +1,4 @@
-const { launch, shot, S } = require('./lib.cjs');
+const { launch, shot, openArea, S } = require('./lib.cjs');
 const fs = require('fs'); const path = require('path');
 const { execSync } = require('child_process');
 const results = [];
@@ -7,6 +7,7 @@ const ok = (name, cond, extra = '') => { results.push(`${cond ? 'PASS' : 'FAIL'}
   const { app, win, logs, data } = await launch();
   const mockOpen = (files) => app.evaluate(({ dialog }, f) => { dialog.showOpenDialog = async () => ({ canceled: false, filePaths: f }); }, files);
   const mockSave = (file) => app.evaluate(({ dialog }, f) => { dialog.showSaveDialog = async () => ({ canceled: false, filePath: f }); }, file);
+  await openArea(win, 'Escrita');
   await win.waitForSelector('.book-card');
   await shot(win, '20-home');
   await win.click('.book-card');

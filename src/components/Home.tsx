@@ -1,15 +1,22 @@
-/* Tela inicial: lista de livros guardados neste computador. */
-import { useEffect, useState } from 'react';
-import { BookOpen, FolderOpen, Home as HomeIcon, Map as MapIcon, MoreHorizontal, Pencil, Plus, Settings as SettingsIcon, Trash2 } from 'lucide-react';
+/*
+ * Tela inicial (ADR-017): cabeçalho com o Cogito, navegação em estilo terminal, a constelação dos pilares (Início),
+ * a lista de livros (Escrita) ou de campanhas (RPG), e a barra de status com as respostas em forma de prompt.
+ */
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { BookOpen, MoreHorizontal, Pencil, Plus, Trash2 } from 'lucide-react';
 import { api } from '../api';
 import { FORMATS, type PageFormat } from '../model';
-import { createBook, deleteBook, openBook, refreshBooks, renameBookOnDisk, setHomeTab, useApp, type HomeTab } from '../store';
+import { createBook, deleteBook, openBook, refreshBooks, renameBookOnDisk, setHomeTab, setTheme, useApp, type HomeTab } from '../store';
 import { PlanList } from '../planner/PlanList';
-import { BrandLogo, TitleStrip, XmasLights } from './Logo';
+import { PILLARS, isOpen, type Pillar } from '../lib/constellation';
+import { Cogito } from './Cogito';
+import { Constellation } from './Constellation';
+import { TitleStrip, XmasLights } from './Logo';
 import { Settings } from './Settings';
 import { IconLibrary } from './icons';
 import { xmasOn } from '../lib/season';
 import { Menu, Modal, confirmDialog, fmtDate, promptDialog } from './ui';
+import './home.css';
 
 function NewBookDialog({ onClose }: { onClose: () => void }) {
   const [title, setTitle] = useState('');
@@ -37,65 +44,114 @@ function NewBookDialog({ onClose }: { onClose: () => void }) {
   );
 }
 
-const MODES: { id: HomeTab; label: string; desc: string; icon: React.ReactNode }[] = [
-  { id: 'livros', label: 'Escritor', desc: 'Escreva e diagrame livros', icon: <IconLibrary size={17} /> },
-  { id: 'planejador', label: 'Planejador de Campanhas', desc: 'Quadros das suas campanhas', icon: <MapIcon size={17} /> },
-];
+/** Título da área aberta (no topo do conteúdo, em forma de caminho). */
+const CRUMB: Record<HomeTab, string> = { inicio: 'Início / Constelação', livros: 'Escrita / Livros', planejador: 'RPG / Campanhas' };
+/** Área da tela inicial que cada pilar abre (os que ainda não existem não abrem nada). */
+const TAB_OF: Partial<Record<Pillar['id'], HomeTab>> = { escrita: 'livros', rpg: 'planejador' };
+const lower = (t: string) => t.toLowerCase();
+
+/** Resposta na barra de status, escrita letra por letra como num terminal (de uma vez com "reduzir movimento"). */
+function useTalk(first: string) {
+  const [text, setText] = useState(first);
+  const timer = useRef(0);
+  useEffect(() => () => window.clearInterval(timer.current), []);
+  const talk = useCallback((t: string) => {
+    window.clearInterval(timer.current);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setText(t); return; }
+    let i = 0; setText('');
+    timer.current = window.setInterval(() => { i++; setText(t.slice(0, i)); if (i >= t.length) window.clearInterval(timer.current); }, 14);
+  }, []);
+  return [text, talk] as const;
+}
 
 export function Home() {
   const books = useApp((s) => s.books);
   const loaded = useApp((s) => s.booksLoaded);
   const tab = useApp((s) => s.homeTab);
+  const theme = useApp((s) => s.theme);
   const [creating, setCreating] = useState(false);
   const [settings, setSettings] = useState(false);
-  const [dataDir, setDataDir] = useState('');
+  const [info, setInfo] = useState({ dataDir: '', version: '' });
+  const [say, talk] = useTalk('> pronto. passe o mouse sobre um planeta');
   const xmas = useApp((st) => xmasOn(st.prefs.xmas));
-  useEffect(() => { void refreshBooks(); api.info().then((i) => setDataDir(i.dataDir), () => {}); }, []);
-  // O Planejador usa o tema noir de Cair da Noite; o Escritor mantém o visual de editor.
+  useEffect(() => { void refreshBooks(); api.info().then((i) => setInfo({ dataDir: i.dataDir, version: i.version }), () => {}); }, []);
+  // O Planejador usa o tema noir de Cair da Noite.
   useEffect(() => {
-    const on = tab !== 'livros';
-    document.documentElement.classList.toggle('noir', on);
+    document.documentElement.classList.toggle('noir', tab === 'planejador');
     return () => document.documentElement.classList.remove('noir');
   }, [tab]);
+  const toggleTheme = useCallback(() => setTheme(useApp.getState().theme === 'dark' ? 'light' : 'dark'), []);
+  // [T] troca o tema na Início, quando nada está sendo digitado.
+  useEffect(() => {
+    if (tab !== 'inicio') return;
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.key !== 't' && e.key !== 'T') || e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t?.closest('input, textarea, select, [contenteditable="true"], .modal')) return;
+      toggleTheme();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [tab, toggleTheme]);
+
+  const open = (p: Pillar) => {
+    const to = TAB_OF[p.id];
+    if (to) { setHomeTab(to); talk(`> abrindo ${lower(p.name)}`); } else talk(`> erro: ${lower(p.name)} chega na versão ${p.version}`);
+  };
+  const navItem = (p: Pillar) => (
+    <li key={p.id}>
+      <button
+        type="button" className={`hub-nav${TAB_OF[p.id] === tab ? ' on' : ''}${isOpen(p) ? '' : ' off'}`} aria-disabled={isOpen(p) ? undefined : true}
+        aria-current={TAB_OF[p.id] === tab ? 'page' : undefined} onClick={() => open(p)}
+      >
+        <span>[{p.key}] {p.short}</span>{p.version && <small>v{p.version}</small>}
+      </button>
+    </li>
+  );
 
   return (
-    <div className={`home home-${tab}`}>
+    <div className={`home hub home-${tab}`}>
       <TitleStrip />
-      <div className="home-body">
-        <aside className="side-nav" aria-label="Áreas do COGITO">
-          <div className="sn-brand" title="COGITO">
-            <span className="sn-logo"><BrandLogo size={26} /></span>
-            <strong>COGITO</strong>
-          </div>
-          <div className="sn-group" role="tablist">
-            {MODES.map((m) => (
-              <button key={m.id} role="tab" aria-selected={tab === m.id} title={m.desc} className={`sn-item mode-tab mode-${m.id}${tab === m.id ? ' on' : ''}`} onClick={() => setHomeTab(m.id)}>
-                {m.icon}<span className="mode-text"><strong>{m.label}</strong></span>
-              </button>
-            ))}
-          </div>
-          <div className="sn-group">
-            <button className="sn-item" onClick={() => setSettings(true)}><SettingsIcon size={17} /><span>Configurações</span></button>
-            <button className="sn-item" onClick={() => { void api.openDataFolder(); }}><FolderOpen size={17} /><span>Pasta dos dados</span></button>
-          </div>
-          <span className="grow" />
-          <div className="sn-card">
+      <header className="hub-top">
+        <span className="hub-logo"><Cogito logo scale={2} /></span>
+        <div className="hub-brand"><b>COGITO</b><span>Área de trabalho local</span></div>
+        <span className="grow" />
+        {info.version && <span className="hub-ver">V.{info.version}</span>}
+        <button type="button" className="hub-btn" onClick={toggleTheme}>[T] Tema: {theme === 'dark' ? 'escuro' : 'claro'}</button>
+      </header>
+      <div className="hub-mid">
+        <nav className="hub-side" aria-label="Navegação">
+          <h3>/ Navegação</h3>
+          <ul>
+            <li><button type="button" className={`hub-nav${tab === 'inicio' ? ' on' : ''}`} aria-current={tab === 'inicio' ? 'page' : undefined} onClick={() => setHomeTab('inicio')}><span>[~] Início</span></button></li>
+            {PILLARS.filter((p) => !p.ext).map(navItem)}
+          </ul>
+          <h3>/ Extensões</h3>
+          <ul>{PILLARS.filter((p) => p.ext).map(navItem)}</ul>
+          <h3>/ Sistema</h3>
+          <ul>
+            <li><button type="button" className="hub-nav" onClick={() => setSettings(true)}><span>[=] Configurações</span></button></li>
+            <li><button type="button" className="hub-nav" onClick={() => { void api.openDataFolder(); }}><span>[/] Pasta dos dados</span></button></li>
+          </ul>
+          <div className="hub-local">
             {xmas && <XmasLights segments={3} className="card" />}
-            <span className="sn-card-icon"><BrandLogo size={22} /></span>
             {xmas && <span className="sn-edition">Edição “Pesadelos Antes do Natal”</span>}
-            <strong>Tudo fica neste computador</strong>
-            <p>Livros, campanhas e imagens são salvos localmente, sem internet.</p>
-            {dataDir && <span className="sn-path" title={dataDir}>{dataDir}</span>}
-            <button className="btn block" onClick={() => { void api.openDataFolder(); }}><FolderOpen size={14} /> Abrir pasta</button>
+            <p>Tudo fica neste computador, sem internet.</p>
+            {info.dataDir && <span className="hub-path" title={info.dataDir}>{info.dataDir}</span>}
           </div>
-        </aside>
-        <div className="home-main">
-        <div className="home-inner">
-          <div className="home-crumb"><HomeIcon size={15} /> {MODES.find((m) => m.id === tab)?.label}</div>
+        </nav>
+        <main className="hub-main">
+          <div className="hub-crumb-row">
+            <h1 className="hub-crumb">{CRUMB[tab]}</h1>
+            {tab !== 'inicio' && <button type="button" className="hub-btn small" onClick={() => setHomeTab('inicio')}>[~] Voltar ao início</button>}
+          </div>
+          {tab === 'inicio' ? <Constellation onOpen={open} onSay={talk} /> : (
+          <div className="hub-page">
+          <div className="home-inner">
           {tab === 'planejador' ? <PlanList /> : (<>
           <div className="home-head">
             <div>
-              <h1>Meus livros</h1>
+              <h2>Meus livros</h2>
               <p className="muted">Tudo fica guardado neste computador, sem internet.</p>
             </div>
             <button className="btn primary big" onClick={() => setCreating(true)}><Plus size={17} /> Novo livro</button>
@@ -135,9 +191,15 @@ export function Home() {
           </div>
 
           </>)}
-        </div>
-        </div>
+          </div>
+          </div>
+          )}
+        </main>
       </div>
+      <footer className="hub-status">
+        <span className="hub-sys">▪ Sistema local / offline</span>
+        <span className="hub-say" aria-live="polite">{say}</span>
+      </footer>
       {creating && <NewBookDialog onClose={() => setCreating(false)} />}
       {settings && <Settings onClose={() => setSettings(false)} />}
     </div>

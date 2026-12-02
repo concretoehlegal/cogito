@@ -14,10 +14,18 @@ Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app
   virou **Rolagens**). Nada se perde: a pasta `Bestiario` continua em `Documentos\COGITO` e as fichas guardam todos os
   valores. O Planejador de campanhas continua e vai virar uma extensão à parte.
 
+### Novo
+- **Tela Início em constelação**: o app sempre abre nela. O **Cogito**, o mascote — um olho em pixel art com
+  bracinhos e perninhas, em verde-oliva —, fica no centro e segue o mouse com o olhar, pisca, aponta, sorri e pula ao
+  abrir uma área, faz cara de dúvida e dorme se ninguém mexe. Cada área é um planeta: **Escrita** abre os livros,
+  **RPG** as campanhas; **Quadro e Memórias**, **Finanças** e **Editor de imagens** aparecem apagados, com a versão em
+  que chegam. Navegação em estilo terminal (`[~] Início`, `[#] Escrita`…), barra de status que responde como um
+  prompt e `[T]` para trocar o tema. O Cogito também é o novo logo no alto da tela inicial.
+
 ### Visual
+- **Identidade nova** (em andamento): estilo terminal, preto, branco e verde-oliva. Já vale na tela Início; o resto do
+  app passa para ela nas próximas etapas.
 - **Design System**: cores, raios, tipografia e espaçamento vêm de um conjunto único de tokens, nos temas claro e escuro.
-- A interface principal (início, Escritor, Configurações) ganhou um destaque azul-lavanda sóbrio; o verde-limão
-  continua no Planejador.
 - Botões com fundo liso e cantos menos arredondados; barra lateral do início sem degradês.
 - **Enfeites de Natal** com três modos: **na época** (de 15 de novembro a 6 de janeiro, o padrão), **sempre** ou
   **desligados**. Quem tinha desligado continua com eles desligados.
@@ -25,7 +33,7 @@ Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app
 ### Desenvolvimento
 - Documentação permanente do projeto: visão do produto, arquitetura, roadmap, decisões, modelo de dados, migração,
   design system, módulos, segurança, monetização e backlog (`CLAUDE.md` e `docs/`).
-- Testes de interface (Playwright controlando o Electron) agora no repositório: 11 roteiros cobrindo Escritor,
+- Testes de interface (Playwright controlando o Electron) agora no repositório: 12 roteiros cobrindo início, Escritor,
   Planejador, sistema de regras e enfeites (`npm run test:e2e`), e um job próprio no CI.
 - Linter (oxlint) sem nenhum aviso, também no CI; código sem uso removido.
 - O teste de interface de fechar o app ficou estável: espera o campo do nome ganhar o foco antes de digitar.

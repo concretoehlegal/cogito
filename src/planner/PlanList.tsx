@@ -149,7 +149,7 @@ export function PlanList() {
   return (
     <div className="plan-dash">
       <div className="home-head pd-head">
-        <h1>Campanhas</h1>
+        <h2>Campanhas</h2>
         <button className="btn primary big" onClick={() => setDialog({ meta: null })}><Plus size={17} /> Nova campanha</button>
       </div>
 

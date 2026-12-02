@@ -2,7 +2,7 @@
 
 > Guia completo de uso. Para baixar o aplicativo, veja a [página principal](../README.md) ou as [Releases](../../../releases/latest).
 
-Aplicativo para **Windows** com duas áreas separadas, escolhidas na barra lateral da tela inicial:
+Aplicativo para **Windows** com duas áreas que já funcionam, abertas a partir da tela **Início**:
 
 - **Escritor (local, offline)**: escrever, diagramar e exportar livros de RPG, com biblioteca de PDFs de consulta.
   Nada disso sai do seu computador.
@@ -10,6 +10,22 @@ Aplicativo para **Windows** com duas áreas separadas, escolhidas na barra later
   personagens, NPCs, inimigos, locais, itens, facções, sessões, notas, imagens e molduras ligados entre si.
 
 Tudo fica neste computador: não há contas, internet nem servidor.
+
+## Tela Início
+
+O app sempre abre na **Início**: uma constelação com o **Cogito** — o mascote, um olho em pixel art com bracinhos e
+perninhas — no centro e um **planeta** para cada área, ligado a ele por linhas tracejadas. **Escrita** abre a lista de
+livros e **RPG** (extensão) a lista de campanhas. **Quadro e Memórias**, **Finanças** e **Editor de imagens** aparecem
+apagados, com a versão em que chegam (1.1, 1.2 e 1.3); clicar neles só avisa isso.
+
+O Cogito segue o mouse com o olhar, pisca, aponta para o planeta sob o mouse, sorri e pula ao abrir uma área, faz cara
+de dúvida diante do que ainda não existe e dorme se ninguém mexe por um tempo. Com "reduzir movimento" ligado no
+Windows, ele e os planetas ficam parados (o olhar continua seguindo o mouse).
+
+À esquerda, a **navegação**: `[~] Início`, `[#] Escrita`, as áreas que ainda não existem, `[&] RPG`, `[=] Configurações`
+e `[/] Pasta dos dados`. Embaixo, a **barra de status** responde como um terminal (`> abrir escrita · livros / textos`).
+`[T]` troca o tema claro/escuro. Em janelas baixas, a constelação vira uma lista que rola; em janelas estreitas, a
+navegação lateral some e cada área tem o botão **Voltar ao início**.
 
 ## Como usar no Windows
 
@@ -69,8 +85,8 @@ alternado, todas piscam, ondas, acende devagar, cintilante, combinação e acesa
 
 Paleta cinza (escuro: `#0A0A0A` `#171717` `#262626` `#373737` … `#FAFAFA`; claro: o inverso) com um único destaque
 **verde-limão fluorescente** `#B8FF2C` nos botões principais, itens ativos e links. A tela inicial tem uma **barra
-lateral** com as áreas (Escritor e Planejador de Campanhas), Configurações e a pasta dos dados; o logo
-**brilha em verde** ao passar o mouse.
+lateral** com as áreas, Configurações e a pasta dos dados (ver **Tela Início**). A tela Início já usa o visual novo
+(estilo terminal, preto, branco e verde-oliva); o resto do app passa para ele nas próximas etapas.
 
 **Interface**: Inter (embutida). **Fichas e cartas de personagem**: IBM Plex Mono (embutida).
 
@@ -130,7 +146,7 @@ Atalhos: `Ctrl+S` grava na hora · `Ctrl+M` liga a ferramenta Mover · `Ctrl+Hom
 
 ## Planejador de campanhas
 
-Na tela inicial, área **Planejador de Campanhas**, em forma de painel: números do total (campanhas, fichas,
+Pelo planeta **RPG** da Início (ou `[&] RPG` na navegação), a lista de campanhas, em forma de painel: números do total (campanhas, fichas,
 personagens e inimigos), as campanhas abertas por último, pílulas para ordenar (Recentes, Nome, Mais fichas) e a
 busca. Embaixo, a **lista** das campanhas e o **detalhe** da escolhida: nome, ícone, **foto** de capa, descrição, quantas
 fichas de cada tipo, os rostos dos personagens e os botões Editar capa (nome, descrição, ícone, cor e foto), Abrir

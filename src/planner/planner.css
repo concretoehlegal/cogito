@@ -4,7 +4,7 @@
 /* painel de campanhas (como um painel financeiro: números grandes, pílulas e lista + detalhe) */
 .plan-dash { --lime: #b8ff2c; display: flex; flex-direction: column; gap: 18px; }
 .pd-head { margin-bottom: 0; align-items: center; }
-.pd-head h1 { font: 500 44px/1 var(--f-ui) !important; letter-spacing: -.04em !important; }
+.pd-head h1, .pd-head h2 { font: 500 44px/1 var(--f-ui) !important; letter-spacing: -.04em !important; }
 .pd-top { display: grid; grid-template-columns: 1.7fr 1fr; gap: 14px; }
 .pd-box { border-radius: 22px; background: linear-gradient(180deg, #1a1a1a, #141414); border: 1px solid #262626; padding: 20px 22px; box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset; }
 .pd-label { font: 500 12.5px/1 var(--f-ui); color: var(--muted); }

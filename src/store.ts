@@ -13,9 +13,11 @@ import {
 export type Selection = { kind: 'toc' } | { kind: 'page'; pageId: string };
 export type SaveStatus = { state: 'saved' | 'dirty' | 'saving' | 'error'; at?: number; error?: string };
 export type RightTab = 'inserir' | 'dados' | 'biblioteca' | 'anexos';
-/** As áreas da tela inicial. Valores antigos (campanhas; bestiário e caçada, removidos na 1.0) caem no Planejador. */
-export type HomeTab = 'livros' | 'planejador';
-const homeTabOf = (v: string): HomeTab => (['planejador', 'campanhas', 'bestiario', 'cacada'].includes(v) ? 'planejador' : 'livros');
+/**
+ * As áreas da tela inicial: Início (constelação), livros (Escrita) e campanhas (RPG). O app sempre abre na Início
+ * (ADR-017); a área aberta por último não é mais lembrada entre sessões.
+ */
+export type HomeTab = 'inicio' | 'livros' | 'planejador';
 
 export interface Viewer { key: string; kind: 'pdf' | 'image' | 'other'; title: string; url: string; source: 'biblioteca' | 'anexo'; name?: string }
 export interface Prefs {
@@ -61,7 +63,7 @@ const stored = <T,>(key: string, fallback: T): T => {
 export const remember = (key: string, value: unknown) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* sem espaço */ } };
 
 export const useApp = create<AppState>(() => ({
-  moveTool: false, screen: 'home', homeTab: homeTabOf(stored('cogito.homeTab', 'livros')), books: [], booksLoaded: false, book: null, sel: { kind: 'toc' },
+  moveTool: false, screen: 'home', homeTab: 'inicio', books: [], booksLoaded: false, book: null, sel: { kind: 'toc' },
   viewMode: stored('cogito.viewMode', 'single'), zoom: stored('cogito.zoom', 'fit'),
   save: { state: 'saved' }, contentRev: {}, epoch: 0, activeEditor: null, toasts: [], viewer: null,
   theme: stored('cogito.theme', 'dark'), leftOpen: true, rightTab: stored('cogito.rightTab', 'inserir'),
@@ -520,5 +522,5 @@ export const setActiveEditor = (editor: Editor | null) => { if (get().activeEdit
 export const openViewer = (viewer: Viewer | null) => set({ viewer });
 export const setRenaming = (id: string | null) => set({ renaming: id });
 export const setBusy = (busy: string | null) => set({ busy });
-export function setHomeTab(homeTab: HomeTab) { set({ homeTab }); remember('cogito.homeTab', homeTab); }
+export const setHomeTab = (homeTab: HomeTab) => set({ homeTab });
 export const setLeftOpen = (leftOpen: boolean) => set({ leftOpen });

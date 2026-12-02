@@ -1,4 +1,4 @@
-const { launch, shot, S } = require('./lib.cjs');
+const { launch, shot, openArea, S } = require('./lib.cjs');
 const fs = require('fs'); const path = require('path');
 const results = [];
 const ok = (name, cond, extra = '') => { results.push(`${cond ? 'PASS' : 'FAIL'}  ${name} ${extra}`); };
@@ -7,6 +7,7 @@ const ok = (name, cond, extra = '') => { results.push(`${cond ? 'PASS' : 'FAIL'}
   const { app, win, logs, data } = await launch();
   const mockOpen = (files) => app.evaluate(({ dialog }, f) => { dialog.showOpenDialog = async () => ({ canceled: false, filePaths: f }); }, files);
   await win.waitForSelector('.home h1');
+  await openArea(win, 'Escrita');
   await win.click('text=Novo livro');
   await win.fill('.modal input', 'Crônicas de Valdória');
   await win.click('.modal >> text=Criar livro');

@@ -1,4 +1,4 @@
-const { launch, shot, S } = require('./lib.cjs');
+const { launch, shot, openArea, S } = require('./lib.cjs');
 const fs = require('fs'); const path = require('path'); const { execSync } = require('child_process');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const results = []; const ok = (n, c, x = '') => results.push(`${c ? 'PASS' : 'FAIL'}  ${n} ${x}`);
@@ -9,6 +9,7 @@ const results = []; const ok = (n, c, x = '') => results.push(`${c ? 'PASS' : 'F
   const mockOpen = (f) => app.evaluate(({ dialog }, x) => { dialog.showOpenDialog = async () => ({ canceled: false, filePaths: x }); }, f);
   const mockSave = (f) => app.evaluate(({ dialog }, x) => { dialog.showSaveDialog = async () => ({ canceled: false, filePath: x }); }, f);
   await win.waitForSelector('.home h1');
+  await openArea(win, 'Escrita');
   await win.click('text=Novo livro >> nth=0'); await win.fill('.modal input', 'Formas e Fórmulas'); await win.click('.modal >> text=Criar livro');
   await win.waitForSelector('.page-content');
   const pc = win.locator('.page-content').first();

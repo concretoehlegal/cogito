@@ -1,4 +1,4 @@
-const { launch, shot, S } = require('./lib.cjs');
+const { launch, shot, openArea, S } = require('./lib.cjs');
 const fs = require('fs'); const path = require('path');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const results = []; const ok = (n, c, x = '') => results.push(`${c ? 'PASS' : 'FAIL'}  ${n} ${x}`);
@@ -7,6 +7,7 @@ const results = []; const ok = (n, c, x = '') => results.push(`${c ? 'PASS' : 'F
   const { app, win, logs } = await launch('datas');
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1600, 940));
   await win.waitForSelector('.home h1');
+  await openArea(win, 'Escrita');
   await win.click('text=Novo livro'); await win.fill('.modal input', 'Seleção'); await win.click('.modal >> text=Criar livro');
   await win.waitForSelector('.page-content');
   const rectOf = (word) => win.evaluate((w) => {

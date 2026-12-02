@@ -35,7 +35,7 @@ export function App() {
   const homeTab = useApp((s) => s.homeTab);
   // Módulo ativo na janela: o RPG (Planejador) tem destaque próprio (tokens em src/design/tokens.css).
   useEffect(() => {
-    const rpg = screen === 'plano' || (screen === 'home' && homeTab !== 'livros');
+    const rpg = screen === 'plano' || (screen === 'home' && homeTab === 'planejador');
     if (rpg) document.documentElement.dataset.module = 'rpg'; else delete document.documentElement.dataset.module;
   }, [screen, homeTab]);
 

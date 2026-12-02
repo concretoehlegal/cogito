@@ -1,5 +1,5 @@
 // Escritor 0.16: ferramenta Mover (posição livre + guias com Shift) e contador de páginas.
-const { launch, shot, S } = require('./lib.cjs');
+const { launch, shot, openArea, S } = require('./lib.cjs');
 const fs = require('fs'); const path = require('path');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  ${n} ${x}`);
@@ -8,6 +8,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   const { app, win, logs } = await launch('datamv');
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1600, 960));
   await win.waitForSelector('.home h1');
+  await openArea(win, 'Escrita');
   await win.click('text=Novo livro >> nth=0'); await win.fill('.modal input', 'Mover'); await win.click('.modal >> text=Criar livro');
   await win.waitForSelector('.page-content'); await sleep(400);
   const pc = win.locator('.page-content').first();

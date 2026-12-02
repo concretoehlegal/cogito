@@ -1,5 +1,5 @@
 // 0.17: sistema de regras por campanha (D&D → editar → Call of Cthulhu → ataque em porcentagem na ficha).
-const { launch, S } = require('./lib.cjs');
+const { launch, openArea, S } = require('./lib.cjs');
 const fs = require('fs'); const path = require('path');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  ${n} ${x}`);
@@ -10,7 +10,7 @@ const snap = (win, name, opt = {}) => win.screenshot({ path: path.join(OUT, name
   const { app, win, logs } = await launch('datasy');
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1600, 1000));
   await win.waitForSelector('.home h1');
-  await win.click('.mode-tab >> text=Planejador'); await sleep(300);
+  await openArea(win, 'RPG'); await sleep(300);
   await win.click('text=Nova campanha >> nth=0');
   await win.fill('.plan-dialog-form input >> nth=0', 'A Mina Perdida');
   const sysSel = win.locator('select[aria-label="Sistema de regras"]');

@@ -1,5 +1,5 @@
 // Planejador 0.16: ferramentas Texto/Caixa, ligações pelos 4 lados e estilos, guias com Shift, barras ajustáveis.
-const { launch, shot, S } = require('./lib.cjs');
+const { launch, shot, openArea, S } = require('./lib.cjs');
 const fs = require('fs'); const path = require('path');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  ${n} ${x}`);
@@ -23,7 +23,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   const read = () => JSON.parse(fs.readFileSync(file, 'utf8'));
   let plan = read;
   const settle = async () => { await win.evaluate(() => window.__flushPlan?.()); await sleep(1100); };
-  await win.click('.mode-tab >> text=Planejador'); await win.waitForSelector('.pd-row');
+  await openArea(win, 'RPG'); await win.waitForSelector('.pd-row');
   await win.click('.pd-detail button:has-text("Abrir quadro")'); await win.waitForSelector('.plan-screen'); await sleep(500);
   const box = async (sel) => win.locator(sel).boundingBox();
   // ligação do lado de baixo do Porto até o topo da Pista

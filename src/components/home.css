@@ -1,0 +1,94 @@
+/*
+ * Tela inicial em estilo terminal (ADR-017): preto, branco e suas variações, e verde-oliva como único destaque.
+ * As cores ficam em variáveis --hub-* nesta tela até a paleta valer para o app inteiro (BACKLOG, 1.0-b2).
+ */
+.hub {
+  --hub-bg: #0a0a0a; --hub-panel: #0d0d0d; --hub-card: #0b0b0b;
+  --hub-ink: #f0f0f0; --hub-ink2: #a0a0a0; --hub-ink3: #5e5e5e;
+  --hub-line: #3a3a3a; --hub-dot: #2a2a2a; --hub-strip: #575757; --hub-shadow: #262626; --hub-olive: #a3ae5e;
+  --hub-font: 'IBM Plex Mono', 'Cascadia Mono', Consolas, monospace;
+  background: var(--hub-bg); color: var(--hub-ink); font: 13px/1.45 var(--hub-font);
+}
+:root[data-theme='light'] .hub {
+  --hub-bg: #ebe6d3; --hub-panel: #efeadb; --hub-card: #f4f0e3;
+  --hub-ink: #191915; --hub-ink2: #5c5848; --hub-ink3: #948e7a;
+  --hub-line: #b8b19b; --hub-dot: #c4bda6; --hub-strip: #8e8878; --hub-shadow: #cbc4ad; --hub-olive: #5f6b28;
+}
+.hub .titlestrip { background: var(--hub-bg); border-bottom-color: var(--hub-line); }
+
+/* ── cabeçalho ── */
+.hub-top { flex: none; display: flex; align-items: center; gap: 14px; margin: 0 16px; padding: 14px 0; border-bottom: 1px solid var(--hub-line); }
+.hub-logo { width: 46px; height: 46px; flex: none; display: grid; place-items: center; background: var(--hub-ink); }
+.hub-brand b { display: block; font-size: 20px; font-weight: 600; line-height: 1; letter-spacing: .38em; }
+.hub-brand span { display: block; margin-top: 6px; color: var(--hub-ink2); text-transform: uppercase; }
+.hub-ver { color: var(--hub-ink2); }
+.hub-btn { height: 30px; padding: 0 10px; border: 1px solid var(--hub-line); background: none; color: var(--hub-ink); font: inherit; text-transform: uppercase; white-space: nowrap; }
+.hub-btn:hover, .hub-btn:focus-visible { border-color: var(--hub-ink); outline: none; }
+
+/* ── navegação ── */
+.hub-mid { flex: 1; min-height: 0; display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; padding: 18px 16px; }
+.hub-side { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
+.hub-side h3 { margin: 0 0 8px; font: 500 13px/1.3 var(--hub-font); color: var(--hub-ink2); text-transform: uppercase; }
+.hub-side ul { list-style: none; margin: 0 0 16px; padding: 0 0 14px; border-bottom: 1px solid var(--hub-line); }
+.hub-nav { display: flex; width: 100%; justify-content: space-between; gap: 8px; margin: 1px 0; padding: 4px 6px; border: 1px solid transparent; background: none; color: var(--hub-ink); font: inherit; text-align: left; text-transform: uppercase; }
+.hub-nav:hover, .hub-nav:focus-visible { border-color: var(--hub-ink); outline: none; }
+.hub-nav.on { background: var(--hub-ink); color: var(--hub-bg); }
+.hub-nav.off { color: var(--hub-ink3); }
+.hub-nav small { font-size: 13px; color: var(--hub-ink3); }
+.hub-local { position: relative; margin-top: auto; padding: 12px 0 0; color: var(--hub-ink2); }
+.hub-local p { margin: 0 0 4px; }
+.hub-path { display: block; color: var(--hub-ink3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hub-local .xmas-lights.card { top: -8px; left: 0; right: 0; }
+
+/* ── conteúdo ── */
+.hub-main { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 10px; }
+.hub-crumb-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 26px; }
+.hub-btn.small { height: 26px; padding: 0 8px; }
+.hub-crumb { margin: 0; font: 600 14px/1.3 var(--hub-font); text-transform: uppercase; color: var(--hub-ink); letter-spacing: 0; }
+.hub-page { min-height: 0; overflow: auto; border: 1px dotted var(--hub-line); background: var(--hub-panel); font-family: var(--f-ui); }
+
+/* ── constelação ── */
+/* A constelação foi feita para caber: não rola (uma barra de rolagem mudaria o tamanho e as posições). Só a lista rola,
+   com o espaço da barra reservado. */
+.hub-stage { position: relative; min-height: 0; overflow: hidden; border: 1px dotted var(--hub-line); background-color: var(--hub-panel); background-image: radial-gradient(circle, var(--hub-dot) 1px, transparent 1.4px); background-size: 16px 16px; }
+.hub-stage.list { overflow-x: hidden; overflow-y: auto; scrollbar-gutter: stable; }
+.hub-board { position: relative; min-height: 100%; }
+.hub-links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.hub-links path { fill: none; stroke: var(--hub-line); stroke-width: 1.5; stroke-dasharray: 6 6; }
+.hub-links path.hot { stroke: var(--hub-olive); animation: hub-ants .8s linear infinite; }
+@keyframes hub-ants { to { stroke-dashoffset: -12; } }
+.hub-star { position: absolute; width: 2px; height: 2px; background: var(--hub-ink2); opacity: 0; pointer-events: none; animation: hub-twinkle 5s steps(1) infinite; }
+@keyframes hub-twinkle { 0% { opacity: 0; } 72% { opacity: .85; } 84% { opacity: 0; } }
+.hub-cogito { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; transform: translateX(-50%); color: var(--hub-ink); }
+.hub-cogito-name { font-weight: 700; font-size: 14px; line-height: 20px; letter-spacing: .14em; }
+.hub-cogito-name::after { content: '_'; animation: hub-caret 1s steps(1) infinite; }
+@keyframes hub-caret { 50% { opacity: 0; } }
+.hub-node { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0; border: 0; background: none; color: var(--hub-ink); font: inherit; text-align: left; transform: translateX(-50%); cursor: pointer; }
+.hub-node:focus-visible { outline: none; }
+.hub-node canvas { display: block; flex: none; image-rendering: pixelated; }
+.hub-card { display: block; width: var(--cw); background: var(--hub-card); border: 1.5px solid var(--hub-strip); box-shadow: 6px 6px 0 var(--hub-shadow); transition: transform .12s, box-shadow .12s; }
+.hub-card i { display: block; height: 9px; background: var(--hub-strip); }
+.hub-card b { display: block; padding: 9px 12px 0; font-size: 14px; font-weight: 700; line-height: 1.25; text-transform: uppercase; }
+.hub-card small { display: block; padding: 3px 12px 0; font-size: 13px; color: var(--hub-ink2); }
+.hub-card em { display: block; padding: 6px 12px 10px; font-style: normal; font-size: 13px; color: var(--hub-ink2); text-transform: uppercase; }
+.hub-node:hover .hub-card, .hub-node:focus-visible .hub-card, .hub-node.hot .hub-card { border-color: var(--hub-ink); transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--hub-shadow); }
+.hub-node:hover .hub-card i, .hub-node:focus-visible .hub-card i, .hub-node.hot .hub-card i { background: var(--hub-olive); }
+.hub-node:not(.off):hover .hub-card em, .hub-node:not(.off):focus-visible .hub-card em, .hub-node:not(.off).hot .hub-card em { color: var(--hub-olive); }
+.hub-node.off .hub-card { border-style: dashed; }
+.hub-node.off .hub-card b { color: var(--hub-ink2); }
+.hub-node.off { cursor: default; }
+.hub-node.shake .hub-card { animation: hub-shake .3s steps(3); }
+@keyframes hub-shake { 33% { transform: translateX(-4px); } 66% { transform: translateX(4px); } }
+.hub-board.list .hub-node { flex-direction: row; gap: 16px; transform: none; }
+.hub-hints { position: absolute; left: 16px; bottom: 10px; color: var(--hub-ink2); text-transform: uppercase; white-space: nowrap; }
+
+/* ── barra de status ── */
+.hub-status { flex: none; display: flex; justify-content: space-between; gap: 16px; margin: 0 16px; padding: 10px 0 12px; border-top: 1px solid var(--hub-line); text-transform: uppercase; }
+.hub-sys { white-space: nowrap; }
+.hub-say { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--hub-ink2); text-transform: none; }
+
+@media (max-width: 860px) { .hub-mid { grid-template-columns: minmax(0, 1fr); } .hub-side { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .hub-star, .hub-links path.hot, .hub-cogito-name::after, .hub-node.shake .hub-card { animation: none; }
+  .hub-card { transition: none; }
+}

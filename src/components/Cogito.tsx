@@ -27,6 +27,8 @@ interface Props {
   puzzled?: boolean;
   /** Dorme depois deste tempo sem mouse nem teclado (ms; 0 = nunca). */
   sleepAfter?: number;
+  /** Para onde olhar quando o mouse fica parado (ex.: um planeta); sem isso, olha em volta ao acaso. */
+  glance?: () => { x: number; y: number } | null;
   /** Avisado quando dorme e quando acorda. */
   onSleep?: (asleep: boolean) => void;
   className?: string;
@@ -83,7 +85,7 @@ export const Cogito = forwardRef<CogitoHandle, Props>(function Cogito(props, ref
       if (!logo && sleepAfter > 0 && !s.asleep && !p.point && !p.puzzled && now - s.lastAct > sleepAfter) { s.asleep = true; p.onSleep?.(true); }
       const r = canvas.getBoundingClientRect(); const ex = r.left + r.width / 2; const ey = r.top + r.height * (EMOTE_ROWS - top + 4.5) / rows;
       if (p.follow && !s.asleep && !still && now - s.lastAct > 4000 && now > s.nextWander) {
-        s.target = { x: ex + (Math.random() - 0.5) * 600, y: ey + (Math.random() - 0.5) * 360 };
+        s.target = p.glance?.() ?? { x: ex + (Math.random() - 0.5) * 600, y: ey + (Math.random() - 0.5) * 360 };
         s.nextWander = now + 1800 + Math.random() * 1500;
       }
       if (now > s.nextBlink) { s.blinkUntil = now + 150; s.nextBlink = now + 2500 + Math.random() * 3000; }

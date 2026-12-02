@@ -9,7 +9,7 @@ passando) → **concluído** (testado, documentado e entregue). Atualize a cada 
 | Auditoria técnica do repositório | concluído | 2026-11-25; resumo em `ARCHITECTURE.md`, riscos em `SECURITY.md` |
 | Decisões aprovadas registradas | concluído | `DECISIONS.md` (ADR-001 a ADR-017; ADR-016 e parte do ADR-014 aguardam confirmação; ADR-013 substituída pelo ADR-017) |
 | Documentação permanente (`CLAUDE.md`, `docs/`) | concluído | 1.0-a |
-| Testes de interface no repositório (`tests/e2e`) | testado | 1.0-a; 11 roteiros desde a remoção do Bestiário; `npm run test:e2e` |
+| Testes de interface no repositório (`tests/e2e`) | testado | 1.0-a; 12 roteiros (com a constelação, 1.0-b2); `npm run test:e2e` |
 | Testes de interface no CI | concluído | 1.0-a; job `interface` (ubuntu + xvfb + poppler) passando no PR concretoehlegal/cogito#1 |
 | Linter (oxlint, zero avisos) | concluído | 1.0-a (ADR-005b); 27 avisos iniciais corrigidos (código morto e estilo) |
 | Design System: tokens e componentes base | testado | 1.0-b; tokens, apelidos dos nomes antigos, botões; campos/menus/diálogos migram com a shell (1.0-c) |
@@ -17,8 +17,8 @@ passando) → **concluído** (testado, documentado e entregue). Atualize a cada 
 | Bestiário removido, dados preservados | testado | 2026-11-26 (ADR-015); 34 testes de unidade, 11 roteiros de interface |
 | RPG e Natal isolados do CSS principal | testado | 1.0-b; verde só em `data-module=rpg`; Natal em `seasonal.css` com modo automático (ADR-010, ADR-013) |
 | Identidade (ADR-017): decisões e documentação | concluído | 1.0-b2; 2026-12-02; `DECISIONS.md`, `ROADMAP.md`, `MODULES.md`, `DESIGN_SYSTEM.md`, `MIGRATION.md` |
-| Mascote Cogito (componente animado, desenhado em código) | implementado | 1.0-b2; `src/lib/cogito.ts` (lógica, 6 testes em `tests/cogito.test.ts`) e `src/components/Cogito.tsx`; ainda sem tela que o use — entra na Início (próximo item) |
-| Tela Início em constelação no lugar da tela inicial atual | planejado | 1.0-b2; Escrita abre a lista de livros, RPG a de campanhas; pilares futuros apagados |
+| Mascote Cogito (componente animado, desenhado em código) | testado | 1.0-b2; `src/lib/cogito.ts` (6 testes de unidade) e `src/components/Cogito.tsx`; na Início e como logo (roteiro `inicio-constelacao`) |
+| Tela Início em constelação no lugar da tela inicial atual | testado | 1.0-b2; `src/components/Home.tsx`, `Constellation.tsx`, `home.css`, `src/lib/constellation.ts` (6 testes de unidade); roteiro `inicio-constelacao` (21 verificações); o app sempre abre na Início |
 | Paleta preto/branco/oliva e estilo terminal em todo o app | planejado | 1.0-b2; cores escolhidas pelo usuário e seletores de cor mantidos; vermelho de perigo mantido; RPG sem verde-limão |
 | Enfeites de Natal em 8 bits/terminal | planejado | 1.0-b2 (ADR-010) |
 | Ícone do aplicativo com o Cogito | planejado | 1.0-b2 |

@@ -34,4 +34,13 @@ async function launch(dataName = 'data', opts = {}) {
   return { app, win, logs, data };
 }
 const shot = (win, name) => win.screenshot({ path: path.join(S, name + '.png') });
-module.exports = { launch, shot, S, APP };
+/**
+ * O app sempre abre na tela Início (constelação, ADR-017). Abre uma área pela navegação lateral:
+ * 'Escrita' (lista de livros) ou 'RPG' (lista de campanhas).
+ */
+async function openArea(win, area) {
+  await win.waitForSelector('.hub-nav');
+  await win.click(`.hub-nav:has-text("${area}")`);
+  await win.waitForSelector(area === 'RPG' ? '.pd-head' : '.home-head');
+}
+module.exports = { launch, shot, openArea, S, APP };

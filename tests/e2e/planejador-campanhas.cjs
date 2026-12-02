@@ -1,4 +1,4 @@
-const { launch, shot, S } = require('./lib.cjs');
+const { launch, shot, openArea, S } = require('./lib.cjs');
 const fs = require('fs'); const path = require('path');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const until = async (fn, ms = 6000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { if (await fn()) return true; } catch { /* */ } await sleep(120); } return false; };
@@ -8,8 +8,8 @@ const results = []; const ok = (n, c, x = '') => results.push(`${c ? 'PASS' : 'F
   const { app, win, logs } = await launch('dataq');
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1600, 960));
   await win.waitForSelector('.home h1');
-  ok('duas áreas: Escritor e Planejador (Bestiário removido na 1.0)', (await win.locator('.mode-tab strong').allTextContents()).join('|') === 'Escritor|Planejador de Campanhas');
-  await win.click('.mode-tab >> text=Planejador');
+  await openArea(win, 'RPG');
+  ok('RPG abre a lista de campanhas (Bestiário removido na 1.0)', (await win.locator('.hub-crumb').textContent()) === 'RPG / Campanhas');
   await win.click('text=Nova campanha >> nth=0'); await win.waitForSelector('.plan-dialog');
   await win.fill('.plan-dialog-form input >> nth=0', 'Cair da Noite');
   await win.fill('.plan-dialog-form textarea', 'Noir e terror nos dias de hoje. O grupo caça o Verme no porto.');

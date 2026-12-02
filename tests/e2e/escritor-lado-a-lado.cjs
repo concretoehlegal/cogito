@@ -1,4 +1,4 @@
-const { launch, shot, S } = require('./lib.cjs');
+const { launch, shot, openArea, S } = require('./lib.cjs');
 const fs = require('fs');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const results = []; const ok = (n, c, x = '') => results.push(`${c ? 'PASS' : 'FAIL'}  ${n} ${x}`);
@@ -8,6 +8,7 @@ const results = []; const ok = (n, c, x = '') => results.push(`${c ? 'PASS' : 'F
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1600, 940));
   await app.evaluate(({ Menu }) => { Menu.prototype.popup = function () { global.__menu = this.items.map((i) => i.label || '—'); }; });
   await win.waitForSelector('.home h1');
+  await openArea(win, 'Escrita');
   await win.click('text=Novo livro'); await win.fill('.modal input', 'Livro - Exemplo'); await win.click('.modal >> text=Criar livro');
   await win.waitForSelector('.page-content');
   await win.click('.right-panel .icon-btn');           // fecha o painel Inserir
@@ -94,6 +95,7 @@ const results = []; const ok = (n, c, x = '') => results.push(`${c ? 'PASS' : 'F
   // preferências persistem
   ({ app, win, logs } = await launch('dataw'));
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1600, 940));
+  await openArea(win, 'Escrita');
   await win.click('.book-card'); await win.waitForSelector('.page-content'); await sleep(300);
   ok('larguras lembradas ao reabrir', Math.abs((await win.locator('.left-panel').boundingBox()).width - lw1) < 2);
   await shot(win, 'w05-reaberto');
