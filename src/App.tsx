@@ -3,13 +3,21 @@ import { CheckCircle2, Info, Loader2, X, XCircle } from 'lucide-react';
 import { api } from './api';
 import { EditorScreen } from './components/EditorScreen';
 import { Home } from './components/Home';
-import { PlanScreen } from './planner/PlanScreen';
-import { flushPlan } from './planner/state';
+import { PlanScreen, SaveBadge } from './planner/PlanScreen';
+import { closePlan, flushPlan, usePlan } from './planner/state';
+import { Shell, type ShellTab } from './core/Shell';
+import { StatusSave } from './components/SaveIndicator';
 import './game/game.css';
 import { DialogHost, confirmDialog } from './components/ui';
 import { loadUserFonts } from './lib/fonts';
 import { playClick } from './lib/sound';
-import { dismissToast, saveNow, useApp } from './store';
+import { closeBook, dismissToast, saveNow, setHomeTab, useApp } from './store';
+
+/** Fecha o livro gravando antes; se não der para gravar, pergunta. */
+async function leaveBook() {
+  if (await closeBook()) return;
+  if (await confirmDialog({ title: 'O livro não pôde ser salvo', message: 'Há alterações que não foram gravadas. Sair mesmo assim pode perder as últimas mudanças.', confirmText: 'Sair sem salvar', danger: true })) await closeBook(true);
+}
 
 function Toasts() {
   const toasts = useApp((s) => s.toasts);
@@ -75,9 +83,20 @@ export function App() {
     return () => window.removeEventListener('blur', onBlur);
   }, []);
 
+  // Abas da shell: a Início e o documento aberto (livro ou campanha). Ir à Início fecha o documento, gravando antes.
+  const bookTitle = useApp((s) => s.book?.title);
+  const planName = usePlan((s) => s.plan?.name);
+  const goHome = () => { if (screen === 'editor') void leaveBook(); else if (screen === 'plano') void closePlan(); else setHomeTab('inicio'); };
+  const tabs: ShellTab[] = [{ id: 'inicio', key: '~', label: 'Início', active: screen === 'home', onSelect: goHome }];
+  if (screen === 'editor' && bookTitle) tabs.push({ id: 'livro', key: '#', label: bookTitle, active: true, onSelect: () => {}, onClose: () => { void leaveBook(); } });
+  if (screen === 'plano' && planName) tabs.push({ id: 'campanha', key: '&', label: planName, active: true, onSelect: () => {}, onClose: () => { void closePlan(); } });
+  const info = screen === 'editor' ? <StatusSave /> : screen === 'plano' ? <SaveBadge /> : undefined;
+
   return (
     <>
-      {screen === 'home' ? <Home /> : screen === 'plano' ? <PlanScreen /> : <EditorScreen />}
+      <Shell tabs={tabs} info={info}>
+        {screen === 'home' ? <Home /> : screen === 'plano' ? <PlanScreen /> : <EditorScreen />}
+      </Shell>
       <DialogHost />
       <Toasts />
       {busy && <div className="busy" role="status"><Loader2 size={22} className="spin" /> {busy}</div>}

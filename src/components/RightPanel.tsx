@@ -17,7 +17,6 @@ import { addPageAtEnd, openViewer, remember, setPrefs, setRightTab, toast, useAp
 import { ResizeHandle } from './ResizeHandle';
 import { SHAPES, shapeParts } from '../editor/shapes';
 import { insertBlock } from './Workspace';
-import { BrandLogo } from './Logo';
 import { IconAttach, IconDice, IconExport, IconGear, IconImage, IconLibrary, IconText } from './icons';
 import { Menu, confirmDialog, fmtTime, promptDialog } from './ui';
 
@@ -39,7 +38,7 @@ export async function pickAndInsertImages() {
   } catch (e) { toast(`Não foi possível inserir a imagem: ${errorText(e)}`, 'error'); }
 }
 
-export function RightPanel({ onHome, onSettings }: { onHome: () => void; onSettings: () => void }) {
+export function RightPanel({ onSettings }: { onSettings: () => void }) {
   const tab = useApp((s) => s.rightTab);
   const panelWidth = useApp((s) => s.prefs.rightWidth);
   return (
@@ -60,7 +59,6 @@ export function RightPanel({ onHome, onSettings }: { onHome: () => void; onSetti
         </div>
       )}
       <nav className="rail" aria-label="Ferramentas">
-        <button className="rail-logo" title="Meus livros" aria-label="Meus livros" onClick={onHome}><BrandLogo size={44} /></button>
         {TABS.map((t) => (
           <button key={t.id} className={`rail-btn${tab === t.id ? ' on' : ''}`} title={t.label} aria-label={t.label} aria-pressed={tab === t.id} onClick={() => setRightTab(tab === t.id ? null : t.id)}>
             {t.icon}

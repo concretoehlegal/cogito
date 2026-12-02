@@ -1,8 +1,7 @@
 /* Tela de uma campanha do Planejador: barra de cima, ferramentas à esquerda, quadro no meio e painel à direita. */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ImagePlus, Link2, Maximize, Minus, MousePointer2, Plus, Redo2, Search, SquarePen, Type, Undo2 } from 'lucide-react';
+import { ImagePlus, Link2, Maximize, Minus, MousePointer2, Plus, Redo2, Search, SquarePen, Type, Undo2 } from 'lucide-react';
 import { api, errorText } from '../api';
-import { TitleStrip } from '../components/Logo';
 import { toast, useApp } from '../store';
 import { ResizeHandle } from '../components/ResizeHandle';
 import { GameIcon } from '../game/icons';
@@ -13,10 +12,11 @@ import { Ficha } from './Ficha';
 import { SystemEditorHost } from './SystemEditor';
 import { ORDER, TYPES, freeSpot, isChar, matches, newNode, uid } from './model';
 import { DEFAULT_SYSTEM, kindLabel } from '../game/system';
-import { closePlan, edit, redo, select, undo, usePlan } from './state';
+import { edit, redo, select, undo, usePlan } from './state';
 import './planner.css';
 
-function SaveBadge() {
+/** Estado de gravação da campanha (aparece na barra de status da shell). */
+export function SaveBadge() {
   const save = usePlan((s) => s.save);
   const at = usePlan((s) => s.savedAt);
   const text = save === 'saving' ? 'Salvando…' : save === 'pending' ? 'Alterações pendentes' : save === 'error' ? 'Erro ao salvar' : `Salvo · ${new Date(at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
@@ -109,11 +109,8 @@ export function PlanScreen() {
   if (!plan) return null;
   return (
     <div className="editor-screen plan-screen">
-      <TitleStrip book={`Planejador · ${plan.name}`} />
       <header className="plan-top">
-        <button className="btn small" onClick={() => { void closePlan(); }}><ArrowLeft size={14} /> Campanhas</button>
         <span className="plan-title" style={{ color: plan.color }}><GameIcon id={plan.icon} size={18} /> {plan.name}</span>
-        <SaveBadge />
         <span className="grow" />
         <div className="plan-search">
           <Search size={14} />

@@ -172,3 +172,22 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
 - **Alternativas:** manter o Design System da 1.0-b (lavanda, Inter); a primeira versão do protótipo (planetas coloridos,
   mascote azul com contorno, fonte de pixel). Preteridas pelo dono do produto.
 - **Volta atrás:** só interface; nenhum arquivo do usuário muda de lugar ou de formato.
+
+## ADR-018 — Shell: abas, trilho lateral e fim dos botões de voltar
+- **Estado:** aprovada (2026-12-02).
+- **Contexto:** a etapa 1.0-c (ADR-011) traz a moldura comum do app. O estado do Escritor e do Planejador guarda um
+  livro e uma campanha por vez.
+- **Decisão:**
+  1. **Moldura comum** (`src/core/Shell.tsx`) em volta de todas as telas: barra superior (o Cogito, as abas, o tema; é a
+     área de arrastar a janela) e barra de status (sistema local, o salvamento do documento aberto, a resposta em forma
+     de prompt e a versão). Quem monta as abas é o `App`: a shell não importa os módulos.
+  2. **Abas:** a Início mais vários documentos abertos (livros e campanhas). Trocar de aba grava o documento atual e
+     reabre o outro do disco; o histórico de desfazer não sobrevive à troca. Fechar a aba grava antes.
+  3. **Barra lateral** nas telas de documento: um **trilho fino** com a navegação da Início (`[~]`, `[#]`, `[&]`, `[=]`),
+     que se expande ao clicar.
+  4. Saem os botões de voltar que as abas substituem: o logo no trilho do Escritor e o "← Campanhas" do Planejador.
+  5. Itens da shell que dependem de etapas futuras (Arquivos, Recentes, Favoritos, Lixeira — 1.0-e; Perfil e Plano —
+     1.0-f; busca universal — 1.1; Ajuda) ficam ocultos até existirem (regra 3).
+- **Alternativas:** uma aba de documento por vez (abas viram só navegação); várias abas mantendo tudo na memória,
+  inclusive o desfazer (exige reorganizar o estado do Escritor e do Planejador — grande e arriscado agora).
+- **Volta atrás:** só interface; nenhum arquivo muda.

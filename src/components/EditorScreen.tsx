@@ -2,9 +2,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BookCopy, ChevronLeft, ChevronRight, Minus, PanelLeft, Plus, RectangleVertical } from 'lucide-react';
 import { flatPages } from '../model';
-import { closeBook, saveNow, setLeftOpen, setRightTab, setViewMode, setZoom, stepPage, useApp } from '../store';
+import { saveNow, setLeftOpen, setRightTab, setViewMode, setZoom, stepPage, useApp } from '../store';
 import { LeftPanel } from './LeftPanel';
-import { TitleStrip } from './Logo';
 import { ResizeHandle } from './ResizeHandle';
 import { RightPanel } from './RightPanel';
 import { StatusSave } from './SaveIndicator';
@@ -13,7 +12,6 @@ import { TocView } from './TocView';
 import { Toolbar } from './Toolbar';
 import { ViewerPane } from './ViewerPane';
 import { Workspace } from './Workspace';
-import { confirmDialog } from './ui';
 
 export function useWindowWidth(): number {
   const [w, setW] = useState(window.innerWidth);
@@ -59,7 +57,6 @@ function StatusPill({ showSave }: { showSave: boolean }) {
 }
 
 export function EditorScreen() {
-  const bookTitle = useApp((s) => s.book!.title);
   const sel = useApp((s) => s.sel);
   const viewer = useApp((s) => s.viewer);
   const leftOpen = useApp((s) => s.leftOpen);
@@ -102,11 +99,6 @@ export function EditorScreen() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const goHome = async () => {
-    if (await closeBook()) return;
-    if (await confirmDialog({ title: 'O livro não pôde ser salvo', message: 'Há alterações que não foram gravadas. Sair mesmo assim pode perder as últimas mudanças.', confirmText: 'Sair sem salvar', danger: true })) await closeBook(true);
-  };
-
   const startDrag = (e: React.PointerEvent) => {
     e.preventDefault();
     const box = mainRef.current!.getBoundingClientRect();
@@ -122,7 +114,6 @@ export function EditorScreen() {
 
   return (
     <div className={`editor-screen${narrow ? ' narrow' : ''}${compact ? ' compact' : ''}`}>
-      <TitleStrip book={bookTitle} />
       <div className="editor-body">
         {leftOpen && <LeftPanel />}
         {leftOpen && !compact && <ResizeHandle side="left" />}
@@ -144,7 +135,7 @@ export function EditorScreen() {
           {!showOnlyViewer && <StatusPill showSave={!leftOpen} />}
         </main>
         {rightTab && narrow && <div className="scrim right" onClick={() => setRightTab(null)} />}
-        <RightPanel onHome={goHome} onSettings={() => setSettings(true)} />
+        <RightPanel onSettings={() => setSettings(true)} />
       </div>
       {settings && <Settings onClose={() => setSettings(false)} />}
     </div>

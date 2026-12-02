@@ -29,6 +29,8 @@ export function Constellation({ onOpen, onSay }: Props) {
   const [lay, setLay] = useState<Layout | null>(null);
   const [hot, setHot] = useState<Pillar | null>(null);
 
+  useEffect(() => { onSay('> pronto. passe o mouse sobre um planeta'); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Tamanho do quadro e dos cartões (a fonte pode terminar de carregar depois e mudar a altura deles).
   useEffect(() => {
     const el = stage.current;

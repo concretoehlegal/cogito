@@ -87,7 +87,10 @@ Botão (primário, padrão, fantasma, perigo), botão de ícone, campo, seleçã
 abas, menu, diálogo (`Modal` atual), aviso (toast atual), dica, painel redimensionável (`ResizeHandle` atual), lista,
 estado vazio, indicador de carregamento, seletor de ícones (`IconPicker`).
 
-## Estrutura da janela (1.0-c)
+## Estrutura da janela (1.0-c, ADR-018)
+Feito: barra superior (Cogito, abas, tema; área de arrastar com espaço para os botões do Windows) e barra de status
+(sistema local, salvamento do documento, resposta `> …`, versão) — `src/core/Shell.tsx`. Planejado abaixo; o que
+depende de etapas futuras fica oculto até existir.
 Barra superior (marca, abas abertas, navegação, busca universal, ações, controles da janela) · barra lateral esquerda
 (Início, Arquivos, Recentes, Favoritos, Lixeira; ferramentas; Configurações, Perfil, Plano, Ajuda) · área central ·
 painel direito contextual recolhível · barra de status (salvamento, offline/online, informações do módulo).

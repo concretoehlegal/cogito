@@ -2,15 +2,17 @@
  * Tela inicial (ADR-017): cabeçalho com o Cogito, navegação em estilo terminal, a constelação dos pilares (Início),
  * a lista de livros (Escrita) ou de campanhas (RPG), e a barra de status com as respostas em forma de prompt.
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BookOpen, MoreHorizontal, Pencil, Plus, Trash2 } from 'lucide-react';
 import { api } from '../api';
 import { FORMATS, type PageFormat } from '../model';
-import { createBook, deleteBook, openBook, refreshBooks, renameBookOnDisk, setHomeTab, setTheme, useApp, type HomeTab } from '../store';
+import { createBook, deleteBook, openBook, refreshBooks, renameBookOnDisk, setHomeTab, useApp, type HomeTab } from '../store';
 import { PlanList } from '../planner/PlanList';
 import { PILLARS, isOpen, type Pillar } from '../lib/constellation';
 import { Constellation } from './Constellation';
-import { BrandLogo, TitleStrip, XmasLights } from './Logo';
+import { XmasLights } from './Logo';
+import { say } from '../core/status';
+import { toggleTheme } from '../core/Shell';
 import { Settings } from './Settings';
 import { IconLibrary } from './icons';
 import { xmasOn } from '../lib/season';
@@ -49,37 +51,20 @@ const CRUMB: Record<HomeTab, string> = { inicio: 'Início / Constelação', livr
 const TAB_OF: Partial<Record<Pillar['id'], HomeTab>> = { escrita: 'livros', rpg: 'planejador' };
 const lower = (t: string) => t.toLowerCase();
 
-/** Resposta na barra de status, escrita letra por letra como num terminal (de uma vez com "reduzir movimento"). */
-function useTalk(first: string) {
-  const [text, setText] = useState(first);
-  const timer = useRef(0);
-  useEffect(() => () => window.clearInterval(timer.current), []);
-  const talk = useCallback((t: string) => {
-    window.clearInterval(timer.current);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setText(t); return; }
-    let i = 0; setText('');
-    timer.current = window.setInterval(() => { i++; setText(t.slice(0, i)); if (i >= t.length) window.clearInterval(timer.current); }, 14);
-  }, []);
-  return [text, talk] as const;
-}
-
 export function Home() {
   const books = useApp((s) => s.books);
   const loaded = useApp((s) => s.booksLoaded);
   const tab = useApp((s) => s.homeTab);
-  const theme = useApp((s) => s.theme);
   const [creating, setCreating] = useState(false);
   const [settings, setSettings] = useState(false);
-  const [info, setInfo] = useState({ dataDir: '', version: '' });
-  const [say, talk] = useTalk('> pronto. passe o mouse sobre um planeta');
+  const [dataDir, setDataDir] = useState('');
   const xmas = useApp((st) => xmasOn(st.prefs.xmas));
-  useEffect(() => { void refreshBooks(); api.info().then((i) => setInfo({ dataDir: i.dataDir, version: i.version }), () => {}); }, []);
+  useEffect(() => { void refreshBooks(); api.info().then((i) => setDataDir(i.dataDir), () => {}); }, []);
   // O Planejador usa o tema noir de Cair da Noite.
   useEffect(() => {
     document.documentElement.classList.toggle('noir', tab === 'planejador');
     return () => document.documentElement.classList.remove('noir');
   }, [tab]);
-  const toggleTheme = useCallback(() => setTheme(useApp.getState().theme === 'dark' ? 'light' : 'dark'), []);
   // [T] troca o tema na Início, quando nada está sendo digitado.
   useEffect(() => {
     if (tab !== 'inicio') return;
@@ -91,11 +76,11 @@ export function Home() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [tab, toggleTheme]);
+  }, [tab]);
 
   const open = (p: Pillar) => {
     const to = TAB_OF[p.id];
-    if (to) { setHomeTab(to); talk(`> abrindo ${lower(p.name)}`); } else talk(`> erro: ${lower(p.name)} chega na versão ${p.version}`);
+    if (to) { setHomeTab(to); say(`> abrindo ${lower(p.name)}`); } else say(`> erro: ${lower(p.name)} chega na versão ${p.version}`);
   };
   const navItem = (p: Pillar) => (
     <li key={p.id}>
@@ -110,14 +95,6 @@ export function Home() {
 
   return (
     <div className={`home hub home-${tab}`}>
-      <TitleStrip />
-      <header className="hub-top">
-        <span className="hub-logo"><BrandLogo size={36} /></span>
-        <div className="hub-brand"><b>COGITO</b><span>Área de trabalho local</span></div>
-        <span className="grow" />
-        {info.version && <span className="hub-ver">V.{info.version}</span>}
-        <button type="button" className="hub-btn" onClick={toggleTheme}>[T] Tema: {theme === 'dark' ? 'escuro' : 'claro'}</button>
-      </header>
       <div className="hub-mid">
         <nav className="hub-side" aria-label="Navegação">
           <h3>/ Navegação</h3>
@@ -136,7 +113,7 @@ export function Home() {
             {xmas && <XmasLights segments={3} className="card" />}
             {xmas && <span className="sn-edition">Edição “Pesadelos Antes do Natal”</span>}
             <p>Tudo fica neste computador, sem internet.</p>
-            {info.dataDir && <span className="hub-path" title={info.dataDir}>{info.dataDir}</span>}
+            {dataDir && <span className="hub-path" title={dataDir}>{dataDir}</span>}
           </div>
         </nav>
         <main className="hub-main">
@@ -144,7 +121,7 @@ export function Home() {
             <h1 className="hub-crumb">{CRUMB[tab]}</h1>
             {tab !== 'inicio' && <button type="button" className="hub-btn small" onClick={() => setHomeTab('inicio')}>[~] Voltar ao início</button>}
           </div>
-          {tab === 'inicio' ? <Constellation onOpen={open} onSay={talk} /> : (
+          {tab === 'inicio' ? <Constellation onOpen={open} onSay={say} /> : (
           <div className="hub-page">
           <div className="home-inner">
           {tab === 'planejador' ? <PlanList /> : (<>
@@ -195,10 +172,6 @@ export function Home() {
           )}
         </main>
       </div>
-      <footer className="hub-status">
-        <span className="hub-sys">▪ Sistema local / offline</span>
-        <span className="hub-say" aria-live="polite">{say}</span>
-      </footer>
       {creating && <NewBookDialog onClose={() => setCreating(false)} />}
       {settings && <Settings onClose={() => setSettings(false)} />}
     </div>

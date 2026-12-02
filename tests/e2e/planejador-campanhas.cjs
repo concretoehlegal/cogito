@@ -89,7 +89,7 @@ const results = []; const ok = (n, c, x = '') => results.push(`${c ? 'PASS' : 'F
   await shot(win, 'q02-ficha-inimigo');
   ok('painel do inimigo sem botão do Bestiário', await win.locator('.pp-actions button:has-text("Abrir ficha")').count() === 1 && await win.locator('text=Bestiário').count() === 0);
   // voltar ao planejador: lista com capa
-  await win.click('.plan-top button:has-text("Campanhas")'); await win.waitForSelector('.pd-row');
+  await win.click('.shell-tab[data-tab="campanha"] .shell-tab-x'); await win.waitForSelector('.pd-row');
   ok('lista mostra capa, ícone e descrição', await win.locator('.pd-row .pd-thumb img').count() === 1 && await win.locator('.pd-cover img').count() === 1 && (await win.locator('.pd-desc').textContent()).includes('Noir'));
   ok('detalhe conta as fichas por tipo', (await win.locator('.pd-tile').allTextContents()).join('|').includes('1Personagens'));
   await win.click('.pd-detail button:has-text("Abrir quadro")'); await win.waitForSelector('.plan-screen');
@@ -97,7 +97,7 @@ const results = []; const ok = (n, c, x = '') => results.push(`${c ? 'PASS' : 'F
   ok('dois cliques na carta abrem a ficha completa', (await win.locator('.ficha h2').textContent()) === 'Vera Lins' && (await win.locator('.fi-stats small').allTextContents()).join('|') === 'Vitalidade|Resiliência|Defesa|Alma|Ações de combate|Ações de movimento');
   await win.keyboard.press('Delete'); await win.keyboard.press('Escape'); await sleep(200);
   ok('Esc fecha a ficha sem apagar a carta', await win.locator('.ficha').count() === 0 && await win.locator('.pn-node.t-personagem').count() === 1);
-  await win.click('.plan-top button:has-text("Campanhas")'); await win.waitForSelector('.pd-row');
+  await win.click('.shell-tab[data-tab="campanha"] .shell-tab-x'); await win.waitForSelector('.pd-row');
   await shot(win, 'q03-lista');
   results.forEach((r) => console.log(r)); console.log('LOGS', logs);
   await app.evaluate(({ app }) => app.exit(0));

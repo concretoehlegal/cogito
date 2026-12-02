@@ -22,9 +22,13 @@ O Cogito segue o mouse com o olhar, pisca, aponta para o planeta sob o mouse, so
 de dúvida diante do que ainda não existe e dorme se ninguém mexe por um tempo. Com "reduzir movimento" ligado no
 Windows, ele e os planetas ficam parados (o olhar continua seguindo o mouse).
 
+No alto da janela, a **barra de abas**: `[~] Início` e o livro ou a campanha aberta (`[#]` ou `[&]`). Clicar na Início
+ou no `×` da aba fecha o documento, gravando antes. No canto, `[T] Tema` troca claro e escuro em qualquer tela. Embaixo,
+a **barra de status** mostra se o documento está salvo, a resposta como num terminal e a versão do app.
+
 À esquerda, a **navegação**: `[~] Início`, `[#] Escrita`, as áreas que ainda não existem, `[&] RPG`, `[=] Configurações`
-e `[/] Pasta dos dados`. Embaixo, a **barra de status** responde como um terminal (`> abrir escrita · livros / textos`).
-`[T]` troca o tema claro/escuro. Em janelas baixas, a constelação vira uma lista que rola; em janelas estreitas, a
+e `[/] Pasta dos dados`. A barra de status responde como um terminal (`> abrir escrita · livros / textos`); na Início, a
+tecla `[T]` também troca o tema. Em janelas baixas, a constelação vira uma lista que rola; em janelas estreitas, a
 navegação lateral some e cada área tem o botão **Voltar ao início**.
 
 ## Como usar no Windows

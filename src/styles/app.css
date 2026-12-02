@@ -81,9 +81,6 @@ h1, h2, h3, h4, p { margin: 0; }
 /* botões e controles base: src/design/components.css */
 
 /* ── faixa da janela ── */
-.titlestrip { height: 38px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 150px 0 16px; background: var(--bg); border-bottom: 1px solid var(--border); -webkit-app-region: drag; user-select: none; color: var(--faint); }
-.strip-name { font: 700 12.5px/1 var(--f-ui); letter-spacing: .28em; color: var(--text); transition: color .2s, filter .25s; -webkit-app-region: no-drag; cursor: default; }
-.strip-book { font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-left: 12px; border-left: 1px solid var(--border-strong); }
 
 /* ── estrutura ── */
 .editor-screen, .home { height: 100%; display: flex; flex-direction: column; }
@@ -238,8 +235,6 @@ button.twisty:hover { color: var(--text); }
 .panel-note { color: var(--faint); font-size: 12.5px; margin-top: 12px; line-height: 1.55; }
 .panel-empty { color: var(--muted); text-align: center; padding: 18px 8px; font-size: 13px; }
 .rail { width: 64px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 12px; background: var(--rail); border-left: 1px solid var(--border); }
-.rail-logo { width: 46px; height: 46px; margin-bottom: 12px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--text); display: grid; place-items: center; transition: color .2s, transform .2s, filter .25s; }
-button.rail-logo:hover { transform: scale(1.05); }
 .rail-btn { position: relative; width: 42px; height: 40px; border: 1px solid transparent; border-radius: 0; background: transparent; color: var(--muted); display: grid; place-items: center; opacity: .85; transition: opacity .12s, background .12s; }
 .rail-btn:hover, .rail-btn.active { background: var(--hover); color: var(--text); opacity: 1; }
 .rail-btn.on { background: var(--raised); border-color: var(--border-strong); box-shadow: var(--lift); color: var(--brand); opacity: 1; }
@@ -381,7 +376,6 @@ button.rail-logo:hover { transform: scale(1.05); }
 .busy { position: fixed; inset: 0; z-index: 120; background: rgba(0, 0, 0, .6); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; gap: 10px; color: #fff; font: 500 15px var(--f-ui); }
 
 /* ── tela inicial: a moldura fica em src/components/home.css; aqui, a lista de livros ── */
-.rail-logo:hover, .titlestrip .strip-name:hover { color: var(--brand); }
 .home-inner { max-width: 1240px; margin: 0 auto; padding: 34px 36px 40px; }
 .home-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
 .home-head h1, .home-head h2 { font: 650 28px/1.15 var(--f-ui); letter-spacing: -.03em; color: var(--text); }
@@ -411,7 +405,6 @@ button.rail-logo:hover { transform: scale(1.05); }
   .settings-grid { grid-template-columns: 1fr; }
   .workspace { padding: 4px 12px 76px; }
   .center-top { padding: 8px 10px; }
-  .strip-book { display: none; }
   .home-inner { padding: 22px 16px 30px; }
 }
 
@@ -432,6 +425,5 @@ button.rail-logo:hover { transform: scale(1.05); }
 .tool-text { margin-left: 5px; font-size: 12.5px; }
 .tool-btn:has(.tool-text) { display: inline-flex; align-items: center; gap: 0; }
 
-.titlestrip { position: relative; }  /* âncora dos enfeites sazonais */
 .brand-logo { position: relative; display: inline-grid; place-items: center; flex: none; }
 .brand-cogito { position: relative; display: inline-block; line-height: 0; }

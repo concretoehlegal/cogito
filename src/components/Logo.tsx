@@ -4,18 +4,6 @@ import { xmasOn } from '../lib/season';
 import { useApp } from '../store';
 import { Cogito } from './Cogito';
 
-/** Faixa superior da janela (área de arrastar), com o nome do aplicativo e, no Natal, as luzinhas. */
-export function TitleStrip({ book }: { book?: string }) {
-  const xmas = useApp((s) => xmasOn(s.prefs.xmas));
-  return (
-    <header className="titlestrip">
-      <span className="strip-name">COGITO</span>
-      {book && <span className="strip-book">{book}</span>}
-      {xmas && <XmasLights />}
-    </header>
-  );
-}
-
 /** Gorro de Papai Noel em pixel art (10 × 7), em cima do Cogito do logo, na edição de Natal (ADR-010, ADR-017). */
 const HAT = ['........WW', '.......RWW', '.....RRR..', '...RRRRD..', '.RRRRRRDD.', 'WWWWWWWWWW', 'WWWWWWWWWW'];
 const HAT_INK: Record<string, string> = { R: '#d42f2f', D: '#a51f22', W: '#f4f1e8' };

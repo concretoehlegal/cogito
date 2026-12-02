@@ -1,0 +1,37 @@
+/*
+ * Shell (1.0-c, ADR-017): barra superior com abas e barra de status, no estilo terminal. Só tokens do Design System.
+ * A barra superior é a área de arrastar a janela (titleBarStyle hidden): os botões do Windows ficam por cima, à
+ * direita, por isso o espaço reservado de 150 px.
+ */
+.shell { height: 100%; display: flex; flex-direction: column; background: var(--surface-0); color: var(--text-1); }
+
+/* ── barra superior ── */
+.shell-top { position: relative; flex: none; display: flex; align-items: stretch; gap: 0; height: 40px; padding: 0 150px 0 10px; border-bottom: 1px solid var(--line-2); background: var(--surface-0); -webkit-app-region: drag; user-select: none; }
+.shell-top button { -webkit-app-region: no-drag; }
+.shell-logo { display: grid; place-items: center; width: 40px; flex: none; }
+.shell-name { display: flex; align-items: center; padding: 0 14px 0 4px; font: 700 12.5px/1 var(--font-ui); letter-spacing: .3em; color: var(--text-1); }
+.shell-tabs { display: flex; min-width: 0; overflow-x: auto; scrollbar-width: none; border-left: 1px solid var(--line-1); }
+.shell-tabs::-webkit-scrollbar { display: none; }
+.shell-tab { display: flex; align-items: stretch; min-width: 0; max-width: 260px; border-right: 1px solid var(--line-1); }
+.shell-tab-name { min-width: 0; padding: 0 12px; border: 0; background: none; color: var(--text-2); font: 500 12.5px/1 var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shell-tab-name:hover { color: var(--text-1); background: var(--surface-hover); }
+.shell-tab.on { background: var(--text-1); }
+.shell-tab.on .shell-tab-name, .shell-tab.on .shell-tab-x { color: var(--surface-0); }
+.shell-tab.on .shell-tab-name:hover { background: none; }
+.shell-tab-x { display: grid; place-items: center; width: 26px; flex: none; border: 0; background: none; color: var(--text-3); }
+.shell-tab-x:hover { color: var(--danger); }
+.shell-tab-name:focus-visible, .shell-tab-x:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.shell-btn { align-self: center; height: 28px; padding: 0 10px; border: 1px solid var(--line-2); background: none; color: var(--text-1); font: 500 12.5px/1 var(--font-ui); text-transform: uppercase; white-space: nowrap; }
+.shell-btn:hover, .shell-btn:focus-visible { border-color: var(--text-1); outline: none; }
+
+/* ── conteúdo ── */
+.shell-body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.shell-body > * { flex: 1; min-height: 0; }
+
+/* ── barra de status ── */
+.shell-status { flex: none; display: flex; align-items: center; gap: 16px; height: 30px; padding: 0 12px; border-top: 1px solid var(--line-2); background: var(--surface-0); color: var(--text-2); font: 500 12.5px/1 var(--font-ui); text-transform: uppercase; }
+.shell-sys { color: var(--text-1); white-space: nowrap; }
+.shell-info { white-space: nowrap; text-transform: none; }
+.shell-say { flex: 1; min-width: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-transform: none; }
+.shell-ver { white-space: nowrap; color: var(--text-3); }
+@media (max-width: 700px) { .shell-name, .shell-ver { display: none; } }

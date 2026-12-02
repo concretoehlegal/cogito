@@ -7,7 +7,7 @@ passando) → **concluído** (testado, documentado e entregue). Atualize a cada 
 | Item | Estado | Observações |
 | --- | --- | --- |
 | Auditoria técnica do repositório | concluído | 2026-11-25; resumo em `ARCHITECTURE.md`, riscos em `SECURITY.md` |
-| Decisões aprovadas registradas | concluído | `DECISIONS.md` (ADR-001 a ADR-017; ADR-016 e parte do ADR-014 aguardam confirmação; ADR-013 substituída pelo ADR-017) |
+| Decisões aprovadas registradas | concluído | `DECISIONS.md` (ADR-001 a ADR-018; ADR-016 e parte do ADR-014 aguardam confirmação; ADR-013 substituída pelo ADR-017) |
 | Documentação permanente (`CLAUDE.md`, `docs/`) | concluído | 1.0-a |
 | Testes de interface no repositório (`tests/e2e`) | testado | 1.0-a; 12 roteiros (com a constelação, 1.0-b2); `npm run test:e2e` |
 | Testes de interface no CI | concluído | 1.0-a; job `interface` (ubuntu + xvfb + poppler) passando no PR concretoehlegal/cogito#1 |
@@ -22,7 +22,10 @@ passando) → **concluído** (testado, documentado e entregue). Atualize a cada 
 | Paleta preto/branco/oliva e estilo terminal em todo o app | testado | 1.0-b2; cores escolhidas pelo usuário e seletores de cor mantidos; vermelho de perigo mantido; RPG sem verde-limão. **4a testado**: tokens (paleta, IBM Plex Mono, cantos retos, sombra dura), botões base, verde-limão → oliva, barra lateral antiga removida. **4b testado**: moldura do Escritor, listas e diálogos (`app.css`) com cantos retos, sem sombras internas nem degradês, guias e destaques em oliva; controle segmentado reto. `page.css` não muda: é a aparência das páginas do livro (conteúdo do usuário, igual no PDF). **4c testado**: Planejador e RPG (`planner.css`, `game.css`, `dice.css`) sem verde-limão nem brilhos, cantos retos, tema noir com os tokens escuros do ADR-017, dado máximo em oliva; a arte das cartas (personagem, item, raridade) e as cores das fichas ficam. **4d testado**: Natal em 8 bits |
 | Enfeites de Natal em 8 bits/terminal | testado | 1.0-b2 (ADR-010); fio em escada, lâmpadas em blocos, brilho em degrau sem desfoque, gorro em pixel art no Cogito do logo; roteiro `enfeites-natal` |
 | Ícone do aplicativo com o Cogito | implementado | 1.0-b2; `build/icon.svg/png/ico` gerados por `scripts/icons.mjs` (`npm run icons`) a partir de `src/lib/cogito.ts`; ícone da janela conferido nos testes de interface; o instalador (`npm run dist`) não foi gerado neste ambiente Linux |
-| Shell: barra superior com abas, lateral, painel direito, barra de status | planejado | 1.0-c |
+| Shell 1: moldura comum — barra superior (Cogito, abas, tema, área de arrastar) e barra de status | testado | 1.0-c (ADR-018); `src/core/Shell.tsx`, `status.ts`, `shell.css`; abas Início + documento aberto; roteiro `shell` (14 verificações) |
+| Shell 2: várias abas de documento (trocar grava e reabre; Ctrl+Tab, Ctrl+W) | planejado | 1.0-c (ADR-018) |
+| Shell 3: barra lateral em trilho fino nas telas de documento | planejado | 1.0-c (ADR-018) |
+| Shell 4: painel direito recolhível igual no Escritor e no Planejador; revisão pelo teclado nos dois temas | planejado | 1.0-c (ADR-018) |
 | Registro de módulos e extensões, carregamento sob demanda | planejado | 1.0-d (ADR-016) |
 | RPG como extensão, liga/desliga nas Configurações | planejado | 1.0-d (ADR-016); ligada para quem já tem campanhas |
 | Registro de objetos (`.cogito/indice.json`) e serviço de arquivos | planejado | 1.0-e |

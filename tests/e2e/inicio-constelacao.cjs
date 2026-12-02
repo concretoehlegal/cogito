@@ -11,11 +11,11 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await size(1600, 960);
   await win.waitForSelector('.hub-node'); await sleep(500);
   const crumb = () => win.locator('.hub-crumb').textContent();
-  const say = async () => { await sleep(900); return win.locator('.hub-say').textContent(); };
+  const say = async () => { await sleep(900); return win.locator('.shell-say').textContent(); };
   ok('abre na Início', (await crumb()) === 'Início / Constelação');
   ok('cinco planetas, três ainda indisponíveis', (await win.locator('.hub-node').count()) === 5 && (await win.locator('.hub-node.off').count()) === 3);
   ok('indisponíveis com a versão prevista', (await win.locator('.hub-node.off .hub-card em').allTextContents()).join('|') === 'Em breve / v1.1|Em breve / v1.2|Em breve / v1.3');
-  ok('Cogito no centro e como logo', (await win.locator('.hub-cogito canvas').count()) === 1 && (await win.locator('.hub-logo canvas').count()) === 1);
+  ok('Cogito no centro e como logo', (await win.locator('.hub-cogito canvas').count()) === 1 && (await win.locator('.shell-logo canvas').count()) === 1);
 
   // nada se sobrepõe na tela de verdade
   const overlaps = async () => win.evaluate(() => {
@@ -57,7 +57,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
 
   // [T] troca o tema e a troca é lembrada (preferência que já existia)
   await win.mouse.click(5, 300); await win.keyboard.press('t'); await sleep(300);
-  ok('[T] troca para o tema claro', (await win.evaluate(() => document.documentElement.dataset.theme)) === 'light' && (await win.locator('.hub-btn').first().textContent()).includes('claro'));
+  ok('[T] troca para o tema claro', (await win.evaluate(() => document.documentElement.dataset.theme)) === 'light' && (await win.locator('.shell-theme').textContent()).includes('claro'));
   ok('fundo creme no tema claro', (await win.evaluate(() => getComputedStyle(document.querySelector('.hub')).backgroundColor)) === 'rgb(235, 230, 211)');
   await shot(win, 'in03-inicio-claro');
   await win.keyboard.press('t'); await sleep(200);

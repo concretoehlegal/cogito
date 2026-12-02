@@ -22,6 +22,10 @@ Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app
   que chegam. Navegação em estilo terminal (`[~] Início`, `[#] Escrita`…), barra de status que responde como um
   prompt e `[T]` para trocar o tema. O Cogito também é o novo logo no alto da tela inicial.
 
+- **Abas e barra de status** em todas as telas: `[~] Início` e o livro ou a campanha aberta, com `×` para fechar
+  (grava antes); o tema troca de qualquer lugar; a barra de status mostra se está salvo. Saem o botão do logo no
+  Escritor e o "← Campanhas" do Planejador, que as abas substituem.
+
 ### Visual
 - **Identidade nova em todo o app**: estilo terminal, com IBM Plex Mono na interface, cantos retos, sombras duras,
   preto, branco e suas variações (creme no tema claro) e o **verde-oliva** como único destaque. O verde-limão saiu do
