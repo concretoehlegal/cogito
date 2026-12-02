@@ -21,16 +21,18 @@ Entregas pequenas e verificáveis, nesta ordem:
 | --- | --- |
 | 1.0-a | Documentação permanente; testes de interface no repositório e no CI; linter |
 | 1.0-b | Design System: tokens neutros (claro/escuro), componentes base; RPG e Natal isolados nos seus módulos |
+| 1.0-b2 | Identidade (ADR-017): mascote Cogito, tela Início em constelação no lugar da tela inicial atual, paleta preto/branco/oliva e estilo terminal em todo o app, Natal em 8 bits, ícone do aplicativo |
 | 1.0-c | Shell nova: barra superior com abas, barra lateral, painel direito recolhível, barra de status |
 | 1.0-d | Registro de módulos e extensões: Escrita como módulo, RPG como primeira extensão (sob demanda, liga/desliga) |
 | 1.0-e | Registro de objetos e serviço de arquivos (recentes, favoritos, renomear, duplicar, lixeira, `cogito://obj/<id>`) |
 | 1.0-f | Configurações no Core (arquivo próprio, migradas do localStorage); interfaces de Conta e Planos, só locais |
-| 1.0-g | Página Início; regressão completa; versão 1.0.0 |
+| 1.0-g | Regressão completa; versão 1.0.0 (a página Início foi adiantada para a 1.0-b2) |
 
 ### Critérios de conclusão da 1.0
 - Documentação permanente e `CLAUDE.md` em dia.
 - Testes de interface versionados e rodando no CI, além dos de unidade.
 - Shell nova operável pelo teclado, nos temas claro e escuro.
+- Tela Início em constelação com o Cogito, e a identidade do ADR-017 em todo o app, nos temas claro e escuro.
 - Escrita como módulo e RPG como extensão; o RPG pode ser desligado sem afetar o resto.
 - Bestiário removido sem perder dados (ADR-015).
 - Todas as funções da 0.17 preservadas, exceto o Bestiário (regressão completa passando).

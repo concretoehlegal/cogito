@@ -78,15 +78,18 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
 ## ADR-010 — Enfeites sazonais opcionais
 - **Estado:** aprovada (2026-11-25).
 - **Decisão:** o tema de Natal vira um tema sazonal opcional, isolado do núcleo, desligado por padrão fora de época.
+- **Atualização (ADR-017):** o tema continua, com o visual redesenhado em 8 bits/terminal.
 
 ## ADR-011 — Shell nova no lugar da tela inicial atual
 - **Estado:** aprovada (2026-11-25).
 - **Decisão:** a tela inicial com abas Escritor / Planejador (o Bestiário saiu — ADR-015) dá lugar à shell do Genesis (barra superior com
   abas, barra lateral, painel direito, barra de status). O visual verde-limão/noir sai da interface principal e fica só
   no módulo RPG.
+- **Atualização (ADR-017):** a shell continua; a tela Início dentro dela é a constelação e vem antes da shell. O
+  verde-limão do RPG sai: o RPG segue a mesma paleta do resto do app.
 
 ## ADR-013 — Cor de destaque da interface principal
-- **Estado:** em vigor (2026-11-25), proposta na 1.0-b; aguarda confirmação do dono do produto.
+- **Estado:** substituída pelo ADR-017 (2026-12-02); proposta na 1.0-b, nunca confirmada.
 - **Contexto:** com o verde-limão restrito ao RPG (ADR-011), a interface principal precisava de um destaque próprio.
 - **Decisão:** destaque azul-lavanda sóbrio — `#8f98f5` no tema escuro e `#4a55c9` no claro —, usado só em seleção,
   foco e ação principal. Trocar é mudar os tokens `--accent*` em `src/design/tokens.css`.
@@ -135,3 +138,37 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
      instalação também a partir de um arquivo local (sem rede) e remoção que não apaga os dados do usuário.
 - **Alternativas:** manter o RPG como módulo embutido (contraria o foco generalista); separar num app próprio (dois
   produtos para manter).
+
+## ADR-017 — Identidade: constelação, mascote Cogito, estilo terminal e paleta preto, branco e oliva
+- **Estado:** aprovada (2026-12-02), a partir de um protótipo visual aprovado pelo dono do produto.
+- **Contexto:** o dono do produto definiu a identidade do COGITO como app de produtividade: interface de terminal
+  minimalista, um mascote em 8 bits e a tela inicial como um mapa de constelação dos pilares.
+- **Decisão:**
+  1. **Tela Início em constelação.** O Cogito fica no centro; cada pilar é um planeta ligado a ele por linhas
+     tracejadas num quadro pontilhado: Escrita, Quadro e Memórias (1.1), Finanças (1.2), Editor de imagens (1.3) e a
+     extensão RPG. O que ainda não existe aparece apagado, com "Em breve / versão", e não abre nada. A shell do
+     ADR-011 continua; a constelação é a sua página Início.
+  2. **Ordem.** A constelação substitui já a tela inicial atual (abas Escritor / Planejador), antes da shell; a shell
+     entra depois em volta dela. A página Início sai da etapa 1.0-g e vai para a nova etapa 1.0-b2.
+  3. **Mascote e logo: Cogito.** Um olho em pixel art chapada (sem contorno), com bracinhos e perninhas, em
+     verde-oliva. Animado: segue o mouse com a pupila, pisca, balança, bate os pés, aponta para o planeta sob o mouse,
+     sorri e pula ao abrir, faz cara de dúvida diante do que não existe ainda e dorme quando ninguém mexe. Com
+     "reduzir movimento" do sistema, as animações param (o olhar continua seguindo). É desenhado em código (grade de
+     pixels), sem arquivo de imagem nem dependência, e também vira o ícone do aplicativo.
+  4. **Estilo terminal minimalista.** Interface em IBM Plex Mono (já embutida pelo `@fontsource/ibm-plex-mono`);
+     rótulos em maiúsculas com "/" e atalhos entre colchetes (`[~] Início`); grade pontilhada; linhas tracejadas em
+     ângulo reto; cartões com faixa no topo e sombra dura; cantos retos; barra de status com respostas em forma de
+     prompt (`> …`).
+  5. **Paleta da base estrutural:** só preto, branco e suas variações, mais verde-oliva — `#7b8a3b` no Cogito,
+     destaque `#a3ae5e` no tema escuro e `#5f6b28` no claro. Tema escuro sobre preto; tema claro sobre creme
+     (`#ebe6d3`, variação de branco). Vale para o app inteiro, inclusive o RPG e os pilares futuros (Finanças com visual
+     inspirado numa carteira).
+  6. **Exceções:** (a) as cores escolhidas pelo usuário (campanhas, fichas, cartas, texto e imagens dos livros) não
+     mudam, e os seletores de cor continuam oferecendo todas as cores de antes — são conteúdo, não estrutura;
+     (b) o vermelho continua indicando perigo e erro (excluir, falhas); (c) o tema de Natal continua (ADR-010), com o
+     visual em 8 bits/terminal.
+- **Substitui:** o ADR-013 (azul-lavanda) e, no ADR-011, o verde-limão do RPG. Os princípios do `DESIGN_SYSTEM.md`
+  (Inter, cantos arredondados, nada de estética de jogo) foram revistos.
+- **Alternativas:** manter o Design System da 1.0-b (lavanda, Inter); a primeira versão do protótipo (planetas coloridos,
+  mascote azul com contorno, fonte de pixel). Preteridas pelo dono do produto.
+- **Volta atrás:** só interface; nenhum arquivo do usuário muda de lugar ou de formato.

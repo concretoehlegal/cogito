@@ -2,7 +2,8 @@
 
 O COGITO é uma ferramenta **generalista** (ADR-014). Quatro pilares formam o app; o RPG vira uma **extensão à parte**
 (ADR-016). Estado: **existente** (já no app), **planejado** (com versão prevista). Nada planejado aparece como botão
-ativo no app.
+ativo no app. Na tela Início, cada pilar e cada extensão é um planeta da constelação em volta do Cogito (ADR-017);
+os que ainda não existem aparecem apagados, com a versão prevista.
 
 ## Os quatro pilares
 | Pilar | Nome no código | Estado | Versão | Base no código atual |
@@ -36,7 +37,8 @@ links. Cada nota é um arquivo legível na pasta do usuário. Base: o quadro do 
 Controle de finanças pessoais: contas, lançamentos, categorias, orçamento e relatórios, tudo local. Dados privados,
 isolados de ambientes compartilhados por padrão; sem Open Finance, conexões bancárias, operações reais, recomendações
 de ativos ou cotações pagas; nada aparece na página Início sem consentimento explícito. Escopo fechado numa
-especificação própria antes de começar.
+especificação própria antes de começar. Visual: inspirado numa **carteira**, dentro da identidade do app (estilo
+terminal, preto, branco e oliva — ADR-017).
 
 ## Editor de imagens e criação
 Edição de fotos e criação gráfica no espírito do Affinity: camadas, ajustes (exposição, curvas, cor), seleção e
@@ -48,7 +50,8 @@ arriscado (desempenho com imagens grandes, memória, GPU), e começa por uma esp
 Hoje: campanhas com quadro infinito, fichas e cartas, sistema de regras editável com 7 modelos (COGITO, D&D 5e, Call
 of Cthulhu, Ordem Paranormal, Daggerheart, Pathfinder 2e, em branco). Alvo: extensão separada do app (ADR-016), que
 usa o quadro do pilar Quadro e Memórias e o registro de objetos do Core em vez de duplicá-los. Quem já tem campanhas
-continua com acesso a elas.
+continua com acesso a elas. O visual segue a paleta do app (o verde-limão sai — ADR-017); as cores que o usuário
+escolhe para campanhas, fichas e cartas continuam como estão.
 
 ## Fora dos pilares
 Planilhas (Sheets) e Projetos/tarefas saíram das versões planejadas; ficam como ideias para depois dos quatro pilares,

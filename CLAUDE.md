@@ -49,7 +49,8 @@ Antes de entregar qualquer mudança: `npm run typecheck && npm run lint && npm t
 5. **Plataforma-alvo atual: Windows** (ADR-007). Não gaste esforço com macOS/Linux por enquanto, mas não use nada que
    impeça o porte (caminhos com `path`, atalhos com `ctrlKey || metaKey`).
 6. **Dependências**: verificar licença antes; nada comercial ou pago sem aprovação; registrar em `docs/DECISIONS.md`.
-7. **Interface em português brasileiro**, texto direto, sem emojis como ícones estruturais.
+7. **Interface em português brasileiro**, texto direto, sem emojis como ícones estruturais. Visual pelo ADR-017:
+   estilo terminal, base em preto, branco e verde-oliva (cores escolhidas pelo usuário e o vermelho de perigo ficam).
 8. **Trabalhe em passos pequenos e verificáveis**; atualize `docs/BACKLOG.md` (estado real: planejado → em andamento →
    implementado → testado → concluído) e `CHANGELOG.md`.
 9. **Publicação**: um push no `main` que muda a versão do `package.json` publica uma Release automaticamente
