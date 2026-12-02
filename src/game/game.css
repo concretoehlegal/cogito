@@ -1,8 +1,8 @@
 /* COGITO — peças de jogo compartilhadas (cartas, cartas de personagem, ícones) e o tema noir. */
 
 /* abas segmentadas */
-.seg { display: flex; gap: 2px; margin: 10px 12px 6px; padding: 3px; border-radius: 11px; background: var(--pill); border: 1px solid var(--border); flex: none; }
-.seg button { flex: 1; min-width: 0; height: 28px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--muted); font: 500 12.5px/1 var(--f-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 8px; }
+.seg { display: flex; gap: 2px; margin: 10px 12px 6px; padding: 3px; border-radius: 0; background: var(--pill); border: 1px solid var(--border); flex: none; }
+.seg button { flex: 1; min-width: 0; height: 28px; border: 1px solid transparent; border-radius: 0; background: transparent; color: var(--muted); font: 500 12.5px/1 var(--f-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 8px; }
 .seg button:hover { color: var(--text); }
 .seg button.on { background: var(--raised); color: var(--text); border-color: var(--border); box-shadow: var(--lift); }
 .home-seg { margin: 0 0 28px; max-width: 420px; }
