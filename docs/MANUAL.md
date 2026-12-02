@@ -79,18 +79,16 @@ Para copiar seus livros para outro computador ou fazer um backup externo, basta 
 
 ## Visual e fontes
 
-**Edição de Natal**: luzinhas no alto da janela e gorro no logo. As luzes fazem o **pisca-pisca clássico** (sequência,
+**Edição de Natal**, em 8 bits: luzinhas de pixels no alto da janela e gorro em pixel art no Cogito do logo. As luzes fazem o **pisca-pisca clássico** (sequência,
 alternado, todas piscam, ondas, acende devagar, cintilante, combinação e acesas, em ciclo). Em ⚙ Configurações →
 **Enfeites de Natal** escolha **Pisca-pisca** (o programa clássico), **Suave** (cintilar devagar) ou **Sempre acesas**, ou desligue os enfeites.
 
-Paleta cinza (escuro: `#0A0A0A` `#171717` `#262626` `#373737` … `#FAFAFA`; claro: o inverso) com um único destaque
-**verde-limão fluorescente** `#B8FF2C` nos botões principais, itens ativos e links. A tela inicial tem uma **barra
-lateral** com as áreas, Configurações e a pasta dos dados (ver **Tela Início**). A tela Início já usa o visual novo
-(estilo terminal, preto, branco e verde-oliva); o resto do app passa para ele nas próximas etapas.
+Visual em **estilo terminal**: preto, branco e suas variações (no tema claro, um creme), cantos retos, sombras duras e
+um único destaque, o **verde-oliva** (`#A3AE5E` no escuro, `#5F6B28` no claro), nos botões principais, itens ativos e
+links. O vermelho só aparece em perigo e erro (excluir, falhas). As cores que você escolhe para campanhas, fichas,
+cartas e livros não mudam, e os seletores de cor oferecem as mesmas cores de sempre. O Planejador fica sempre escuro.
 
-**Interface**: Inter (embutida). **Fichas e cartas de personagem**: IBM Plex Mono (embutida).
-
-**Interface**: Inter (embutida).
+**Interface, fichas e cartas**: IBM Plex Mono (embutida).
 
 **Páginas do livro** (o que vai para o PDF):
 

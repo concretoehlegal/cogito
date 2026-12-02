@@ -9,9 +9,8 @@ import { FORMATS, type PageFormat } from '../model';
 import { createBook, deleteBook, openBook, refreshBooks, renameBookOnDisk, setHomeTab, setTheme, useApp, type HomeTab } from '../store';
 import { PlanList } from '../planner/PlanList';
 import { PILLARS, isOpen, type Pillar } from '../lib/constellation';
-import { Cogito } from './Cogito';
 import { Constellation } from './Constellation';
-import { TitleStrip, XmasLights } from './Logo';
+import { BrandLogo, TitleStrip, XmasLights } from './Logo';
 import { Settings } from './Settings';
 import { IconLibrary } from './icons';
 import { xmasOn } from '../lib/season';
@@ -113,7 +112,7 @@ export function Home() {
     <div className={`home hub home-${tab}`}>
       <TitleStrip />
       <header className="hub-top">
-        <span className="hub-logo"><Cogito logo scale={2} /></span>
+        <span className="hub-logo"><BrandLogo size={36} /></span>
         <div className="hub-brand"><b>COGITO</b><span>Área de trabalho local</span></div>
         <span className="grow" />
         {info.version && <span className="hub-ver">V.{info.version}</span>}

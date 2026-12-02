@@ -23,8 +23,12 @@ Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app
   prompt e `[T]` para trocar o tema. O Cogito também é o novo logo no alto da tela inicial.
 
 ### Visual
-- **Identidade nova** (em andamento): estilo terminal, preto, branco e verde-oliva. Já vale na tela Início; o resto do
-  app passa para ela nas próximas etapas.
+- **Identidade nova em todo o app**: estilo terminal, com IBM Plex Mono na interface, cantos retos, sombras duras,
+  preto, branco e suas variações (creme no tema claro) e o **verde-oliva** como único destaque. O verde-limão saiu do
+  Planejador. O vermelho continua só para perigo e erro. As cores que você escolhe para campanhas, fichas, cartas e
+  livros não mudam, nem a aparência das páginas dos livros (e dos PDFs).
+- O **Cogito** é o novo logo, também no Escritor.
+- **Natal em 8 bits**: luzinhas de pixels, com brilho em degrau, e um gorro em pixel art no Cogito.
 - **Design System**: cores, raios, tipografia e espaçamento vêm de um conjunto único de tokens, nos temas claro e escuro.
 - Botões com fundo liso e cantos menos arredondados; barra lateral do início sem degradês.
 - **Enfeites de Natal** com três modos: **na época** (de 15 de novembro a 6 de janeiro, o padrão), **sempre** ou
