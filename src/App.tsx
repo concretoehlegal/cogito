@@ -22,6 +22,7 @@ import { Shell, type RailItem, type ShellTab } from './core/Shell';
 import { say } from './core/status';
 import { visibleModules } from './core/modules';
 import { useExtensions } from './core/useExtensions';
+import { touchObject } from './core/objects';
 import { Settings } from './components/Settings';
 import { StatusSave } from './components/SaveIndicator';
 import './game/game.css';
@@ -110,6 +111,9 @@ export function App() {
   useEffect(() => { if (screen === 'editor' && bookId && bookTitle !== undefined) trackOpen({ kind: 'livro', id: bookId, title: bookTitle }); }, [screen, bookId, bookTitle]);
   useEffect(() => { if (screen === 'plano' && planId && planName !== undefined) trackOpen({ kind: 'campanha', id: planId, title: planName }); }, [screen, planId, planName]);
   useEffect(() => { if (booksLoaded) syncBooks(books); }, [books, booksLoaded]);
+  // Recentes (1.0-e): cada documento que abre numa aba fica registrado.
+  useEffect(() => { if (screen === 'editor' && bookId) touchObject(bookId); }, [screen, bookId]);
+  useEffect(() => { if (screen === 'plano' && planId) touchObject(planId); }, [screen, planId]);
   // Ctrl+Tab / Ctrl+Shift+Tab trocam de aba; Ctrl+W fecha a aba do documento ativo.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -146,6 +150,8 @@ export function App() {
       active: (p.id === 'escrita' && screen === 'editor') || (p.id === 'rpg' && screen === 'plano'),
       onClick: () => { const to = area[p.id]; if (to) void goArea(to); else say(`> ${p.name.toLowerCase()}: em breve, na versão ${p.plannedFor}`); },
     })),
+    { section: 'Arquivos', key: '@', label: 'Recentes', onClick: () => { void goArea('recentes'); } },
+    { section: 'Arquivos', key: '+', label: 'Favoritos', onClick: () => { void goArea('favoritos'); } },
     { section: 'Sistema', key: '=', label: 'Configurações', onClick: () => setSettings(true) },
     { section: 'Sistema', key: '/', label: 'Pasta dos dados', onClick: () => { void api.openDataFolder(); } },
   ];

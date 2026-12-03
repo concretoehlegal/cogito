@@ -79,3 +79,14 @@
 }
 .hub-none { padding: 4px 6px; color: var(--hub-ink3); }
 .hub-none .link-btn { padding: 0; font: inherit; color: var(--hub-ink2); }
+
+/* ── Arquivos: Recentes e Favoritos (1.0-e) ── */
+.arq-empty { color: var(--hub-ink2); }
+.arq-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hub-line); }
+.arq-row { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--hub-line); }
+.arq-open { flex: 1; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 10px 8px; border: 1px solid transparent; background: none; color: var(--hub-ink); font: inherit; font-family: var(--hub-font); text-align: left; }
+.arq-open:hover, .arq-open:focus-visible { border-color: var(--hub-ink); outline: none; }
+.arq-key { color: var(--hub-ink2); }
+.arq-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arq-kind, .arq-when { color: var(--hub-ink2); font-size: 12.5px; white-space: nowrap; text-transform: uppercase; }
+.book-card .book-fav { position: absolute; top: 18px; left: 18px; background: rgba(0, 0, 0, .35); }

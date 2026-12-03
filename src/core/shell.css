@@ -57,3 +57,8 @@
 .panel-toggle-r { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px; border: 1px solid var(--line-2); background: none; color: var(--text-1); font: 500 12.5px/1 var(--font-ui); text-transform: uppercase; white-space: nowrap; flex: none; }
 .panel-toggle-r:hover, .panel-toggle-r:focus-visible { border-color: var(--text-1); outline: none; }
 .lazy-wait { display: grid; place-items: center; height: 100%; min-height: 120px; color: var(--text-2); font: 500 13px/1 var(--font-ui); }
+
+/* ── favoritos e arquivos (1.0-e) ── */
+.fav-star { display: inline-grid; place-items: center; width: 28px; height: 28px; flex: none; border: 1px solid transparent; background: none; color: var(--text-3); }
+.fav-star:hover, .fav-star:focus-visible { color: var(--text-1); border-color: var(--line-2); outline: none; }
+.fav-star.on { color: var(--accent); }

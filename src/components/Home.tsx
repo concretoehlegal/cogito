@@ -13,6 +13,9 @@ import { visibleModules } from '../core/modules';
 import { useExtensions } from '../core/useExtensions';
 import { loadRpg } from '../rpgBridge';
 import { Constellation } from './Constellation';
+import { Arquivos } from './Arquivos';
+import { FavStar } from '../core/FavStar';
+import { refreshObjects } from '../core/objects';
 import { XmasLights } from './Logo';
 import { say } from '../core/status';
 import { toggleTheme } from '../core/Shell';
@@ -49,7 +52,9 @@ function NewBookDialog({ onClose }: { onClose: () => void }) {
 }
 
 /** Título da área aberta (no topo do conteúdo, em forma de caminho). */
-const CRUMB: Record<HomeTab, string> = { inicio: 'Início / Constelação', livros: 'Escrita / Livros', planejador: 'RPG / Campanhas' };
+const CRUMB: Record<HomeTab, string> = {
+  inicio: 'Início / Constelação', livros: 'Escrita / Livros', planejador: 'RPG / Campanhas', recentes: 'Arquivos / Recentes', favoritos: 'Arquivos / Favoritos',
+};
 /** Área da tela inicial que cada pilar abre (os que ainda não existem não abrem nada). */
 const TAB_OF: Partial<Record<Pillar['id'], HomeTab>> = { escrita: 'livros', rpg: 'planejador' };
 const lower = (t: string) => t.toLowerCase();
@@ -69,7 +74,7 @@ export function Home() {
   const [settings, setSettings] = useState(false);
   const [dataDir, setDataDir] = useState('');
   const xmas = useApp((st) => xmasOn(st.prefs.xmas));
-  useEffect(() => { void refreshBooks(); api.info().then((i) => setDataDir(i.dataDir), () => {}); }, []);
+  useEffect(() => { void refreshBooks(); void refreshObjects(); api.info().then((i) => setDataDir(i.dataDir), () => {}); }, []);
   // O Planejador usa o tema noir de Cair da Noite.
   useEffect(() => {
     document.documentElement.classList.toggle('noir', tab === 'planejador');
@@ -117,6 +122,11 @@ export function Home() {
             {PILLARS.filter((p) => p.kind === 'extensao').map(navItem)}
             {!PILLARS.some((p) => p.kind === 'extensao') && <li className="hub-none">Nenhuma ligada · <button type="button" className="link-btn" onClick={() => setSettings(true)}>Configurações</button></li>}
           </ul>
+          <h3>/ Arquivos</h3>
+          <ul>
+            <li><button type="button" className={`hub-nav${tab === 'recentes' ? ' on' : ''}`} aria-current={tab === 'recentes' ? 'page' : undefined} onClick={() => setHomeTab('recentes')}><span>[@] Recentes</span></button></li>
+            <li><button type="button" className={`hub-nav${tab === 'favoritos' ? ' on' : ''}`} aria-current={tab === 'favoritos' ? 'page' : undefined} onClick={() => setHomeTab('favoritos')}><span>[+] Favoritos</span></button></li>
+          </ul>
           <h3>/ Sistema</h3>
           <ul>
             <li><button type="button" className="hub-nav" onClick={() => setSettings(true)}><span>[=] Configurações</span></button></li>
@@ -137,7 +147,7 @@ export function Home() {
           {tab === 'inicio' ? <Constellation pillars={PILLARS} onOpen={open} onSay={say} /> : (
           <div className="hub-page">
           <div className="home-inner">
-          {tab === 'planejador' ? <Suspense fallback={<div className="lazy-wait">Carregando o RPG…</div>}><PlanList /></Suspense> : (<>
+          {tab === 'recentes' || tab === 'favoritos' ? <Arquivos mode={tab} /> : tab === 'planejador' ? <Suspense fallback={<div className="lazy-wait">Carregando o RPG…</div>}><PlanList /></Suspense> : (<>
           <div className="home-head">
             <div>
               <h2>Meus livros</h2>
@@ -159,6 +169,7 @@ export function Home() {
             {books.map((b) => (
               <div key={b.id} className="book-card" role="button" tabIndex={0} onClick={() => { void openBook(b.id); }} onKeyDown={(e) => { if (e.key === 'Enter') void openBook(b.id); }}>
                 <div className="book-cover"><IconLibrary size={40} /></div>
+                <span className="book-fav"><FavStar id={b.id} title={b.title} /></span>
                 <div className="book-info">
                   <strong title={b.title}>{b.title}</strong>
                   <span className="muted">{b.pageCount} página(s) · {b.chapterCount} capítulo(s) · {b.format}</span>

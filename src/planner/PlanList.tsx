@@ -8,6 +8,8 @@ import { GameIcon, IconPicker } from '../game/icons';
 import type { PlanMeta } from '../game/types';
 import { PRESETS, presetById } from '../game/system';
 import { openPlan, planFileUrl } from './state';
+import { FavStar } from '../core/FavStar';
+import { refreshObjects } from '../core/objects';
 import './planner.css';
 
 export const PLAN_COLORS = ['#b8ff2c', '#7aa7d6', '#a493c4', '#d77a6e', '#c99a62', '#d8c26a', '#6bb5ad', '#d4d4d4'];
@@ -115,6 +117,7 @@ function Thumb({ m, size = 40 }: { m: PlanMeta; size?: number }) {
 }
 
 export function PlanList() {
+  useEffect(() => { void refreshObjects(); }, []);
   const [items, setItems] = useState<PlanMeta[] | null>(null);
   const [dialog, setDialog] = useState<{ meta: PlanMeta | null } | null>(null);
   const [sort, setSort] = useState<Sort>('recentes');
@@ -214,6 +217,7 @@ export function PlanList() {
                 <span className="pd-row-name"><strong title={m.name}>{m.name}</strong><small>{ago(m.updatedAt)}</small></span>
                 <span className="pd-chip">{m.nodes} ficha{m.nodes === 1 ? '' : 's'}</span>
                 <span className="pd-row-n">{m.characters + m.enemies}<small> pers.</small></span>
+                <FavStar id={m.id} title={m.name} />
               </div>
             ))}
             {!list.length && <p className="muted small" style={{ padding: 12 }}>Nenhuma campanha com esse nome.</p>}

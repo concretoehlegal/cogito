@@ -18,6 +18,13 @@ rolagem e os dados) é uma **extensão**: liga e desliga em ⚙ Configurações 
 começa com ela ligada; numa instalação nova ela vem desligada. Desligar só esconde: nenhuma campanha ou livro é
 apagado, e livros com blocos de RPG continuam abrindo e exportando iguais. Religar mostra tudo de novo.
 
+## Arquivos: Recentes e Favoritos
+
+Na navegação da Início (e no trilho dos documentos), a seção **/ Arquivos**: `[@] Recentes` lista os livros e
+campanhas abertos por último neste computador; `[+] Favoritos`, os marcados com a **estrela** — nos cartões de livro e
+nas linhas de campanha. Um clique abre o documento na aba dele. Campanhas só aparecem com o RPG ligado. Favoritos e
+recentes ficam em `Documentos\COGITO\.cogito` e acompanham a pasta numa cópia de segurança.
+
 ## Tela Início
 
 O app sempre abre na **Início**: uma constelação com o **Cogito** — o mascote, um olho em pixel art com bracinhos e

@@ -17,7 +17,7 @@ export type RightTab = 'inserir' | 'dados' | 'biblioteca' | 'anexos';
  * As áreas da tela inicial: Início (constelação), livros (Escrita) e campanhas (RPG). O app sempre abre na Início
  * (ADR-017); a área aberta por último não é mais lembrada entre sessões.
  */
-export type HomeTab = 'inicio' | 'livros' | 'planejador';
+export type HomeTab = 'inicio' | 'livros' | 'planejador' | 'recentes' | 'favoritos';
 
 export interface Viewer { key: string; kind: 'pdf' | 'image' | 'other'; title: string; url: string; source: 'biblioteca' | 'anexo'; name?: string }
 export interface Prefs {

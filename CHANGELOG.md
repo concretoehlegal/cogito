@@ -32,6 +32,9 @@ Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app
   instalações novas começam sem ele. Desligado, somem o planeta, a navegação, as abas de campanha e, no Escritor, os
   blocos de RPG, a tabela de rolagem e os dados — sem apagar nada.
 
+- **Recentes e Favoritos**: em "/ Arquivos", livros e campanhas juntos; a estrela marca favoritos nos cartões de
+  livro e nas linhas de campanha. Ficam guardados na própria pasta do COGITO (`.cogito`), sem mexer nos seus arquivos.
+
 ### Visual
 - **Identidade nova em todo o app**: estilo terminal, com IBM Plex Mono na interface, cantos retos, sombras duras,
   preto, branco e suas variações (creme no tema claro) e o **verde-oliva** como único destaque. O verde-limão saiu do

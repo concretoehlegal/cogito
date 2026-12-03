@@ -25,7 +25,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await win.waitForSelector('.page-content');
   const rpgParts = async () => [await win.locator('.rail-btn[title="Dados"]').count(), await win.locator('.insert-panel h4:has-text("Blocos de RPG")').count(), await win.locator('.insert-btn:has-text("Tabela de rolagem")').count()].join('');
   ok('Escritor sem aba Dados, blocos de RPG e tabela de rolagem', (await rpgParts()) === '000');
-  ok('trilho sem [&]', (await win.locator('.shell-rail-item .k').allTextContents()).join('') === '[~][#][*][$][%][=][/]');
+  ok('trilho sem [&]', (await win.locator('.shell-rail-item .k').allTextContents()).join('') === '[~][#][*][$][%][@][+][=][/]');
 
   // ligar pelas Configurações (pelo trilho)
   await win.click('.shell-rail-item:has-text("[=]")'); await win.waitForSelector('.rpg-switch');
