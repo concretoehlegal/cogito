@@ -1,8 +1,9 @@
 /* Painel direito: inserir conteúdo, rolar dados, biblioteca de PDFs e anexos de consulta. */
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { PanelToggle } from '../core/PanelToggle';
 import {
   Dices, ExternalLink, FilePlus2, FileText, FileType2, Heading1, Heading2, Heading3, ImageIcon, MessageSquareQuote, MoreHorizontal,
-  Pencil, Plus, ScrollText, Search, Shield, Skull, Sparkles, Table2, Trash2, X,
+  Pencil, Plus, ScrollText, Search, Shield, Skull, Sparkles, Table2, Trash2,
 } from 'lucide-react';
 import { api, errorText, formatBytes, type LibraryItem, type RefFile } from '../api';
 import { DICE, HISTORY_LIMIT, pushHistory, roll, type RollResult } from '../lib/dice';
@@ -48,7 +49,7 @@ export function RightPanel({ onSettings }: { onSettings: () => void }) {
         <div className="right-panel" style={{ '--w': `${panelWidth}px` } as React.CSSProperties}>
           <header className="panel-head">
             <h3>{TABS.find((t) => t.id === tab)?.label}</h3>
-            <button className="icon-btn" title="Recolher painel" onClick={() => setRightTab(null)}><X size={16} /></button>
+            <PanelToggle open onToggle={() => setRightTab(null)} />
           </header>
           <div className="panel-body">
             {tab === 'inserir' && <InsertPanel />}

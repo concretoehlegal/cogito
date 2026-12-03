@@ -11,7 +11,7 @@ const results = []; const ok = (n, c, x = '') => results.push(`${c ? 'PASS' : 'F
   await openArea(win, 'Escrita');
   await win.click('text=Novo livro'); await win.fill('.modal input', 'Livro - Exemplo'); await win.click('.modal >> text=Criar livro');
   await win.waitForSelector('.page-content');
-  await win.click('.right-panel .icon-btn');           // fecha o painel Inserir
+  await win.click('.right-panel .panel-toggle-r');           // fecha o painel Inserir
 
   // 1) lado a lado já na página 1 de um livro com 1 página
   await win.click('.status-pill [title="Duas páginas lado a lado"]'); await sleep(400);

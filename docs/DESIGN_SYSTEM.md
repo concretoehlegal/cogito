@@ -88,8 +88,9 @@ abas, menu, diálogo (`Modal` atual), aviso (toast atual), dica, painel redimens
 estado vazio, indicador de carregamento, seletor de ícones (`IconPicker`).
 
 ## Estrutura da janela (1.0-c, ADR-018)
-Feito: barra superior (Cogito, abas, tema; área de arrastar com espaço para os botões do Windows) e barra de status
-(sistema local, salvamento do documento, resposta `> …`, versão) — `src/core/Shell.tsx`. Planejado abaixo; o que
+Feito: barra superior (Cogito, abas, tema; área de arrastar com espaço para os botões do Windows), barra de status
+(sistema local, salvamento do documento, resposta `> …`, versão), trilho de navegação nos documentos — `src/core/Shell.tsx` —
+e painel direito recolhível com o mesmo botão (`[»]`/`[«]`) e atalho (`Ctrl+.`) — `src/core/PanelToggle.tsx`. Planejado abaixo; o que
 depende de etapas futuras fica oculto até existir.
 Barra superior (marca, abas abertas, navegação, busca universal, ações, controles da janela) · barra lateral esquerda
 (Início, Arquivos, Recentes, Favoritos, Lixeira; ferramentas; Configurações, Perfil, Plano, Ajuda) · área central ·

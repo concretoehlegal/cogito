@@ -24,6 +24,8 @@ export interface Prefs {
   sound: boolean; volume: number; diceAnim: boolean; spell: boolean; uiScale: number; leftWidth: number; rightWidth: number; diceColor: string;
   /** Larguras das barras do Planejador. */
   planLeftWidth: number; planRightWidth: number;
+  /** Painel direito do Planejador aberto (Ctrl+. ou [»] recolhe). */
+  planRightOpen: boolean;
   /** Enfeites de Natal (luzinhas e gorro no logo): automático na época (15/11 a 6/1), sempre ou desligado. */
   xmas: SeasonPref;
   /** Como as luzinhas piscam: programa clássico de pisca-pisca, cintilar suave ou sempre acesas. */
@@ -68,7 +70,7 @@ export const useApp = create<AppState>(() => ({
   save: { state: 'saved' }, contentRev: {}, epoch: 0, activeEditor: null, toasts: [], viewer: null,
   theme: stored('cogito.theme', 'dark'), leftOpen: true, rightTab: stored('cogito.rightTab', 'inserir'),
   renaming: null, busy: null,
-  prefs: { sound: true, volume: 0.6, diceAnim: true, spell: true, uiScale: 1, leftWidth: 286, rightWidth: 300, diceColor: '#f2f2f2', planLeftWidth: 84, planRightWidth: 340, xmas: 'auto', xmasAnim: 'classica', ...stored<Partial<Prefs>>('cogito.prefs', {}) },
+  prefs: { sound: true, volume: 0.6, diceAnim: true, spell: true, uiScale: 1, leftWidth: 286, rightWidth: 300, diceColor: '#f2f2f2', planLeftWidth: 84, planRightWidth: 340, planRightOpen: true, xmas: 'auto', xmasAnim: 'classica', ...stored<Partial<Prefs>>('cogito.prefs', {}) },
 }));
 
 // Preferência antiga dos enfeites (liga/desliga) → modo novo.

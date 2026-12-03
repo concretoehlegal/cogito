@@ -2,8 +2,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BookCopy, ChevronLeft, ChevronRight, Minus, PanelLeft, Plus, RectangleVertical } from 'lucide-react';
 import { flatPages } from '../model';
-import { saveNow, setLeftOpen, setRightTab, setViewMode, setZoom, stepPage, useApp } from '../store';
+import { type RightTab, saveNow, setLeftOpen, setRightTab, setViewMode, setZoom, stepPage, useApp } from '../store';
 import { LeftPanel } from './LeftPanel';
+import { usePanelShortcut } from '../core/PanelToggle';
 import { ResizeHandle } from './ResizeHandle';
 import { RightPanel } from './RightPanel';
 import { StatusSave } from './SaveIndicator';
@@ -56,12 +57,19 @@ function StatusPill({ showSave }: { showSave: boolean }) {
   );
 }
 
+/** Última aba do painel direito, para Ctrl+. reabrir onde estava. */
+let lastRightTab: RightTab = 'inserir';
+
 export function EditorScreen() {
   const sel = useApp((s) => s.sel);
   const viewer = useApp((s) => s.viewer);
   const leftOpen = useApp((s) => s.leftOpen);
   const rightTab = useApp((s) => s.rightTab);
   const [settings, setSettings] = useState(false);
+  usePanelShortcut(() => {
+    const t = useApp.getState().rightTab;
+    if (t) { lastRightTab = t; setRightTab(null); } else setRightTab(lastRightTab);
+  });
   const [ratio, setRatio] = useState(0.5);
   const mainRef = useRef<HTMLDivElement>(null);
   const width = useWindowWidth();

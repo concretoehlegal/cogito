@@ -24,7 +24,8 @@ Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app
 
 - **Abas e barra de status** em todas as telas: `[~] Início` e vários livros e campanhas abertos ao mesmo tempo;
   trocar de aba grava o documento atual; `×` fecha (grava antes); `Ctrl+Tab`, `Ctrl+Shift+Tab` e `Ctrl+W`; dentro dos
-  documentos, um trilho fino de navegação à esquerda (`[»]` mostra os nomes); o tema troca de qualquer lugar; a barra de status mostra se está salvo. Saem o botão do logo no
+  documentos, um trilho fino de navegação à esquerda (`[»]` mostra os nomes); o painel da direita recolhe com `[»]`
+  ou `Ctrl+.`, no Escritor e no Planejador; o tema troca de qualquer lugar; a barra de status mostra se está salvo. Saem o botão do logo no
   Escritor e o "← Campanhas" do Planejador, que as abas substituem.
 
 ### Visual

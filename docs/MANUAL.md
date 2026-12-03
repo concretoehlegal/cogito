@@ -29,7 +29,10 @@ Início grava e deixa a aba aberta; o `×` da aba grava e fecha. Atalhos: `Ctrl+
 
 Dentro de um livro ou campanha, à esquerda, o **trilho de navegação**: só as teclas (`[~]` Início, `[#]` Escrita,
 `[&]` RPG, `[=]` Configurações, `[/]` Pasta dos dados; as áreas que ainda não existem aparecem apagadas). `[»]` abre o
-trilho com os nomes; `Esc` ou um clique fora fecha. Ir a outra área grava o documento, que continua na sua aba. No canto, `[T] Tema` troca claro e escuro em qualquer tela. Embaixo,
+trilho com os nomes; `Esc` ou um clique fora fecha. Ir a outra área grava o documento, que continua na sua aba.
+
+O **painel da direita** (Inserir, Dados… no Escritor; a ficha selecionada no Planejador) recolhe e volta com o botão
+`[»]`/`[«]` ou com `Ctrl+.`. No Escritor ele reabre na mesma aba; no Planejador, o app lembra se você o deixou recolhido. No canto, `[T] Tema` troca claro e escuro em qualquer tela. Embaixo,
 a **barra de status** mostra se o documento está salvo, a resposta como num terminal e a versão do app.
 
 À esquerda, a **navegação**: `[~] Início`, `[#] Escrita`, as áreas que ainda não existem, `[&] RPG`, `[=] Configurações`

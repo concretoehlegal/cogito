@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ImagePlus, Link2, Maximize, Minus, MousePointer2, Plus, Redo2, Search, SquarePen, Type, Undo2 } from 'lucide-react';
 import { api, errorText } from '../api';
-import { toast, useApp } from '../store';
+import { setPrefs, toast, useApp } from '../store';
+import { PanelToggle, usePanelShortcut } from '../core/PanelToggle';
 import { ResizeHandle } from '../components/ResizeHandle';
 import { GameIcon } from '../game/icons';
 import type { NodeType } from '../game/types';
@@ -36,6 +37,9 @@ export function PlanScreen() {
   const [tool, setTool] = useState<Tool>('mover');
   const leftW = useApp((st) => st.prefs.planLeftWidth);
   const rightW = useApp((st) => st.prefs.planRightWidth);
+  const rightOpen = useApp((st) => st.prefs.planRightOpen);
+  const toggleRight = () => setPrefs({ planRightOpen: !useApp.getState().prefs.planRightOpen });
+  usePanelShortcut(toggleRight);
   useEffect(() => {
     const open = (e: Event) => setSheetId(String((e as CustomEvent).detail ?? ''));
     window.addEventListener('plan:open-sheet', open);
@@ -120,8 +124,9 @@ export function PlanScreen() {
         </div>
         <button className="icon-btn" title="Desfazer (Ctrl+Z)" disabled={!canUndo} onClick={undo}><Undo2 size={16} /></button>
         <button className="icon-btn" title="Refazer (Ctrl+Y)" disabled={!canRedo} onClick={redo}><Redo2 size={16} /></button>
+        <PanelToggle open={rightOpen} onToggle={toggleRight} />
       </header>
-      <div className="plan-body" style={{ gridTemplateColumns: `${leftW}px 6px minmax(0, 1fr) 6px ${rightW}px` }}>
+      <div className="plan-body" style={{ gridTemplateColumns: rightOpen ? `${leftW}px 6px minmax(0, 1fr) 6px ${rightW}px` : `${leftW}px 6px minmax(0, 1fr) 8px` }}>
         <nav className={`plan-tools${leftW > 150 ? ' wide' : ''}`} aria-label="Criar no quadro">
           <div className="plan-toolset" role="radiogroup" aria-label="Ferramentas">
             <button className={`plan-tool${tool === 'mover' ? ' on' : ''}`} title="Mover (V) — arraste para mover; segure Shift para alinhar com as guias; setas empurram" onClick={() => setTool('mover')}><MousePointer2 size={19} /><span>Mover</span></button>
@@ -144,8 +149,8 @@ export function PlanScreen() {
         </nav>
         <ResizeHandle side="left" panel="planLeft" />
         <main className="plan-main"><Canvas plan={plan} search={search} textLinks={textLinks} tool={tool} onToolDone={() => setTool('mover')} /></main>
-        <ResizeHandle side="right" panel="planRight" />
-        <aside className="plan-panel"><NodePanel /></aside>
+        {rightOpen && <ResizeHandle side="right" panel="planRight" />}
+        {rightOpen ? <aside className="plan-panel"><NodePanel /></aside> : <span />}
       </div>
       <SystemEditorHost />
       {sheetId && (() => { const n = plan.nodes.find((m) => m.id === sheetId); return n ? <Ficha n={n} planId={plan.id} sys={plan.system ?? DEFAULT_SYSTEM()} onClose={() => setSheetId(null)} onEdit={() => { setSheetId(null); select([n.id]); }} /> : null; })()}
