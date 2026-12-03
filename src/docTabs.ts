@@ -8,7 +8,7 @@ import { create } from 'zustand';
 import { confirmDialog } from './components/ui';
 import { closeBook, openBook, setHomeTab, useApp, type HomeTab } from './store';
 import type { BookMeta } from './model';
-import { closePlan, openPlan, usePlan } from './planner/state';
+import { closePlan, openPlan, useRpgDoc } from './rpgBridge';
 
 export type DocKind = 'livro' | 'campanha';
 export interface DocRef { kind: DocKind; id: string }
@@ -21,8 +21,8 @@ const same = (a: DocRef, b: DocRef) => a.kind === b.kind && a.id === b.id;
 export function activeDoc(): DocRef | null {
   const s = useApp.getState();
   if (s.screen === 'editor' && s.book) return { kind: 'livro', id: s.book.id };
-  const plan = usePlan.getState().plan;
-  if (s.screen === 'plano' && plan) return { kind: 'campanha', id: plan.id };
+  const plan = useRpgDoc.getState().id;
+  if (s.screen === 'plano' && plan) return { kind: 'campanha', id: plan };
   return null;
 }
 

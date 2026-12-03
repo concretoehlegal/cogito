@@ -16,14 +16,6 @@ import { DEFAULT_SYSTEM, kindLabel } from '../game/system';
 import { edit, redo, select, undo, usePlan } from './state';
 import './planner.css';
 
-/** Estado de gravação da campanha (aparece na barra de status da shell). */
-export function SaveBadge() {
-  const save = usePlan((s) => s.save);
-  const at = usePlan((s) => s.savedAt);
-  const text = save === 'saving' ? 'Salvando…' : save === 'pending' ? 'Alterações pendentes' : save === 'error' ? 'Erro ao salvar' : `Salvo · ${new Date(at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
-  return <span className={`plan-save ${save}`}>{text}</span>;
-}
-
 export function PlanScreen() {
   const plan = usePlan((s) => s.plan);
   const canUndo = usePlan((s) => s.past.length > 0);

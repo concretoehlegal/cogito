@@ -2,15 +2,16 @@
  * Tela inicial (ADR-017): cabeçalho com o Cogito, navegação em estilo terminal, a constelação dos pilares (Início),
  * a lista de livros (Escrita) ou de campanhas (RPG), e a barra de status com as respostas em forma de prompt.
  */
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { BookOpen, MoreHorizontal, Pencil, Plus, Trash2 } from 'lucide-react';
 import { api } from '../api';
 import { FORMATS, type PageFormat } from '../model';
 import { createBook, deleteBook, openBook, refreshBooks, renameBookOnDisk, setHomeTab, useApp, type HomeTab } from '../store';
-import { PlanList } from '../planner/PlanList';
+
 import { isOpen, pillarsOf, type Pillar } from '../lib/constellation';
 import { visibleModules } from '../core/modules';
 import { useExtensions } from '../core/useExtensions';
+import { loadRpg } from '../rpgBridge';
 import { Constellation } from './Constellation';
 import { XmasLights } from './Logo';
 import { say } from '../core/status';
@@ -52,6 +53,9 @@ const CRUMB: Record<HomeTab, string> = { inicio: 'Início / Constelação', livr
 /** Área da tela inicial que cada pilar abre (os que ainda não existem não abrem nada). */
 const TAB_OF: Partial<Record<Pillar['id'], HomeTab>> = { escrita: 'livros', rpg: 'planejador' };
 const lower = (t: string) => t.toLowerCase();
+
+/** Lista de campanhas (extensão RPG): pacote separado, carregado só quando aberta (ADR-016). */
+const PlanList = lazy(async () => { await loadRpg(); const m = await import('../planner/PlanList'); return { default: m.PlanList }; });
 
 export function Home() {
   const books = useApp((s) => s.books);
@@ -133,7 +137,7 @@ export function Home() {
           {tab === 'inicio' ? <Constellation pillars={PILLARS} onOpen={open} onSay={say} /> : (
           <div className="hub-page">
           <div className="home-inner">
-          {tab === 'planejador' ? <PlanList /> : (<>
+          {tab === 'planejador' ? <Suspense fallback={<div className="lazy-wait">Carregando o RPG…</div>}><PlanList /></Suspense> : (<>
           <div className="home-head">
             <div>
               <h2>Meus livros</h2>

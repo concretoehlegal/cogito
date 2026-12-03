@@ -1,10 +1,19 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { CheckCircle2, Info, Loader2, X, XCircle } from 'lucide-react';
 import { api } from './api';
 import { EditorScreen } from './components/EditorScreen';
 import { Home } from './components/Home';
-import { PlanScreen, SaveBadge } from './planner/PlanScreen';
-import { flushPlan, usePlan } from './planner/state';
+import { flushPlan, loadRpg, useRpgDoc } from './rpgBridge';
+
+// O Planejador (extensão RPG) fica num pacote separado, carregado só ao abrir uma campanha (ADR-016).
+const PlanScreen = lazy(async () => { await loadRpg(); const m = await import('./planner/PlanScreen'); return { default: m.PlanScreen }; });
+
+/** Gravação da campanha aberta, na barra de status. */
+function RpgSaveBadge() {
+  const save = useRpgDoc((s) => s.save); const at = useRpgDoc((s) => s.savedAt);
+  const text = save === 'saving' ? 'Salvando…' : save === 'pending' ? 'Alterações pendentes' : save === 'error' ? 'Erro ao salvar' : `Salvo · ${new Date(at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
+  return <span className={`plan-save ${save}`}>{text}</span>;
+}
 import { activate, closeKind, closeTab, cycle, goArea, goHome, syncBooks, trackOpen, useDocTabs } from './docTabs';
 import { Shell, type RailItem, type ShellTab } from './core/Shell';
 import { say } from './core/status';
@@ -92,7 +101,7 @@ export function App() {
 
   // Abas da shell (ADR-018): a Início e os documentos abertos. Só o da aba ativa fica carregado (src/docTabs.ts).
   const bookId = useApp((s) => s.book?.id); const bookTitle = useApp((s) => s.book?.title);
-  const planId = usePlan((s) => s.plan?.id); const planName = usePlan((s) => s.plan?.name);
+  const planId = useRpgDoc((s) => s.id ?? undefined); const planName = useRpgDoc((s) => s.name);
   const books = useApp((s) => s.books); const booksLoaded = useApp((s) => s.booksLoaded);
   const docTabs = useDocTabs((s) => s.tabs);
   useEffect(() => { if (screen === 'editor' && bookId && bookTitle !== undefined) trackOpen({ kind: 'livro', id: bookId, title: bookTitle }); }, [screen, bookId, bookTitle]);
@@ -104,8 +113,8 @@ export function App() {
       if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
       if (e.key === 'Tab') { e.preventDefault(); void cycle(e.shiftKey ? -1 : 1); return; }
       if (e.key.toLowerCase() === 'w' && !e.shiftKey) {
-        const s = useApp.getState(); const p = usePlan.getState().plan;
-        const doc = s.screen === 'editor' && s.book ? { kind: 'livro' as const, id: s.book.id } : s.screen === 'plano' && p ? { kind: 'campanha' as const, id: p.id } : null;
+        const s = useApp.getState(); const p = useRpgDoc.getState().id ? useRpgDoc.getState() : null;
+        const doc = s.screen === 'editor' && s.book ? { kind: 'livro' as const, id: s.book.id } : s.screen === 'plano' && p?.id ? { kind: 'campanha' as const, id: p.id } : null;
         if (doc) { e.preventDefault(); void closeTab(doc); }
       }
     };
@@ -122,7 +131,7 @@ export function App() {
       onSelect: () => { void activate(t); }, onClose: () => { void closeTab(t); },
     })),
   ];
-  const info = screen === 'editor' ? <StatusSave /> : screen === 'plano' ? <SaveBadge /> : undefined;
+  const info = screen === 'editor' ? <StatusSave /> : screen === 'plano' ? <RpgSaveBadge /> : undefined;
 
   // Trilho lateral nas telas de documento (a Início tem a navegação completa): as mesmas áreas, em teclas.
   const [settings, setSettings] = useState(false);
@@ -141,7 +150,7 @@ export function App() {
   return (
     <>
       <Shell tabs={tabs} info={info} rail={rail}>
-        {screen === 'home' ? <Home /> : screen === 'plano' ? <PlanScreen /> : <EditorScreen />}
+        {screen === 'home' ? <Home /> : screen === 'plano' ? <Suspense fallback={<div className="lazy-wait">Carregando o RPG…</div>}><PlanScreen /></Suspense> : <EditorScreen />}
       </Shell>
       {settings && <Settings onClose={() => setSettings(false)} />}
       <DialogHost />

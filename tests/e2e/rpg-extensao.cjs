@@ -13,6 +13,9 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   const pref = () => win.evaluate(() => JSON.parse(localStorage.getItem('cogito.prefs') || '{}').rpg);
   await win.waitForFunction(() => JSON.parse(localStorage.getItem('cogito.prefs') || '{}').rpg !== undefined);
   ok('pasta nova (sem campanhas): RPG desligado', (await pref()) === false);
+  // pacotes JS na página (o Vite põe um <script> ou <link rel=modulepreload> para cada pacote que carrega)
+  const rpgChunks = () => win.evaluate(() => [...document.querySelectorAll('script[src], link[rel=modulepreload]')].map((e) => (e.src || e.href).split('/').pop()).filter((n) => /^(PlanScreen|PlanList|state)-.*\.js$/.test(n)));
+  ok('pacote do RPG não é carregado na Início', (await rpgChunks()).length === 0, (await rpgChunks()).join(' '));
   ok('Início sem o planeta e sem a navegação do RPG', (await win.locator('.hub-node[data-pillar="rpg"]').count()) === 0 && (await win.locator('.hub-nav:has-text("RPG")').count()) === 0 && (await win.locator('.hub-none').count()) === 1);
   await shot(win, 'rx01-sem-rpg');
 
@@ -35,6 +38,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await openArea(win, 'RPG');
   await win.click('text=Nova campanha >> nth=0'); await win.fill('.plan-dialog-form input >> nth=0', 'Guardada'); await win.click('.modal >> text=Criar campanha');
   await win.waitForSelector('.plan-screen');
+  ok('pacote do RPG carregado ao abrir a campanha', (await rpgChunks()).length >= 3, (await rpgChunks()).join(' '));
   const dir = path.join(data, 'docs', 'Planejador'); const planId = fs.readdirSync(dir)[0];
   await win.click('.shell-rail-item:has-text("[=]")'); await win.waitForSelector('.rpg-switch');
   await win.locator('.rpg-switch input').uncheck(); await win.click('.modal >> text=Concluir'); await sleep(800);
