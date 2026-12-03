@@ -6,7 +6,7 @@ O estado detalhado de cada item fica em `BACKLOG.md`.
 | Versão | Marco | Objetivo |
 | --- | --- | --- |
 | 0.17.0 | (publicada) | Último app "de RPG": Escritor, Planejador, Bestiário, sistema de regras editável |
-| **1.0** | **Foundation** | Infraestrutura do novo COGITO |
+| **1.0.0** | **Foundation** (publicada em 2026-12-03) | Infraestrutura do novo COGITO |
 | 1.1 | Knowledge | Escrita (editor geral de documentos), Quadro e Memórias, referências internas, busca universal |
 | 1.2 | Life | Finanças (após especificação própria) |
 | 1.3 | Create | Editor de imagens e criação (após especificação e prova técnica), integração entre os pilares |
@@ -14,8 +14,8 @@ O estado detalhado de cada item fica em `BACKLOG.md`.
 | 2.0 (provisório) | Lançamento comercial | Estabilidade, desempenho, segurança, documentação, instaladores, atualizações |
 | depois | Expansão | Teams, colaboração em tempo real, administração, IA avançada, extensões, macOS/Linux, mobile |
 
-## 1.0 — Foundation (em andamento)
-Entregas pequenas e verificáveis, nesta ordem. Feitas até 2026-12-03: 1.0-a, 1.0-b, 1.0-b2, 1.0-c, 1.0-d, 1.0-e, 1.0-f e o visual novo (ADR-019 e ADR-020).
+## 1.0 — Foundation (concluída)
+Entregas pequenas e verificáveis, nesta ordem. Todas feitas até 2026-12-03, inclusive o visual novo (ADR-019 e ADR-020) e a 1.0-g (versão 1.0.0).
 
 | Etapa | Entrega |
 | --- | --- |
@@ -40,5 +40,6 @@ Entregas pequenas e verificáveis, nesta ordem. Feitas até 2026-12-03: 1.0-a, 1
 - Registro de objetos com ids estáveis cobrindo livros e campanhas, com recentes, favoritos, lixeira e restauração.
 - Nenhum arquivo do usuário movido ou com formato alterado; cópia de segurança feita e verificada antes da primeira abertura.
 - JS inicial menor que o da 0.17, com módulos carregados ao abrir.
-- App abrindo e funcionando offline no Windows.
+- App abrindo e funcionando offline no Windows. (O instalador é compilado no Windows pelo GitHub Actions; a conferência
+  à mão no Windows é feita pelo dono do produto com o instalador publicado.)
 - Nenhuma função indisponível aparece como botão ativo.

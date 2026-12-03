@@ -3,10 +3,10 @@
 Todas as mudanças de cada versão. A mais nova fica no topo.
 Para baixar, use a página de [Releases](../../releases).
 
-## [1.0.0] — em desenvolvimento · Foundation (projeto Genesis)
+## [1.0.0] — 2026-12-03 · Foundation (projeto Genesis)
 
 Primeira etapa da transformação do COGITO numa ferramenta geral, com quatro pilares: **Escrita**, **Quadro e
-Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app de RPG. Ainda não publicada.
+Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app de RPG.
 
 ### Removido
 - **Bestiário**: o combate em turnos saiu do app, junto com os botões "Enfrentar no Bestiário" e "Caçar com esta
@@ -56,6 +56,7 @@ Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app
 - O **Cogito** é o novo logo, também no Escritor e no ícone do aplicativo (janela, barra de tarefas e instalador).
 - **Natal em 8 bits**: luzinhas de pixels, com brilho em degrau, só dentro do quadro da constelação, e um gorro em
   pixel art no Cogito do logo.
+- **Página do repositório** nova, no visual da 1.0, com capturas novas.
 - **Início mais limpa**: título da área, a constelação (o único lugar em estilo terminal e 8 bits) e o botão **Pasta
   dos dados**; a navegação lateral saiu (o balão do alto faz esse papel). **Arquivos** tem Recentes, Favoritos e
   Lixeira num seletor em balão.
