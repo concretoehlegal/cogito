@@ -21,7 +21,10 @@ Documentos/COGITO/
   Bestiario/fundos/         imagens de fundo do Bestiário (sem uso desde a 1.0; fica intocada — ADR-015)
   Lixeira/                  itens excluídos: <id>-AAAAMMDD-HHMMSS/ (a pasta inteira) e, ao lado,
                             <id>-AAAAMMDD-HHMMSS.json (ficha: tipo, nome, origem, data) — desde a 1.0-e
-  .cogito/                  indice.json (refeito a cada listagem) e estado.json (+ .bak: favoritos e aberturas) — 1.0-e
+  .cogito/                  indice.json (refeito a cada listagem) e estado.json (+ .bak: favoritos e aberturas) — 1.0-e;
+                            copia-1.0.json (a cópia de segurança antes da 1.0 já foi feita: onde, quantos arquivos e bytes)
+<pasta acima dos dados>/
+  COGITO-copia-antes-da-1.0-AAAAMMDD-HHMMSS/   cópia completa feita na primeira abertura da 1.0 (sem a .cogito); do usuário
 <userData do Electron>/
   recuperacao/<livro-id>.json   cópia de emergência quando a gravação normal falha
   Dictionaries/                 dicionário pt-BR do corretor
@@ -48,7 +51,7 @@ COGITO na abertura (`normalizePlan`, `src/game/system.ts`), sem perder valores.
 Gerados no processo principal: prefixo + aleatório (`livro-<12 hex>`, `plano-<…>`); validados por `^[A-Za-z0-9_-]{4,60}$`.
 Já são estáveis e independentes do nome — a base do registro de objetos.
 
-## 3. Registro universal de objetos (alvo da 1.0-e)
+## 3. Registro universal de objetos (1.0-e; alvo completo abaixo)
 Índice reconstruível (ADR-003) que **aponta** para os arquivos acima, sem movê-los (ADR-004).
 
 ```ts
@@ -69,7 +72,11 @@ interface ObjectEntry {
   é reconstruído varrendo `Livros/` e `Planejador/`.
 - Estado do usuário que não está nos arquivos (favorito, último acesso) fica em `Documentos/COGITO/.cogito/estado.json`
   para acompanhar a pasta em backups.
-- Referências internas: `cogito://obj/<id>`; renomear ou mover não quebra.
+- Referências internas: `cogito://obj/<id>`; renomear ou mover não quebra (1.1).
+- **Feito na 1.0-e** (`electron/core/workspace.cjs`): cada entrada do índice tem `id`, `kind` (`livro` ou `campanha`),
+  `module`, `title`, `path`, `createdAt`, `updatedAt` e `formatVersion`; `favorite` e `openedAt` vêm do `estado.json`.
+  `tags`, `archived`, `trashedAt`, `refs` e `sync` ainda não existem. Itens excluídos não entram no índice: ficam na
+  `Lixeira/` com a ficha ao lado.
 
 ## 4. Regras
 - Todo formato tem `version` e uma normalização tolerante na leitura.

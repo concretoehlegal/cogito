@@ -15,7 +15,7 @@ O estado detalhado de cada item fica em `BACKLOG.md`.
 | depois | Expansão | Teams, colaboração em tempo real, administração, IA avançada, extensões, macOS/Linux, mobile |
 
 ## 1.0 — Foundation (em andamento)
-Entregas pequenas e verificáveis, nesta ordem. Feitas até 2026-12-03: 1.0-a, 1.0-b, 1.0-b2, 1.0-c e 1.0-d.
+Entregas pequenas e verificáveis, nesta ordem. Feitas até 2026-12-03: 1.0-a, 1.0-b, 1.0-b2, 1.0-c, 1.0-d e 1.0-e.
 
 | Etapa | Entrega |
 | --- | --- |
@@ -24,7 +24,7 @@ Entregas pequenas e verificáveis, nesta ordem. Feitas até 2026-12-03: 1.0-a, 1
 | 1.0-b2 | Identidade (ADR-017): mascote Cogito, tela Início em constelação no lugar da tela inicial atual, paleta preto/branco/oliva e estilo terminal em todo o app, Natal em 8 bits, ícone do aplicativo |
 | 1.0-c | Shell nova: barra superior com abas, barra lateral, painel direito recolhível, barra de status |
 | 1.0-d | Registro de módulos e extensões: Escrita como módulo, RPG como primeira extensão (sob demanda, liga/desliga) |
-| 1.0-e | Registro de objetos e serviço de arquivos (recentes, favoritos, renomear, duplicar, lixeira, `cogito://obj/<id>`) |
+| 1.0-e | Registro de objetos e serviço de arquivos: recentes, favoritos, duplicar, lixeira própria com restauração, cópia de segurança antes da 1.0 (renomear continua pelo título; `cogito://obj/<id>` passou para a 1.1) |
 | 1.0-f | Configurações no Core (arquivo próprio, migradas do localStorage); interfaces de Conta e Planos, só locais |
 | 1.0-g | Regressão completa; versão 1.0.0 (a página Início foi adiantada para a 1.0-b2) |
 

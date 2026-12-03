@@ -61,6 +61,8 @@ Antes de entregar qualquer mudança: `npm run typecheck && npm run lint && npm t
 ## Mapa rápido do código
 - `electron/main.cjs` — janela, protocolo `cogito://`, livros, backups, biblioteca, exportação, IPC.
 - `electron/planner.cjs` — campanhas do Planejador (RPG).
+- `electron/core/workspace.cjs` — registro de objetos, favoritos, recentes, lixeira própria, duplicar;
+  `electron/core/backup10.cjs` — cópia de segurança antes da 1.0.
 - `electron/preload.cjs` — a única ponte para a interface (`window.cogito`).
 - `src/store.ts` — estado do Escritor e preferências · `src/model.ts` — formato do livro.
 - `src/components`, `src/editor`, `src/export` — Escritor (futuro módulo Writer).
