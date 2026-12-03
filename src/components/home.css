@@ -77,3 +77,5 @@
   .hub-star, .hub-links path.hot, .hub-cogito-name::after, .hub-node.shake .hub-card { animation: none; }
   .hub-card { transition: none; }
 }
+.hub-none { padding: 4px 6px; color: var(--hub-ink3); }
+.hub-none .link-btn { padding: 0; font: inherit; color: var(--hub-ink2); }

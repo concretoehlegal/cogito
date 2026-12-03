@@ -11,6 +11,13 @@ Aplicativo para **Windows** com duas áreas que já funcionam, abertas a partir 
 
 Tudo fica neste computador: não há contas, internet nem servidor.
 
+## Extensões
+
+O **RPG** (campanhas do Planejador, sistema de regras, fichas e cartas; no Escritor, os blocos de RPG, a tabela de
+rolagem e os dados) é uma **extensão**: liga e desliga em ⚙ Configurações → **Extensões**. Quem já tinha campanhas
+começa com ela ligada; numa instalação nova ela vem desligada. Desligar só esconde: nenhuma campanha ou livro é
+apagado, e livros com blocos de RPG continuam abrindo e exportando iguais. Religar mostra tudo de novo.
+
 ## Tela Início
 
 O app sempre abre na **Início**: uma constelação com o **Cogito** — o mascote, um olho em pixel art com bracinhos e

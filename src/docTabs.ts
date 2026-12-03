@@ -105,6 +105,13 @@ export const closeTab = (doc: DocRef) => guarded(async () => {
   drop(doc);
 });
 
+/** Extensão desligada: fecha as abas daquele tipo (gravando a ativa antes). Os arquivos ficam no disco. */
+export const closeKind = (kind: DocKind) => guarded(async () => {
+  const cur = activeDoc();
+  if (cur && cur.kind === kind && !(await parkActive())) return;
+  useDocTabs.setState((st) => ({ tabs: st.tabs.filter((t) => t.kind !== kind) }));
+});
+
 /** Ctrl+Tab / Ctrl+Shift+Tab: próxima ou anterior, passando pela Início. */
 export function cycle(dir: 1 | -1) {
   const tabs = useDocTabs.getState().tabs; const cur = activeDoc();

@@ -427,3 +427,4 @@ button.twisty:hover { color: var(--text); }
 
 .brand-logo { position: relative; display: inline-grid; place-items: center; flex: none; }
 .brand-cogito { position: relative; display: inline-block; line-height: 0; }
+.set-note { margin: 2px 0 12px 24px; }

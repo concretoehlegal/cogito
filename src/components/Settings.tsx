@@ -17,6 +17,11 @@ function Preferences() {
   const [scale, setScale] = useState(prefs.uiScale);
   return (
     <section>
+      <h3>Extensões</h3>
+      <label className="check rpg-switch" title="Campanhas do Planejador, sistema de regras, fichas e cartas; no Escritor, os blocos de RPG, a tabela de rolagem e os dados">
+        <input type="checkbox" checked={prefs.rpg === true} onChange={(e) => setPrefs({ rpg: e.target.checked })} /> RPG — campanhas, fichas, blocos de RPG e dados
+      </label>
+      <p className="muted small set-note">Desligar só esconde: nenhuma campanha ou livro é apagado, e religar mostra tudo de novo.</p>
       <h3>Preferências</h3>
       <label className="check"><input type="checkbox" checked={prefs.sound} onChange={(e) => { setPrefs({ sound: e.target.checked }); if (e.target.checked) playClick(); }} /> Sons de clique e de dados</label>
       <label className="field">

@@ -21,7 +21,7 @@ Objetivo: nenhum usuário perde dados ao atualizar. Vale para qualquer mudança 
 | Tela inicial | substituída pela constelação (ADR-017), depois envolvida pela shell nova | nenhum para dados | só interface; a lista de livros e a de campanhas continuam, abertas pelos planetas Escrita e RPG; o app sempre abre na Início, e a chave `cogito.homeTab` do `localStorage` deixa de ser lida (não é apagada; a 0.17 continua usando-a) |
 | Cores da interface | paleta preto/branco/oliva (ADR-017) | nenhum para dados | só CSS; as cores gravadas pelo usuário em livros, campanhas, fichas e cartas não mudam |
 | Bestiário (ADR-015) | sai do app | nenhum para dados | `Bestiario/` fica no disco, intocada; campos de combate do `plano.json` continuam guardados; a aba lembrada pelo app deixa de ser lida (ver Tela inicial); as preferências do Bestiário saem do `localStorage` |
-| RPG como extensão (ADR-016, proposta) | Planejador liga/desliga | nenhum para dados | ligado automaticamente para quem já tem campanhas; desligar não apaga nada |
+| RPG como extensão (ADR-016) | Planejador liga/desliga | nenhum para dados | na primeira abertura, o app olha a pasta `Planejador`: com campanhas, liga; sem, desliga; a escolha fica em `cogito.prefs` (`rpg`). Desligar não apaga nada; livros com blocos de RPG continuam iguais |
 
 Volta atrás: como os formatos não mudam, a 0.17 continua abrindo os mesmos livros e campanhas; os arquivos novos
 (`.cogito/`) são ignorados por ela.

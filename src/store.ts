@@ -26,6 +26,11 @@ export interface Prefs {
   planLeftWidth: number; planRightWidth: number;
   /** Painel direito do Planejador aberto (Ctrl+. ou [»] recolhe). */
   planRightOpen: boolean;
+  /**
+   * Extensão RPG ligada (ADR-016). Ausente = ainda não decidido: na primeira abertura, liga se a pasta Planejador tiver
+   * campanhas. Desligar só esconde; nada é apagado.
+   */
+  rpg?: boolean;
   /** Enfeites de Natal (luzinhas e gorro no logo): automático na época (15/11 a 6/1), sempre ou desligado. */
   xmas: SeasonPref;
   /** Como as luzinhas piscam: programa clássico de pisca-pisca, cintilar suave ou sempre acesas. */

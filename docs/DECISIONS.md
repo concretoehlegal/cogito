@@ -125,8 +125,8 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
 - **Volta atrás:** o código está no histórico do git (até a 0.17.0).
 
 ## ADR-016 — RPG como extensão à parte
-- **Estado:** proposta (2026-11-26), sugerida pelo dono do produto ("uma extensão à parte, que fica em uma loja de
-  extensões"); detalhes aguardam confirmação.
+- **Estado:** aprovada (2026-12-03); sugerida pelo dono do produto em 2026-11-26 ("uma extensão à parte, que fica em
+  uma loja de extensões").
 - **Decisão proposta:**
   1. Na 1.0-d, o registro de módulos ganha um contrato de **extensão** (manifesto com id, nome, versão, permissões e o
      que a extensão oferece), carregada sob demanda e sem acesso direto a outros módulos — só pelo Core.
@@ -136,6 +136,12 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
   3. O quadro genérico vai para o pilar Quadro e Memórias; a extensão RPG passa a usá-lo em vez de ter o seu.
   4. A **loja de extensões** precisa de rede e entra com a camada Connect (1.4): pacotes assinados e verificados,
      instalação também a partir de um arquivo local (sem rede) e remoção que não apaga os dados do usuário.
+- **Detalhes confirmados (2026-12-03):**
+  - Com o RPG desligado, o Escritor esconde os botões de **Blocos de RPG**, a **Tabela de rolagem** e a aba **Dados**;
+    livros que já têm esses blocos continuam abrindo e exportando iguais (são conteúdo).
+  - "Quem já tem campanhas": na primeira abertura desta versão, o app olha a pasta `Planejador` e guarda a escolha
+    (`rpg` nas preferências). Desligar só esconde; religar mostra tudo de novo.
+  - O item 3 (o RPG usar o quadro do pilar Quadro e Memórias) fica para a 1.1, quando o pilar existir.
 - **Alternativas:** manter o RPG como módulo embutido (contraria o foco generalista); separar num app próprio (dois
   produtos para manter).
 

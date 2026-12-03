@@ -28,6 +28,10 @@ Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app
   ou `Ctrl+.`, no Escritor e no Planejador; o tema troca de qualquer lugar; a barra de status mostra se está salvo. Saem o botão do logo no
   Escritor e o "← Campanhas" do Planejador, que as abas substituem.
 
+- **RPG como extensão**: liga e desliga em Configurações → Extensões. Quem já tem campanhas continua com ele ligado;
+  instalações novas começam sem ele. Desligado, somem o planeta, a navegação, as abas de campanha e, no Escritor, os
+  blocos de RPG, a tabela de rolagem e os dados — sem apagar nada.
+
 ### Visual
 - **Identidade nova em todo o app**: estilo terminal, com IBM Plex Mono na interface, cantos retos, sombras duras,
   preto, branco e suas variações (creme no tema claro) e o **verde-oliva** como único destaque. O verde-limão saiu do

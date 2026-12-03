@@ -2,7 +2,7 @@
  * Tela inicial (ADR-017): cabeçalho com o Cogito, navegação em estilo terminal, a constelação dos pilares (Início),
  * a lista de livros (Escrita) ou de campanhas (RPG), e a barra de status com as respostas em forma de prompt.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { BookOpen, MoreHorizontal, Pencil, Plus, Trash2 } from 'lucide-react';
 import { api } from '../api';
 import { FORMATS, type PageFormat } from '../model';
@@ -10,6 +10,7 @@ import { createBook, deleteBook, openBook, refreshBooks, renameBookOnDisk, setHo
 import { PlanList } from '../planner/PlanList';
 import { isOpen, pillarsOf, type Pillar } from '../lib/constellation';
 import { visibleModules } from '../core/modules';
+import { useExtensions } from '../core/useExtensions';
 import { Constellation } from './Constellation';
 import { XmasLights } from './Logo';
 import { say } from '../core/status';
@@ -52,13 +53,14 @@ const CRUMB: Record<HomeTab, string> = { inicio: 'Início / Constelação', livr
 const TAB_OF: Partial<Record<Pillar['id'], HomeTab>> = { escrita: 'livros', rpg: 'planejador' };
 const lower = (t: string) => t.toLowerCase();
 
-/** Módulos visíveis como planetas: os pilares e o RPG (o liga/desliga entra no passo 2 da etapa 1.0-d). */
-const PILLARS = pillarsOf(visibleModules({ rpg: true }));
-
 export function Home() {
   const books = useApp((s) => s.books);
   const loaded = useApp((s) => s.booksLoaded);
   const tab = useApp((s) => s.homeTab);
+  // Módulos visíveis como planetas: os pilares e as extensões ligadas (ADR-016).
+  const ext = useExtensions();
+  const PILLARS = useMemo(() => pillarsOf(visibleModules(ext)), [ext]);
+  useEffect(() => { if (tab === 'planejador' && !ext.rpg) setHomeTab('inicio'); }, [tab, ext.rpg]);
   const [creating, setCreating] = useState(false);
   const [settings, setSettings] = useState(false);
   const [dataDir, setDataDir] = useState('');
@@ -107,7 +109,10 @@ export function Home() {
             {PILLARS.filter((p) => p.kind !== 'extensao').map(navItem)}
           </ul>
           <h3>/ Extensões</h3>
-          <ul>{PILLARS.filter((p) => p.kind === 'extensao').map(navItem)}</ul>
+          <ul>
+            {PILLARS.filter((p) => p.kind === 'extensao').map(navItem)}
+            {!PILLARS.some((p) => p.kind === 'extensao') && <li className="hub-none">Nenhuma ligada · <button type="button" className="link-btn" onClick={() => setSettings(true)}>Configurações</button></li>}
+          </ul>
           <h3>/ Sistema</h3>
           <ul>
             <li><button type="button" className="hub-nav" onClick={() => setSettings(true)}><span>[=] Configurações</span></button></li>

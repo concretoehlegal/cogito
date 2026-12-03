@@ -110,6 +110,8 @@ export function Constellation({ pillars: PILLARS, onOpen, onSay }: Props) {
     onSay(`> erro: ${lower(p.name)} chega na versão ${p.plannedFor}`);
   };
 
+  // A lista de planetas pode mudar (extensão ligada ou desligada): até o cálculo novo, as posições antigas não servem.
+  const fresh = !!lay && lay.nodes.length === PILLARS.length;
   const S = lay?.S ?? 3; const m = mascotBox(S);
   const point = hot && isOpen(hot) ? (hot.spot === 'left' || hot.spot === 'bl' ? 'left' : 'right') : null;
 
@@ -118,7 +120,7 @@ export function Constellation({ pillars: PILLARS, onOpen, onSay }: Props) {
       <div className={`hub-board${lay?.list ? ' list' : ''}`} style={{ height: lay?.height, visibility: lay ? undefined : 'hidden', '--cw': `${lay?.cw ?? 184}px` } as CSSProperties}>
         {stars.map((t, i) => <span key={i} className="hub-star" style={{ left: t.left, top: t.top, animationDelay: `${t.delay}s`, animationDuration: `${t.dur}s` }} />)}
         <svg className="hub-links" aria-hidden>
-          {lay?.paths.map((d, i) => <path key={PILLARS[i].id} d={d} className={hot?.id === PILLARS[i].id ? 'hot' : undefined} />)}
+          {fresh && lay.paths.map((d, i) => <path key={PILLARS[i].id} d={d} className={hot?.id === PILLARS[i].id ? 'hot' : undefined} />)}
         </svg>
         <div className="hub-cogito" style={{ left: lay?.mascot.x, top: lay?.mascot.y }}>
           <Cogito
@@ -132,7 +134,7 @@ export function Constellation({ pillars: PILLARS, onOpen, onSay }: Props) {
           <button
             key={p.id} type="button" ref={(el) => { nodes.current[i] = el; }}
             className={`hub-node${isOpen(p) ? '' : ' off'}${hot === p ? ' hot' : ''}`} data-pillar={p.id}
-            style={{ left: lay?.nodes[i].x, top: lay?.nodes[i].y }}
+            style={{ left: lay?.nodes[i]?.x, top: lay?.nodes[i]?.y, visibility: fresh ? undefined : 'hidden' }}
             aria-disabled={isOpen(p) ? undefined : true}
             aria-label={isOpen(p) ? `${p.name}: ${p.sub}. Abrir.` : `${p.name}: em breve, versão ${p.plannedFor}.`}
             onPointerEnter={() => enter(p)} onPointerLeave={() => leave(p)}

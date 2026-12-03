@@ -7,7 +7,7 @@ passando) → **concluído** (testado, documentado e entregue). Atualize a cada 
 | Item | Estado | Observações |
 | --- | --- | --- |
 | Auditoria técnica do repositório | concluído | 2026-11-25; resumo em `ARCHITECTURE.md`, riscos em `SECURITY.md` |
-| Decisões aprovadas registradas | concluído | `DECISIONS.md` (ADR-001 a ADR-018; ADR-016 e parte do ADR-014 aguardam confirmação; ADR-013 substituída pelo ADR-017) |
+| Decisões aprovadas registradas | concluído | `DECISIONS.md` (ADR-001 a ADR-018; parte do ADR-014 aguarda confirmação; ADR-013 substituída pelo ADR-017) |
 | Documentação permanente (`CLAUDE.md`, `docs/`) | concluído | 1.0-a |
 | Testes de interface no repositório (`tests/e2e`) | testado | 1.0-a; 12 roteiros (com a constelação, 1.0-b2); `npm run test:e2e` |
 | Testes de interface no CI | concluído | 1.0-a; job `interface` (ubuntu + xvfb + poppler) passando no PR concretoehlegal/cogito#1 |
@@ -28,7 +28,7 @@ passando) → **concluído** (testado, documentado e entregue). Atualize a cada 
 | Shell 4: painel direito recolhível igual no Escritor e no Planejador; revisão pelo teclado nos dois temas | testado | 1.0-c (ADR-018); `src/core/PanelToggle.tsx`: `[»]`/`[«]` e `Ctrl+.` nos dois; o Escritor reabre na última aba do painel, o Planejador lembra se ficou recolhido; roteiro `teclado-temas` (Tab alcança abas, tema, navegação e planetas com foco visível; tema claro) |
 | Registro de módulos e extensões (manifestos) | testado | 1.0-d (ADR-016); `src/core/modules.ts` (id, nomes, tecla, pilar ou extensão, versão em que chega, o que oferece, permissões); Início, navegação e trilho leem dele; constelação com 4 ou 5 planetas; 4 testes novos (`tests/modules.test.ts`, `tests/constellation.test.ts`) |
 | Carregamento do RPG sob demanda (pacote separado) | planejado | 1.0-d (ADR-016) |
-| RPG como extensão, liga/desliga nas Configurações | planejado | 1.0-d (ADR-016); ligada para quem já tem campanhas |
+| RPG como extensão, liga/desliga nas Configurações | testado | 1.0-d (ADR-016); Configurações → Extensões; padrão pela pasta `Planejador` na primeira abertura; desligado some da Início, navegação, trilho, abas e das partes de RPG do Escritor; nada é apagado; roteiro `rpg-extensao` (12 verificações) |
 | Registro de objetos (`.cogito/indice.json`) e serviço de arquivos | planejado | 1.0-e |
 | Recentes, favoritos, renomear, duplicar, lixeira e restauração universais | planejado | 1.0-e |
 | Referências `cogito://obj/<id>` | planejado | 1.0-e |

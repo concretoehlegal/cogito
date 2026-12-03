@@ -39,8 +39,19 @@ const shot = (win, name) => win.screenshot({ path: path.join(S, name + '.png') }
  * 'Escrita' (lista de livros) ou 'RPG' (lista de campanhas).
  */
 async function openArea(win, area) {
+  if (area === 'RPG') await enableRpg(win);
   await win.waitForSelector('.hub-nav');
   await win.click(`.hub-nav:has-text("${area}")`);
   await win.waitForSelector(area === 'RPG' ? '.pd-head' : '.home-head');
 }
-module.exports = { launch, shot, openArea, S, APP };
+/**
+ * Liga a extensão RPG (ADR-016) pelas preferências, se ainda não estiver ligada. Numa pasta de dados nova o app a deixa
+ * desligada (não há campanhas); espera essa decisão antes de gravar, para não ser sobrescrita, e recarrega.
+ */
+async function enableRpg(win) {
+  await win.waitForFunction(() => JSON.parse(localStorage.getItem('cogito.prefs') || '{}').rpg !== undefined);
+  if (await win.evaluate(() => JSON.parse(localStorage.getItem('cogito.prefs') || '{}').rpg === true)) return;
+  await win.evaluate(() => { const p = JSON.parse(localStorage.getItem('cogito.prefs') || '{}'); localStorage.setItem('cogito.prefs', JSON.stringify({ ...p, rpg: true })); });
+  await win.reload(); await win.waitForSelector('.shell-top');
+}
+module.exports = { launch, shot, openArea, enableRpg, S, APP };

@@ -5,17 +5,18 @@ import { EditorScreen } from './components/EditorScreen';
 import { Home } from './components/Home';
 import { PlanScreen, SaveBadge } from './planner/PlanScreen';
 import { flushPlan, usePlan } from './planner/state';
-import { activate, closeTab, cycle, goArea, goHome, syncBooks, trackOpen, useDocTabs } from './docTabs';
+import { activate, closeKind, closeTab, cycle, goArea, goHome, syncBooks, trackOpen, useDocTabs } from './docTabs';
 import { Shell, type RailItem, type ShellTab } from './core/Shell';
 import { say } from './core/status';
 import { visibleModules } from './core/modules';
+import { useExtensions } from './core/useExtensions';
 import { Settings } from './components/Settings';
 import { StatusSave } from './components/SaveIndicator';
 import './game/game.css';
 import { DialogHost, confirmDialog } from './components/ui';
 import { loadUserFonts } from './lib/fonts';
 import { playClick } from './lib/sound';
-import { dismissToast, saveNow, useApp } from './store';
+import { dismissToast, saveNow, setPrefs, useApp } from './store';
 
 function Toasts() {
   const toasts = useApp((s) => s.toasts);
@@ -81,6 +82,14 @@ export function App() {
     return () => window.removeEventListener('blur', onBlur);
   }, []);
 
+  // Extensão RPG (ADR-016): na primeira abertura, liga se já houver campanhas; desligada, as abas de campanha fecham.
+  const ext = useExtensions();
+  useEffect(() => {
+    if (useApp.getState().prefs.rpg !== undefined) return;
+    api.planList().then((plans) => { if (useApp.getState().prefs.rpg === undefined) setPrefs({ rpg: plans.length > 0 }); }, () => {});
+  }, []);
+  useEffect(() => { if (!ext.rpg) void closeKind('campanha'); }, [ext.rpg]);
+
   // Abas da shell (ADR-018): a Início e os documentos abertos. Só o da aba ativa fica carregado (src/docTabs.ts).
   const bookId = useApp((s) => s.book?.id); const bookTitle = useApp((s) => s.book?.title);
   const planId = usePlan((s) => s.plan?.id); const planName = usePlan((s) => s.plan?.name);
@@ -120,7 +129,7 @@ export function App() {
   const area: Partial<Record<string, 'livros' | 'planejador'>> = { escrita: 'livros', rpg: 'planejador' };
   const rail: RailItem[] | undefined = screen === 'home' ? undefined : [
     { section: 'Navegação', key: '~', label: 'Início', onClick: () => { void goHome(); } },
-    ...visibleModules({ rpg: true }).map((p): RailItem => ({
+    ...visibleModules(ext).map((p): RailItem => ({
       section: p.kind === 'extensao' ? 'Extensões' : 'Navegação', key: p.key, label: p.name, off: p.plannedFor,
       active: (p.id === 'escrita' && screen === 'editor') || (p.id === 'rpg' && screen === 'plano'),
       onClick: () => { const to = area[p.id]; if (to) void goArea(to); else say(`> ${p.name.toLowerCase()}: em breve, na versão ${p.plannedFor}`); },
