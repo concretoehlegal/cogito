@@ -107,9 +107,10 @@ Botão (primário, padrão, fantasma, perigo), botão de ícone, campo, seleçã
 abas, menu, diálogo (`Modal` atual), aviso (toast atual), dica, painel redimensionável (`ResizeHandle` atual), lista,
 estado vazio, indicador de carregamento, seletor de ícones (`IconPicker`).
 
-## Estrutura da janela (1.0-c, ADR-018)
-Feito: barra superior (Cogito, abas, tema; área de arrastar com espaço para os botões do Windows), barra de status
-(sistema local, salvamento do documento, resposta `> …`, versão), trilho de navegação nos documentos — `src/core/Shell.tsx` —
+## Estrutura da janela (1.0-c, ADR-018; ADR-020)
+Feito: barra superior (Cogito; balão centralizado com as áreas, Arquivos e Configurações; tema; área de arrastar com
+espaço para os botões do Windows), coluna das abas dos documentos à esquerda com a conta local embaixo, barra de status
+(sistema local, salvamento do documento, resposta da última ação, versão) — `src/core/Shell.tsx` —
 e painel direito recolhível com o mesmo botão (`[»]`/`[«]`) e atalho (`Ctrl+.`) — `src/core/PanelToggle.tsx`. Planejado abaixo; o que
 depende de etapas futuras fica oculto até existir.
 Barra superior (marca, abas abertas, navegação, busca universal, ações, controles da janela) · barra lateral esquerda

@@ -196,7 +196,8 @@ button.twisty:hover { color: var(--text); }
 .shape-btn:hover:not(:disabled) { background: var(--raised); color: var(--text); border-color: var(--border-strong); }
 
 /* ── páginas ── */
-.workspace { flex: 1; min-width: 0; overflow: auto; padding: 8px 28px 80px; }
+/* espaço da barra de rolagem sempre reservado: no zoom "Ajustado", a largura não muda quando a barra aparece (sem vaivém) */
+.workspace { flex: 1; min-width: 0; overflow: auto; scrollbar-gutter: stable; padding: 8px 28px 80px; }
 .pages-row { display: flex; align-items: flex-start; justify-content: center; width: max-content; min-width: 100%; }
 .page-wrap { flex: none; }
 .page-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 36px; padding: 0 2px; color: var(--faint); font-size: 12.5px; }

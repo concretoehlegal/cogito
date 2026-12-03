@@ -76,10 +76,10 @@ async function guarded(run: () => Promise<void>) {
   try { await run(); } finally { switching = false; }
 }
 
-/** Vai à Início: grava o documento ativo e deixa a aba aberta. Já na Início, volta à constelação. */
+/** Vai à Início (a constelação): grava o documento ativo e deixa a aba aberta. */
 export const goHome = () => guarded(async () => {
-  if (!activeDoc()) { setHomeTab('inicio'); return; }
-  await parkActive();
+  if (activeDoc() && !(await parkActive())) return;
+  setHomeTab('inicio');
 });
 
 /** Vai a uma área da Início (livros, campanhas): grava o documento ativo, que continua na sua aba. */
@@ -112,7 +112,7 @@ export const closeKind = (kind: DocKind) => guarded(async () => {
   useDocTabs.setState((st) => ({ tabs: st.tabs.filter((t) => t.kind !== kind) }));
 });
 
-/** Ctrl+Tab / Ctrl+Shift+Tab: próxima ou anterior, passando pela Início. */
+/** Ctrl+Tab / Ctrl+Shift+Tab: próxima ou anterior, passando pela Início (a constelação). */
 export function cycle(dir: 1 | -1) {
   const tabs = useDocTabs.getState().tabs; const cur = activeDoc();
   const i = cur ? tabs.findIndex((t) => same(t, cur)) + 1 : 0;

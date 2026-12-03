@@ -2,7 +2,7 @@
 
 O COGITO é uma ferramenta **generalista** (ADR-014). Quatro pilares formam o app; o RPG vira uma **extensão à parte**
 (ADR-016). Cada um tem um manifesto no **registro de módulos** (`src/core/modules.ts`), de onde a Início, a navegação
-e o trilho tiram o que mostrar. Estado: **existente** (já no app), **planejado** (com versão prevista). Nada planejado aparece como botão
+e o balão das áreas tiram o que mostrar. Estado: **existente** (já no app), **planejado** (com versão prevista). Nada planejado aparece como botão
 ativo no app. Na tela Início, cada pilar e cada extensão é um planeta da constelação em volta do Cogito (ADR-017);
 os que ainda não existem aparecem apagados, com a versão prevista.
 

@@ -22,9 +22,10 @@ Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app
   que chegam. Navegação em estilo terminal (`[~] Início`, `[#] Escrita`…), barra de status que responde como um
   prompt e `[T]` para trocar o tema. O Cogito também é o novo logo no alto da tela inicial.
 
-- **Abas e barra de status** em todas as telas: `[~] Início` e vários livros e campanhas abertos ao mesmo tempo;
-  trocar de aba grava o documento atual; `×` fecha (grava antes); `Ctrl+Tab`, `Ctrl+Shift+Tab` e `Ctrl+W`; dentro dos
-  documentos, um trilho fino de navegação à esquerda (`[»]` mostra os nomes); o painel da direita recolhe com `[»]`
+- **Nova moldura em todas as telas**: as áreas (Início, Escrita, RPG, Arquivos, Configurações e as que ainda vão
+  chegar) num **balão centralizado no alto**; à esquerda, as **abas** dos livros e campanhas abertos, vários ao mesmo
+  tempo; trocar de aba grava o documento atual; `×` fecha (grava antes); `Ctrl+Tab`, `Ctrl+Shift+Tab` e `Ctrl+W`; o
+  painel da direita recolhe com `[»]`
   ou `Ctrl+.`, no Escritor e no Planejador; o tema troca de qualquer lugar; a barra de status mostra se está salvo. Saem o botão do logo no
   Escritor e o "← Campanhas" do Planejador, que as abas substituem.
 
@@ -58,6 +59,9 @@ Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app
 - Botões com fundo liso; barra lateral do início sem degradês.
 - **Enfeites de Natal** com três modos: **na época** (de 15 de novembro a 6 de janeiro, o padrão), **sempre** ou
   **desligados**. Quem tinha desligado continua com eles desligados.
+
+### Corrigido
+- No Escritor, com o zoom **Ajustado**, as páginas podiam ficar tremendo quando a barra de rolagem aparecia e sumia.
 
 ### Desenvolvimento
 - Documentação permanente do projeto: visão do produto, arquitetura, roadmap, decisões, modelo de dados, migração,

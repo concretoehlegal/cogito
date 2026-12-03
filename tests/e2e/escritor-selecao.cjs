@@ -40,7 +40,7 @@ const results = []; const ok = (n, c, x = '') => results.push(`${c ? 'PASS' : 'F
   ok('arrastar começando na margem direita', (await sel()) === 'Primeira frase do texto para selecionar com o mouse.', JSON.stringify(await sel()));
   await win.keyboard.press('Control+Home');
 
-  await drag(c.l + 40, fim.y + 260, c.l - 1, c.y);   // começa na área vazia abaixo do texto
+  await drag(c.l + 40, fim.y + 260, c.l + 1, c.y);   // começa na área vazia abaixo do texto (termina na metade esquerda do "t")
   ok('arrastar começando abaixo do texto', (await sel()) === 'também para selecionar.', JSON.stringify(await sel()));
   await win.keyboard.press('Control+Home');
 

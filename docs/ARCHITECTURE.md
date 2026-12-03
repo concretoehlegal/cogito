@@ -75,7 +75,7 @@ Regras: módulos não importam uns aos outros; usam o Core (registro de objetos,
 Um módulo desligado não é carregado.
 
 ### Estado depois da 1.0-f (o que já existe)
-- `src/core/`: `Shell.tsx` (barra superior com abas, trilho lateral, barra de status), `shell.css`, `status.ts` (resposta
+- `src/core/`: `Shell.tsx` (barra superior com o balão das áreas, coluna das abas à esquerda, barra de status — ADR-020), `shell.css`, `status.ts` (resposta
   `> …`), `PanelToggle.tsx` (painel direito recolhível, `Ctrl+.`), `modules.ts` (registro de módulos) e
   `useExtensions.ts` (extensões ligadas, das preferências). O Core não importa módulos.
 - Composição no `App` (conhece os módulos; o Core recebe tudo pronto): `src/docTabs.ts` (abas de documento: só a ativa

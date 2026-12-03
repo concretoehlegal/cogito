@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { CheckCircle2, Info, Loader2, X, XCircle } from 'lucide-react';
+import { BookOpen, CheckCircle2, Dices, Folder, House, Image as ImageIcon, Info, LayoutGrid, Loader2, PenLine, SlidersHorizontal, Wallet, X, XCircle } from 'lucide-react';
 import { api, formatBytes } from './api';
 import { Home } from './components/Home';
 import { flushPlan, loadRpg, useRpgDoc } from './rpgBridge';
@@ -18,9 +18,9 @@ function RpgSaveBadge() {
   return <span className={`plan-save ${save}`}>{text}</span>;
 }
 import { activate, closeKind, closeTab, cycle, goArea, goHome, syncBooks, trackOpen, useDocTabs } from './docTabs';
-import { Shell, type RailItem, type ShellTab } from './core/Shell';
+import { Shell, type NavItem, type ShellTab } from './core/Shell';
 import { say } from './core/status';
-import { visibleModules } from './core/modules';
+import { visibleModules, type ModuleId } from './core/modules';
 import { useExtensions } from './core/useExtensions';
 import { touchObject } from './core/objects';
 import { Settings } from './components/Settings';
@@ -122,7 +122,7 @@ export function App() {
   }, []);
   useEffect(() => { if (!ext.rpg) void closeKind('campanha'); }, [ext.rpg]);
 
-  // Abas da shell (ADR-018): a Início e os documentos abertos. Só o da aba ativa fica carregado (src/docTabs.ts).
+  // Abas da shell (ADR-018, ADR-020): os documentos abertos, na coluna da esquerda. Só o da aba ativa fica carregado (src/docTabs.ts).
   const bookId = useApp((s) => s.book?.id); const bookTitle = useApp((s) => s.book?.title);
   const planId = useRpgDoc((s) => s.id ?? undefined); const planName = useRpgDoc((s) => s.name);
   const books = useApp((s) => s.books); const booksLoaded = useApp((s) => s.booksLoaded);
@@ -149,36 +149,35 @@ export function App() {
   }, []);
   const activeKind = screen === 'editor' ? 'livro' : screen === 'plano' ? 'campanha' : null;
   const activeId = screen === 'editor' ? bookId : screen === 'plano' ? planId : null;
-  const tabs: ShellTab[] = [
-    { id: 'inicio', kind: 'inicio', key: '~', label: 'Início', active: screen === 'home', onSelect: () => { void goHome(); } },
-    ...docTabs.map((t): ShellTab => ({
-      id: `${t.kind}:${t.id}`, kind: t.kind, key: t.kind === 'livro' ? '#' : '&', label: t.title,
-      active: t.kind === activeKind && t.id === activeId,
-      onSelect: () => { void activate(t); }, onClose: () => { void closeTab(t); },
-    })),
-  ];
+  const tabs: ShellTab[] = docTabs.map((t): ShellTab => ({
+    id: `${t.kind}:${t.id}`, kind: t.kind, label: t.title,
+    icon: t.kind === 'livro' ? <BookOpen size={16} /> : <Dices size={16} />,
+    active: t.kind === activeKind && t.id === activeId,
+    onSelect: () => { void activate(t); }, onClose: () => { void closeTab(t); },
+  }));
   const info = screen === 'editor' ? <StatusSave /> : screen === 'plano' ? <RpgSaveBadge /> : undefined;
 
-  // Trilho lateral nas telas de documento (a Início tem a navegação completa): as mesmas áreas, em teclas.
+  // Balão das áreas no alto (ADR-020): Início, os módulos visíveis (os futuros apagados), Arquivos e Configurações.
   const [settings, setSettings] = useState(false);
-  const area: Partial<Record<string, 'livros' | 'planejador'>> = { escrita: 'livros', rpg: 'planejador' };
-  const rail: RailItem[] | undefined = screen === 'home' ? undefined : [
-    { section: 'Navegação', key: '~', label: 'Início', onClick: () => { void goHome(); } },
-    ...visibleModules(ext).map((p): RailItem => ({
-      section: p.kind === 'extensao' ? 'Extensões' : 'Navegação', key: p.key, label: p.name, off: p.plannedFor,
-      active: (p.id === 'escrita' && screen === 'editor') || (p.id === 'rpg' && screen === 'plano'),
+  const area: Partial<Record<ModuleId, 'livros' | 'planejador'>> = { escrita: 'livros', rpg: 'planejador' };
+  const icons: Record<ModuleId, JSX.Element> = {
+    escrita: <PenLine size={16} />, quadro: <LayoutGrid size={16} />, financas: <Wallet size={16} />, imagens: <ImageIcon size={16} />, rpg: <Dices size={16} />,
+  };
+  const onHome = screen === 'home';
+  const nav: NavItem[] = [
+    { id: 'inicio', label: 'Início', icon: <House size={16} />, active: onHome && homeTab === 'inicio', onClick: () => { void goHome(); } },
+    ...visibleModules(ext).map((p): NavItem => ({
+      id: p.id, label: p.short, icon: icons[p.id], off: p.plannedFor,
+      active: (p.id === 'escrita' && (screen === 'editor' || (onHome && homeTab === 'livros'))) || (p.id === 'rpg' && (screen === 'plano' || (onHome && homeTab === 'planejador'))),
       onClick: () => { const to = area[p.id]; if (to) void goArea(to); else say(`> ${p.name.toLowerCase()}: em breve, na versão ${p.plannedFor}`); },
     })),
-    { section: 'Arquivos', key: '@', label: 'Recentes', onClick: () => { void goArea('recentes'); } },
-    { section: 'Arquivos', key: '+', label: 'Favoritos', onClick: () => { void goArea('favoritos'); } },
-    { section: 'Arquivos', key: 'x', label: 'Lixeira', onClick: () => { void goArea('lixeira'); } },
-    { section: 'Sistema', key: '=', label: 'Configurações', onClick: () => setSettings(true) },
-    { section: 'Sistema', key: '/', label: 'Pasta dos dados', onClick: () => { void api.openDataFolder(); } },
+    { id: 'arquivos', label: 'Arquivos', icon: <Folder size={16} />, sep: true, active: onHome && (homeTab === 'recentes' || homeTab === 'favoritos' || homeTab === 'lixeira'), onClick: () => { void goArea('recentes'); } },
+    { id: 'configuracoes', label: 'Configurações', icon: <SlidersHorizontal size={16} />, iconOnly: true, active: settings, onClick: () => setSettings(true) },
   ];
 
   return (
     <>
-      <Shell tabs={tabs} info={info} rail={rail}>
+      <Shell nav={nav} tabs={tabs} info={info}>
         {screen === 'home' ? <Home /> : screen === 'plano' ? <Suspense fallback={<div className="lazy-wait">Carregando o RPG…</div>}><PlanScreen /></Suspense> : <Suspense fallback={<div className="lazy-wait">Carregando a Escrita…</div>}><EditorScreen /></Suspense>}
       </Shell>
       {settings && <Settings onClose={() => setSettings(false)} />}

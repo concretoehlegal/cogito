@@ -9,16 +9,16 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   let { app, win, logs, data } = await launch('dataarq');
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1440, 900));
   await win.waitForSelector('.hub-node');
-  const inicio = '.shell-tab[data-kind="inicio"] .shell-tab-name';
+  const pill = (id) => `.shell-nav-item[data-nav="${id}"]`;
   const rows = () => win.locator('.arq-row .arq-title').allTextContents();
   const nav = async (label) => { await win.click(`.hub-nav:has-text("${label}")`); await sleep(400); };
 
   await openArea(win, 'Escrita');
   await win.click('text=Novo livro >> nth=0'); await win.fill('.modal input', 'Livro A'); await win.click('.modal >> text=Criar livro');
-  await win.waitForSelector('.page-content'); await win.click(inicio); await win.waitForSelector('.book-grid');
+  await win.waitForSelector('.page-content'); await win.click(pill('escrita')); await win.waitForSelector('.book-grid');
   await openArea(win, 'RPG');
   await win.click('text=Nova campanha >> nth=0'); await win.fill('.plan-dialog-form input >> nth=0', 'Camp B'); await win.click('.modal >> text=Criar campanha');
-  await win.waitForSelector('.plan-screen'); await win.click(inicio); await win.waitForSelector('.pd-row');
+  await win.waitForSelector('.plan-screen'); await win.click(pill('rpg')); await win.waitForSelector('.pd-row');
 
   await nav('Recentes');
   ok('Recentes: livro e campanha, o mais recente primeiro', (await win.locator('.hub-crumb').textContent()) === 'Arquivos / Recentes' && (await rows()).join('|') === 'Camp B|Livro A', (await rows()).join('|'));
@@ -38,9 +38,9 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
 
   // abrir pela lista; trilho leva a Recentes sem fechar a aba
   await win.click('.arq-row[data-kind="campanha"] .arq-open'); await win.waitForSelector('.plan-screen');
-  ok('clicar na lista abre a campanha na aba', (await win.locator('.shell-tab.on .shell-tab-name').textContent()) === '[&] Camp B');
-  await win.click('.shell-rail-item:has-text("[@]")'); await win.waitForSelector('.arq-recentes');
-  ok('[@] no trilho vai a Recentes e a aba continua', (await win.locator('.shell-tab[data-kind="campanha"]').count()) === 1 && (await rows())[0] === 'Camp B');
+  ok('clicar na lista abre a campanha na aba', (await win.locator('.shell-tab.on .shell-tab-name').textContent()) === 'Camp B');
+  await win.click(pill('arquivos')); await win.waitForSelector('.arq-recentes');
+  ok('Arquivos no balão vai a Recentes e a aba continua', (await win.locator('.shell-tab[data-kind="campanha"]').count()) === 1 && (await rows())[0] === 'Camp B');
 
   // RPG desligado: campanhas somem das listas
   await setPrefs(win, { rpg: false }); await win.waitForSelector('.hub-node'); await nav('Favoritos');

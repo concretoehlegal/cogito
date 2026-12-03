@@ -33,7 +33,7 @@ apagado, e livros com blocos de RPG continuam abrindo e exportando iguais. Relig
 
 ## Arquivos: Recentes e Favoritos
 
-Na navegação da Início (e no trilho dos documentos), a seção **/ Arquivos**: `[@] Recentes` lista os livros e
+**Arquivos**, no balão do alto (ou a seção **/ Arquivos** da navegação da Início): `[@] Recentes` lista os livros e
 campanhas abertos por último neste computador; `[+] Favoritos`, os marcados com a **estrela** — nos cartões de livro e
 nas linhas de campanha. Um clique abre o documento na aba dele. Campanhas só aparecem com o RPG ligado. Favoritos e
 recentes ficam em `Documentos\COGITO\.cogito` e acompanham a pasta numa cópia de segurança.
@@ -56,18 +56,20 @@ O Cogito segue o mouse com o olhar, pisca, aponta para o planeta sob o mouse, so
 de dúvida diante do que ainda não existe e dorme se ninguém mexe por um tempo. Com "reduzir movimento" ligado no
 Windows, ele e os planetas ficam parados (o olhar continua seguindo o mouse).
 
-No alto da janela, a **barra de abas**: `[~] Início` e os livros (`[#]`) e campanhas (`[&]`) abertos — vários ao
-mesmo tempo. Trocar de aba grava o documento atual e reabre o outro (o "desfazer" recomeça a cada troca). Clicar na
-Início grava e deixa a aba aberta; o `×` da aba grava e fecha. Atalhos: `Ctrl+Tab` e `Ctrl+Shift+Tab` trocam de aba,
-`Ctrl+W` fecha a aba ativa. As abas não ficam guardadas ao fechar o app.
+No alto da janela, no centro, o **balão das áreas**: **Início**, **Escrita**, **Quadro**, **Finanças**, **Imagens**
+(as três últimas apagadas, com a versão em que chegam), **RPG** (se estiver ligado), **Arquivos** e o ícone das
+**Configurações**. A área em que você está fica destacada em verde-oliva. Ir a outra área grava o documento aberto,
+que continua na sua aba. Em janelas mais estreitas, o balão mostra só os ícones (o nome aparece ao parar o mouse).
 
-Dentro de um livro ou campanha, à esquerda, o **trilho de navegação**: só as teclas (`[~]` Início, `[#]` Escrita,
-`[&]` RPG, `[=]` Configurações, `[/]` Pasta dos dados; as áreas que ainda não existem aparecem apagadas). `[»]` abre o
-trilho com os nomes; `Esc` ou um clique fora fecha. Ir a outra área grava o documento, que continua na sua aba.
+À esquerda, as **abas dos documentos abertos** (**Abertos**): livros e campanhas, vários ao mesmo tempo, cada um com
+o seu `×`. Trocar de aba grava o documento atual e reabre o outro (o "desfazer" recomeça a cada troca); o `×` grava e
+fecha. Atalhos: `Ctrl+Tab` e `Ctrl+Shift+Tab` trocam de aba (passando pela Início), `Ctrl+W` fecha a aba ativa. As abas
+não ficam guardadas ao fechar o app. Embaixo da coluna, o cartão **Uso local, sem conta**. Em janelas estreitas, a
+coluna mostra só os ícones.
 
 O **painel da direita** (Inserir, Dados… no Escritor; a ficha selecionada no Planejador) recolhe e volta com o botão
-`[»]`/`[«]` ou com `Ctrl+.`. No Escritor ele reabre na mesma aba; no Planejador, o app lembra se você o deixou recolhido. No canto, `[T] Tema` troca claro e escuro em qualquer tela. Embaixo,
-a **barra de status** mostra se o documento está salvo, a resposta como num terminal e a versão do app.
+`[»]`/`[«]` ou com `Ctrl+.`. No Escritor ele reabre na mesma aba; no Planejador, o app lembra se você o deixou recolhido. No canto direito do alto, o botão da **lua** (ou do **sol**) troca o tema claro e escuro em qualquer tela. Embaixo,
+a **barra de status** mostra se o documento está salvo, a resposta da última ação e a versão do app.
 
 À esquerda, a **navegação**: `[~] Início`, `[#] Escrita`, as áreas que ainda não existem, `[&] RPG`, `[=] Configurações`
 e `[/] Pasta dos dados`. A barra de status responde como um terminal (`> abrir escrita · livros / textos`); na Início, a

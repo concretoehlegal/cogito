@@ -26,6 +26,8 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await openArea(win, 'RPG'); await win.waitForSelector('.pd-row');
   await win.click('.pd-detail button:has-text("Abrir quadro")'); await win.waitForSelector('.plan-screen'); await sleep(500);
   const box = async (sel) => win.locator(sel).boundingBox();
+  // cliques no quadro vazio: coordenadas medidas com a origem do quadro em x = 343 na tela; X() corrige pela moldura atual
+  const ox = (await box('.pn-node[data-id="d"]')).x - 520; const X = (x) => x + ox - 343;
   // ligação do lado de baixo do Porto até o topo da Pista
   const A = await box('.pn-node[data-id="a"]'); const C = await box('.pn-node[data-id="c"]');
   await win.mouse.move(A.x + 40, A.y + 40); await sleep(150);
@@ -46,15 +48,15 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   L = plan().links; ok('formato, traço e ponta do início', L[1].kind === 'curva' && L[1].dash === 'tracejado' && L[1].startCap === 'circulo');
   await win.fill('.field:has-text("Legenda") input', 'vigia'); await sleep(200);
   // Texto
-  await win.keyboard.press('Escape'); await win.mouse.click(900, 140); await sleep(100);
+  await win.keyboard.press('Escape'); await win.mouse.click(X(900), 140); await sleep(100);
   await win.keyboard.press('t'); await sleep(100);
   ok('T escolhe a ferramenta Texto', await win.locator('.plan-tool.on:has-text("Texto")').count() === 1);
-  await win.mouse.click(1080, 560); await sleep(200);
+  await win.mouse.click(ox + 300, 460); await sleep(200); // entre o Porto e a Pista, longe do painel da direita
   await win.keyboard.type('Ato 1 — A neblina'); await win.keyboard.press('Escape'); await settle();
   const tx = plan().nodes.find((n) => n.type === 'texto');
   ok('texto criado e escrito no quadro', !!tx && tx.body === 'Ato 1 — A neblina' && await win.locator('.plan-tool.on:has-text("Mover")').count() === 1, JSON.stringify({ body: tx && tx.body, mover: await win.locator('.plan-tool.on:has-text("Mover")').count(), tipos: plan().nodes.map((n) => n.type) }));
   // Caixa de texto desenhada
-  await win.keyboard.press('b'); await win.mouse.move(1000, 640); await win.mouse.down(); await win.mouse.move(1260, 760, { steps: 6 }); await win.mouse.up(); await sleep(200);
+  await win.keyboard.press('b'); await win.mouse.move(X(1000), 640); await win.mouse.down(); await win.mouse.move(X(1260), 760, { steps: 6 }); await win.mouse.up(); await sleep(200);
   await win.keyboard.type('Lembrar: o farol acende sozinho.'); await win.keyboard.press('Escape'); await settle();
   const cx = plan().nodes.find((n) => n.type === 'caixa');
   ok('caixa de texto desenhada com o tamanho arrastado', !!cx && Math.abs(cx.w - 260) < 4 && Math.abs(cx.h - 120) < 4 && cx.body.startsWith('Lembrar'), cx && `${cx.w}×${cx.h}`);
@@ -70,7 +72,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   // setas do teclado empurram
   await win.keyboard.press('ArrowRight'); await win.keyboard.press('Shift+ArrowDown'); await settle();
   const dn2 = plan().nodes.find((n) => n.id === 'd');
-  ok('setas empurram (1 e 10 com Shift)', dn2.x === dn.x + 1 && dn2.y === dn.y + 10);
+  ok('setas empurram (1 e 10 com Shift)', dn2.x === dn.x + 1 && dn2.y === dn.y + 10, `${dn.x},${dn.y} → ${dn2.x},${dn2.y}`);
   // barra da direita ajustável
   const before = (await box('.plan-panel')).width;
   const h = await box('.plan-body > .resize-handle.right');

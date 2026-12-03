@@ -25,26 +25,27 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await win.waitForSelector('.page-content');
   const rpgParts = async () => [await win.locator('.rail-btn[title="Dados"]').count(), await win.locator('.insert-panel h4:has-text("Blocos de RPG")').count(), await win.locator('.insert-btn:has-text("Tabela de rolagem")').count()].join('');
   ok('Escritor sem aba Dados, blocos de RPG e tabela de rolagem', (await rpgParts()) === '000');
-  ok('trilho sem [&]', (await win.locator('.shell-rail-item .k').allTextContents()).join('') === '[~][#][*][$][%][@][+][x][=][/]');
+  const navIds = () => win.locator('.shell-nav-item').evaluateAll((els) => els.map((e) => e.dataset.nav).join(' '));
+  ok('balão sem RPG', (await navIds()) === 'inicio escrita quadro financas imagens arquivos configuracoes', await navIds());
 
   // ligar pelas Configurações (pelo trilho)
-  await win.click('.shell-rail-item:has-text("[=]")'); await win.waitForSelector('.rpg-switch');
+  await win.click('.shell-nav-item[data-nav="configuracoes"]'); await win.waitForSelector('.rpg-switch');
   await win.locator('.rpg-switch input').check(); await win.click('.modal >> text=Concluir'); await sleep(300);
   ok('ligado: Escritor ganha Dados, blocos de RPG e tabela de rolagem', (await rpgParts()) === '111' && (await pref()) === true);
-  ok('ligado: trilho ganha [&]', (await win.locator('.shell-rail-item .k').allTextContents()).includes('[&]'));
+  ok('ligado: balão ganha RPG', (await navIds()).includes('imagens rpg arquivos'));
 
   // campanha aberta; desligar fecha a aba e não apaga nada
-  await win.click('.shell-tab[data-kind="inicio"] .shell-tab-name'); await win.waitForSelector('.hub-nav');
+  await win.click('.shell-nav-item[data-nav="inicio"]'); await win.waitForSelector('.hub-nav');
   await openArea(win, 'RPG');
   await win.click('text=Nova campanha >> nth=0'); await win.fill('.plan-dialog-form input >> nth=0', 'Guardada'); await win.click('.modal >> text=Criar campanha');
   await win.waitForSelector('.plan-screen');
   ok('pacote do RPG carregado ao abrir a campanha', (await rpgChunks()).length >= 3, (await rpgChunks()).join(' '));
   const dir = path.join(data, 'docs', 'Planejador'); const planId = fs.readdirSync(dir)[0];
-  await win.click('.shell-rail-item:has-text("[=]")'); await win.waitForSelector('.rpg-switch');
+  await win.click('.shell-nav-item[data-nav="configuracoes"]'); await win.waitForSelector('.rpg-switch');
   await win.locator('.rpg-switch input').uncheck(); await win.click('.modal >> text=Concluir'); await sleep(800);
   ok('desligado com campanha aberta: a aba fecha e volta à Início', (await win.locator('.shell-tab[data-kind="campanha"]').count()) === 0 && (await win.locator('.plan-screen').count()) === 0);
   ok('desligar não apaga a campanha do disco', fs.existsSync(path.join(dir, planId, 'plano.json')));
-  await win.click('.shell-tab[data-kind="inicio"] .shell-tab-name'); await win.waitForSelector('.hub-node');
+  await win.click('.shell-nav-item[data-nav="inicio"]'); await win.waitForSelector('.hub-node');
   ok('Início volta a ter quatro planetas', (await win.locator('.hub-node').count()) === 4);
 
   // religar mostra a campanha

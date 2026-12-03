@@ -10,7 +10,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1440, 900));
   await win.waitForSelector('.hub-node');
   const docs = path.join(data, 'docs'); const trashDir = path.join(docs, 'Lixeira');
-  const inicio = '.shell-tab[data-kind="inicio"] .shell-tab-name';
+  const nav = (id) => `.shell-nav-item[data-nav="${id}"]`;
   const cards = () => win.locator('.book-card .book-info strong').allTextContents();
   const trashRows = () => win.locator('.arq-lixeira .arq-title').allTextContents();
   const menu = async (title, item) => { await win.locator(`.book-card:has-text("${title}") .icon-btn`).last().click({ force: true }); await win.click(`[role="menuitem"]:has-text("${item}")`); };
@@ -18,7 +18,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   // livro: duplicar
   await openArea(win, 'Escrita');
   await win.click('text=Novo livro >> nth=0'); await win.fill('.modal input', 'Para apagar'); await win.click('.modal >> text=Criar livro');
-  await win.waitForSelector('.page-content'); await win.click(inicio); await win.waitForSelector('.book-grid');
+  await win.waitForSelector('.page-content'); await win.click(nav('escrita')); await win.waitForSelector('.book-grid');
   await menu('Para apagar', 'Duplicar'); await sleep(600);
   ok('duplicar livro cria a cópia', (await cards()).sort().join('|') === 'Para apagar|Para apagar (cópia)', (await cards()).join('|'));
 
@@ -40,7 +40,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   // campanha: duplicar e excluir
   await openArea(win, 'RPG');
   await win.click('text=Nova campanha >> nth=0'); await win.fill('.plan-dialog-form input >> nth=0', 'Camp L'); await win.click('.modal >> text=Criar campanha');
-  await win.waitForSelector('.plan-screen'); await win.click(inicio); await win.waitForSelector('.pd-row');
+  await win.waitForSelector('.plan-screen'); await win.click(nav('rpg')); await win.waitForSelector('.pd-row');
   await win.click('.pd-detail button[title="Duplicar"]'); await sleep(600);
   const camps = () => win.locator('.pd-row .pd-row-name strong').allTextContents();
   ok('duplicar campanha cria a cópia', (await camps()).sort().join('|') === 'Camp L|Camp L (cópia)', (await camps()).join('|'));
