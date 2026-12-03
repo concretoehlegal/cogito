@@ -10,9 +10,10 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   const { app, win, logs, data } = await launch('datarpg');
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1440, 900));
   await win.waitForSelector('.hub-node');
-  const pref = async () => prefs(win).rpg;
+  // a preferência chega ao disco uns 250 ms depois de mudar (mais a gravação): espera o valor esperado por até 3 s
+  const pref = async (want) => { for (let i = 0; i < 30 && prefs(win).rpg !== want; i++) await sleep(100); return prefs(win).rpg; };
   await waitPref(win, 'rpg');
-  ok('pasta nova (sem campanhas): RPG desligado', (await pref()) === false);
+  ok('pasta nova (sem campanhas): RPG desligado', (await pref(false)) === false);
   // pacotes JS na página (o Vite põe um <script> ou <link rel=modulepreload> para cada pacote que carrega)
   const rpgChunks = () => win.evaluate(() => [...document.querySelectorAll('script[src], link[rel=modulepreload]')].map((e) => (e.src || e.href).split('/').pop()).filter((n) => /^(PlanScreen|PlanList|state)-.*\.js$/.test(n)));
   ok('pacote do RPG não é carregado na Início', (await rpgChunks()).length === 0, (await rpgChunks()).join(' '));
@@ -31,7 +32,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   // ligar pelas Configurações (pelo trilho)
   await win.click('.shell-nav-item[data-nav="configuracoes"]'); await win.waitForSelector('.rpg-switch');
   await win.locator('.rpg-switch input').check(); await win.click('.modal >> text=Concluir'); await sleep(300);
-  ok('ligado: Escritor ganha Dados, blocos de RPG e tabela de rolagem', (await rpgParts()) === '111' && (await pref()) === true);
+  ok('ligado: Escritor ganha Dados, blocos de RPG e tabela de rolagem', (await rpgParts()) === '111' && (await pref(true)) === true);
   ok('ligado: balão ganha RPG', (await navIds()).includes('imagens rpg arquivos'));
 
   // campanha aberta; desligar fecha a aba e não apaga nada
@@ -58,7 +59,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await setPrefs(win, { rpg: undefined }); await win.waitForSelector('.hub-node');
   await waitPref(win, 'rpg');
   await sleep(300);
-  ok('já tem campanhas: RPG ligado sozinho na primeira abertura', (await pref()) === true && (await win.locator('.hub-node[data-pillar="rpg"]').count()) === 1);
+  ok('já tem campanhas: RPG ligado sozinho na primeira abertura', (await pref(true)) === true && (await win.locator('.hub-node[data-pillar="rpg"]').count()) === 1);
 
   ok('sem erros no console', !logs.some((l) => l.startsWith('[pageerror]') || l.startsWith('[error]')), logs.join(' | '));
   res.forEach((x) => console.log(x)); console.log('LOGS', JSON.stringify(logs));
