@@ -6,7 +6,7 @@
   --hub-bg: var(--surface-0); --hub-panel: var(--surface-1); --hub-card: var(--surface-2);
   --hub-ink: var(--text-1); --hub-ink2: var(--text-2); --hub-ink3: var(--text-3);
   --hub-line: var(--line-2); --hub-dot: var(--line-1); --hub-strip: #575757; --hub-shadow: var(--shadow-hard); --hub-olive: var(--accent);
-  --hub-font: var(--font-ui);
+  --hub-font: var(--font-mono); /* a Início ainda no estilo terminal: muda no passo 3 do ADR-019 */
   background: var(--hub-bg); color: var(--hub-ink); font: 13px/1.45 var(--hub-font);
 }
 :root[data-theme='light'] .hub { --hub-strip: #8e8878; }

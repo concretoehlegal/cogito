@@ -7,7 +7,7 @@ passando) → **concluído** (testado, documentado e entregue). Atualize a cada 
 | Item | Estado | Observações |
 | --- | --- | --- |
 | Auditoria técnica do repositório | concluído | 2026-11-25; resumo em `ARCHITECTURE.md`, riscos em `SECURITY.md` |
-| Decisões aprovadas registradas | concluído | `DECISIONS.md` (ADR-001 a ADR-019; parte do ADR-014 aguarda confirmação; ADR-013 substituída pelo ADR-017) |
+| Decisões aprovadas registradas | concluído | `DECISIONS.md` (ADR-001 a ADR-020; parte do ADR-014 aguarda confirmação; ADR-013 substituída pelo ADR-017) |
 | Documentação permanente (`CLAUDE.md`, `docs/`) | concluído | 1.0-a |
 | Testes de interface no repositório (`tests/e2e`) | testado | 1.0-a; 18 roteiros na 1.0-e (12 na 1.0-b2); `npm run test:e2e` |
 | Testes de interface no CI | concluído | 1.0-a; job `interface` (ubuntu + xvfb + poppler) passando no PR concretoehlegal/cogito#1 |
@@ -38,7 +38,8 @@ passando) → **concluído** (testado, documentado e entregue). Atualize a cada 
 | Cópia de segurança antes da primeira abertura da 1.0 | testado | 1.0-e (ADR-004); `electron/core/backup10.cjs`: cópia completa para `COGITO-copia-antes-da-1.0-<data>` ao lado da pasta de dados, conferida (arquivos e bytes), uma vez só; sem espaço avisa e tenta de novo; `.cogito` fica de fora; 5 testes de unidade e roteiro `copia-1.0` (9 verificações) |
 | Configurações em arquivo (migradas do localStorage) | testado | 1.0-f (decidido em 2026-12-03: `.cogito/configuracoes.json` na pasta de dados; só as preferências migram). **Passo 1 testado**: `electron/core/settings.cjs` (atômico com `.bak`, versão, chaves desconhecidas mantidas, arquivo ilegível guardado à parte, até 1 MB), leitura síncrona ao abrir pela ponte (`settingsInitial`), `settings:set`, `settings:migrate` (uma vez só); 5 testes de unidade. **Passo 2 testado**: `src/core/settings.ts` (`getSetting`, `setSetting` juntando mudanças por 250 ms, `flushSettings` ao fechar e recarregar); tema, preferências, modo de página, zoom, aba do painel e estilo das ligações saem do localStorage; histórico de rolagens e página dos PDFs ficam lá (estado de uso); 1 teste de unidade e roteiro `configuracoes` (12 verificações); os roteiros que mexiam no localStorage passam a usar o arquivo |
 | Interfaces locais de Conta e Planos (sem rede) | testado | 1.0-f (ADR-012); `src/core/plans.ts` (planos em configuração; só recursos remotos dependem de plano), `entitlements.ts` (`can`, `remaining`; só assinatura ativa libera o remoto), `account.ts` (conta local, sem login); seção "Conta" nas Configurações com o estado real e sem botões; sem perfil (decidido em 2026-12-03); 3 testes de unidade e 2 verificações no roteiro `configuracoes` |
-| Visual novo (ADR-019): limpo, moderno, de banco; 8 bits só na constelação | planejado | depois da 1.0-f: protótipo para aprovação, depois troca em passos pequenos |
+| Visual novo (ADR-019): limpo, moderno, de banco; 8 bits só na constelação | em andamento | protótipo aprovado em 2026-12-03. **Passo 1 testado**: tokens com a paleta nova (quase preto e grafite; claro em branco e cinza bem claro), Inter na interface, raios de 6 a 16 px e sombras suaves; cantos arredondados no Escritor, diálogos e Planejador (as peças do quadro e a ficha de RPG ficam como estão); a Início continua em fonte monoespaçada até o passo 3; 3 verificações novas ou ajustadas nos roteiros `inicio-constelacao` e `teclado-temas`. Próximos: 2) moldura do ADR-020; 3) Início; 4) Escritor, Planejador e Configurações sem os rótulos de terminal; 5) documentação e regressão |
+| Moldura nova (ADR-020): abas à esquerda, áreas num balão no topo | planejado | passo 2 do visual novo; substitui o trilho fino do ADR-018 |
 | Versão 1.0.0 publicada | planejado | 1.0-g |
 
 ## Dívidas técnicas conhecidas

@@ -3,8 +3,28 @@
 Objetivo: aparência minimalista, madura e profissional, com o conteúdo em primeiro plano. Referências conceituais: a
 sobriedade de editores de conhecimento e a consistência de apps desktop profissionais — sem copiar interfaces.
 
+## Visual (ADR-019 e ADR-020, aprovados em 2026-12-03) — em aplicação
+Vale sobre tudo o que está abaixo, inclusive a identidade do ADR-017, fora do quadro da constelação.
+- **Limpo e moderno**: fonte **Inter** (embutida) na interface; cantos arredondados (`--radius-s` 6, `-m` 8, `-l` 12,
+  `-xl` 16, `--radius-pill` 999 nos balões); sombras suaves; ícones de linha; sem rótulos `[x]`, `/ …` e `> …`.
+- **Paleta** (só preto, branco, cinzas e verde-oliva):
+
+  | Papel | Tema escuro | Tema claro |
+  | --- | --- | --- |
+  | Fundo (`--surface-0`) | `#0a0a0b` | `#f3f3f1` |
+  | Painel (`--surface-1`) | `#0d0d0f` | `#fafaf9` |
+  | Cartão (`--surface-2`) / item (`--surface-3`) | `#141416` / `#1c1c1f` | `#ffffff` / `#f0f0ed` |
+  | Texto principal / secundário / apagado | `#f2f2ef` / `#a1a1a7` / `#7f7f86` | `#121213` / `#5d5d64` / `#74747b` |
+  | Linha discreta / forte | `#26262b` / `#35353b` | `#e2e2de` / `#cfcfca` |
+  | Destaque (oliva) / fundo suave | `#a3ae5e` / 14 % | `#5f6b28` / 10 % |
+
+- **8 bits e estilo terminal só no quadro da constelação** (IBM Plex Mono, planetas e Cogito em pixel, sombra dura
+  `--shadow-hard`); o logo pequeno da barra superior continua sendo o Cogito em pixel.
+- **Moldura** (ADR-020): áreas num balão centralizado no alto; abas dos documentos numa coluna à esquerda.
+- Protótipo de referência: artefato "COGITO — visual novo (ADR-019)".
+
 ## Identidade (ADR-017, aprovada em 2026-12-02)
-Vale sobre tudo o que está abaixo; as seções seguintes guardam o histórico da 1.0-b até a migração terminar.
+Histórico: no que conflitar com a seção acima, vale a de cima.
 - **Estilo terminal minimalista**: interface em **IBM Plex Mono**; rótulos em maiúsculas com "/" (`/ NAVEGAÇÃO`,
   `INÍCIO / CONSTELAÇÃO`); atalhos entre colchetes (`[~] Início`, `[T] Tema`); cantos retos; grade pontilhada nos
   quadros; ligações tracejadas em ângulo reto; cartões com faixa no topo, borda fina e sombra dura deslocada (sem
@@ -74,7 +94,7 @@ Vale sobre tudo o que está abaixo; as seções seguintes guardam o histórico d
 | Destaque | `--accent`, `--accent-hover`, `--accent-soft`, `--focus-ring` |
 | Estados | `--ok`, `--warn`, `--danger` (+ `-soft`) |
 | Espaçamento | escala de 4 px: `--space-1` (4) … `--space-8` (32) |
-| Raios | `--radius-s` (4), `--radius-m` (6), `--radius-l` (8) |
+| Raios | `--radius-s` (6), `--radius-m` (8), `--radius-l` (12), `--radius-xl` (16), `--radius-pill` (999) |
 | Tipografia | `--font-ui`, `--font-mono`; tamanhos `--text-xs` (11) … `--text-xl` (20) |
 | Elevação | `--shadow-1`, `--shadow-2` |
 | Movimento | `--ease`, `--dur-fast` (120 ms), `--dur` (180 ms); `prefers-reduced-motion` respeitado |

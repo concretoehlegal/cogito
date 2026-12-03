@@ -53,13 +53,14 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   // tema claro na shell
   await win.click('.shell-theme'); await sleep(250);
   const top = await win.evaluate(() => [getComputedStyle(document.querySelector('.shell-top')).backgroundColor, getComputedStyle(document.querySelector('.shell-name')).color]);
-  ok('tema claro: shell creme com texto escuro', top[0] === 'rgb(235, 230, 211)' && top[1] === 'rgb(25, 25, 21)', top.join(' '));
+  ok('tema claro: shell em cinza bem claro com texto escuro (ADR-019)', top[0] === 'rgb(243, 243, 241)' && top[1] === 'rgb(18, 18, 19)', top.join(' '));
+  ok('interface em Inter, embutida', await win.evaluate(() => getComputedStyle(document.body).fontFamily.startsWith('"Inter Variable"') && document.fonts.check('13px "Inter Variable"')));
   await shot(win, 'kb01-escritor-claro');
   await win.click('.shell-tab[data-kind="inicio"] .shell-tab-name'); await win.waitForSelector('h2:has-text("Meus livros")');
   await win.click('.shell-tab[data-kind="inicio"] .shell-tab-name'); await win.waitForSelector('.hub-node'); await sleep(400);
   await shot(win, 'kb02-inicio-claro');
   await win.click('.shell-theme'); await sleep(200);
-  ok('tema escuro de volta', (await win.evaluate(() => getComputedStyle(document.querySelector('.shell-top')).backgroundColor)) === 'rgb(10, 10, 10)');
+  ok('tema escuro de volta', (await win.evaluate(() => getComputedStyle(document.querySelector('.shell-top')).backgroundColor)) === 'rgb(10, 10, 11)');
 
   ok('sem erros no console', !logs.some((l) => l.startsWith('[pageerror]') || l.startsWith('[error]')), logs.join(' | '));
   res.forEach((x) => console.log(x)); console.log('LOGS', JSON.stringify(logs));

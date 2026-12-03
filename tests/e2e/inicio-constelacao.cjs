@@ -61,7 +61,8 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   // [T] troca o tema e a troca é lembrada (preferência que já existia)
   await win.mouse.click(5, 300); await win.keyboard.press('t'); await sleep(300);
   ok('[T] troca para o tema claro', (await win.evaluate(() => document.documentElement.dataset.theme)) === 'light' && (await win.locator('.shell-theme').textContent()).includes('claro'));
-  ok('fundo creme no tema claro', (await win.evaluate(() => getComputedStyle(document.querySelector('.hub')).backgroundColor)) === 'rgb(235, 230, 211)');
+  ok('fundo cinza bem claro no tema claro (ADR-019)', (await win.evaluate(() => getComputedStyle(document.querySelector('.hub')).backgroundColor)) === 'rgb(243, 243, 241)');
+  ok('a constelação continua em fonte monoespaçada', (await win.evaluate(() => getComputedStyle(document.querySelector('.hub')).fontFamily)).includes('IBM Plex Mono'));
   await shot(win, 'in03-inicio-claro');
   await win.keyboard.press('t'); await sleep(200);
   ok('[T] de novo volta ao escuro', (await win.evaluate(() => document.documentElement.dataset.theme)) === 'dark');

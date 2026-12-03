@@ -204,7 +204,7 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
 - **Volta atrás:** só interface; nenhum arquivo muda.
 
 ## ADR-019 — Visual limpo e moderno; 8 bits só na constelação
-- **Estado:** direção aprovada (2026-12-03); os detalhes dependem de um protótipo visual, a aprovar antes de mudar o app.
+- **Estado:** direção aprovada (2026-12-03); protótipo aprovado no mesmo dia; aplicação em passos (ver `BACKLOG.md`).
 - **Contexto:** o dono do produto quer trocar a estética do ADR-017 por um visual "clean, moderno, de banco,
   minimalista" (referências: painéis financeiros escuros com cartões grafite, fonte sem serifa, números grandes, cantos
   arredondados, ícones de linha, uma cor de destaque).
@@ -222,3 +222,20 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
   constelação. O mascote, a constelação e a paleta preto/branco/oliva continuam.
 - **Volta atrás:** só interface; nenhum arquivo do usuário muda.
 
+## ADR-020 — Moldura: abas à esquerda e áreas num balão no topo
+- **Estado:** aprovada (2026-12-03), a partir do protótipo do ADR-019.
+- **Contexto:** o ADR-018 pôs as abas na barra superior e, nos documentos, um trilho fino com a navegação. O dono do
+  produto quer as abas à esquerda e a navegação entre áreas no alto, centralizada, num balão de cantos arredondados.
+- **Decisão:**
+  1. **Barra superior:** o Cogito em pixel e o nome à esquerda; no centro, um **balão** (cantos totalmente
+     arredondados) com as áreas — Início, Escrita, Quadro (1.1), Finanças (1.2), Imagens (1.3), RPG (se ligado) —,
+     depois **Arquivos** (Recentes, Favoritos e Lixeira juntos) e **Configurações** como ícone; o tema à direita.
+     O que ainda não existe aparece apagado, com a versão. A barra continua sendo a área de arrastar a janela.
+  2. **Coluna à esquerda com as abas:** só os documentos abertos (livros e campanhas), cada um com ícone e `×`; a
+     Início deixa de ser aba (está no balão). Na Início nenhuma aba fica destacada. Embaixo, o cartão da conta local.
+  3. Sai o **trilho fino** do ADR-018 (item 3). Continuam as regras de abas do ADR-018 (gravar ao trocar e ao fechar,
+     `Ctrl+Tab`, `Ctrl+W`) e a barra de status.
+  4. Dentro de uma área, as seções viram um **controle segmentado** em balão abaixo do título (ex.: Finanças).
+  5. As Configurações continuam numa janela por cima da tela.
+- **Substitui:** no ADR-018, a posição das abas (item 1) e o trilho lateral (item 3).
+- **Volta atrás:** só interface; nenhum arquivo do usuário muda.
