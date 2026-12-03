@@ -12,7 +12,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await win.waitForSelector('.hub-node'); await sleep(500);
   const crumb = () => win.locator('.hub-crumb').textContent();
   const say = async () => { await sleep(900); return win.locator('.shell-say').textContent(); };
-  ok('abre na Início', (await crumb()) === 'Início / Constelação');
+  ok('abre na Início', (await crumb()) === 'Início');
   await waitPref(win, 'rpg');
   ok('pasta nova: RPG desligado, quatro planetas', (await win.locator('.hub-node').count()) === 4 && (await win.locator('.hub-node[data-pillar="rpg"]').count()) === 0);
   await enableRpg(win); await win.waitForSelector('.hub-node'); await sleep(500);
@@ -45,32 +45,33 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await win.locator('.hub-node[data-pillar="financas"]').hover();
   ok('passar o mouse destaca a ligação', (await win.locator('.hub-links path.hot').count()) === 1);
   await win.locator('.hub-node[data-pillar="financas"]').click({ force: true });
-  ok('Finanças ainda não abre e diz quando chega', (await crumb()) === 'Início / Constelação' && (await say()) === '> erro: finanças chega na versão 1.2');
+  ok('Finanças ainda não abre e diz quando chega', (await crumb()) === 'Início' && (await say()) === '> erro: finanças chega na versão 1.2');
   await shot(win, 'in02-indisponivel');
 
   // Escrita e RPG abrem as listas; dá para voltar
   await win.locator('.hub-node[data-pillar="escrita"]').click(); await win.waitForSelector('.home-head');
-  ok('planeta Escrita abre a lista de livros', (await crumb()) === 'Escrita / Livros' && (await win.locator('text=Novo livro').count()) >= 1);
-  await win.click('.hub-btn:has-text("Voltar ao início")'); await win.waitForSelector('.hub-node');
-  ok('voltar ao início', (await crumb()) === 'Início / Constelação');
+  ok('planeta Escrita abre a lista de livros', (await crumb()) === 'Escrita' && (await win.locator('text=Novo livro').count()) >= 1);
+  await win.click('.shell-nav-item[data-nav="inicio"]'); await win.waitForSelector('.hub-node');
+  ok('Início no balão volta à constelação', (await crumb()) === 'Início');
   await win.locator('.hub-node[data-pillar="rpg"]').click(); await win.waitForSelector('.pd-head');
-  ok('planeta RPG abre as campanhas, com o destaque do RPG', (await crumb()) === 'RPG / Campanhas' && (await win.evaluate(() => document.documentElement.dataset.module)) === 'rpg');
-  await win.click('.hub-nav:has-text("Início")'); await win.waitForSelector('.hub-node');
+  ok('planeta RPG abre as campanhas, com o destaque do RPG', (await crumb()) === 'RPG' && (await win.evaluate(() => document.documentElement.dataset.module)) === 'rpg');
+  await win.click('.shell-nav-item[data-nav="inicio"]'); await win.waitForSelector('.hub-node');
   ok('na Início o destaque do RPG sai', (await win.evaluate(() => document.documentElement.dataset.module)) === undefined);
 
   // [T] troca o tema e a troca é lembrada (preferência que já existia)
   await win.mouse.click(5, 300); await win.keyboard.press('t'); await sleep(300);
   ok('[T] troca para o tema claro', (await win.evaluate(() => document.documentElement.dataset.theme)) === 'light' && (await win.locator('.shell-theme').getAttribute('aria-label')).includes('claro'));
   ok('fundo cinza bem claro no tema claro (ADR-019)', (await win.evaluate(() => getComputedStyle(document.querySelector('.hub')).backgroundColor)) === 'rgb(243, 243, 241)');
-  ok('a constelação continua em fonte monoespaçada', (await win.evaluate(() => getComputedStyle(document.querySelector('.hub')).fontFamily)).includes('IBM Plex Mono'));
+  ok('a constelação continua em fonte monoespaçada; o título em Inter', await win.evaluate(() => getComputedStyle(document.querySelector('.hub-stage')).fontFamily.includes('IBM Plex Mono') && getComputedStyle(document.querySelector('.hub-crumb')).fontFamily.startsWith('"Inter Variable"')));
+  ok('sem a navegação lateral antiga (o balão do alto faz esse papel)', (await win.locator('.hub-side, .hub-nav').count()) === 0);
   await shot(win, 'in03-inicio-claro');
   await win.keyboard.press('t'); await sleep(200);
   ok('[T] de novo volta ao escuro', (await win.evaluate(() => document.documentElement.dataset.theme)) === 'dark');
 
   // sempre abre na Início, mesmo saindo da lista de livros
-  await win.click('.hub-nav:has-text("Escrita")'); await win.waitForSelector('.home-head');
+  await win.click('.shell-nav-item[data-nav="escrita"]'); await win.waitForSelector('.home-head');
   await win.reload(); await win.waitForSelector('.hub-node');
-  ok('reabrir volta à Início (a área não é lembrada)', (await crumb()) === 'Início / Constelação');
+  ok('reabrir volta à Início (a área não é lembrada)', (await crumb()) === 'Início');
 
   // janelas menores
   await size(1280, 800); await sleep(600);

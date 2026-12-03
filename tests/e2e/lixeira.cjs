@@ -1,6 +1,6 @@
 // 1.0-e: Lixeira do COGITO e Duplicar. Excluir move para <dados>/Lixeira com ficha; [x] Lixeira lista e restaura;
 // esvaziar (com confirmação) manda para a lixeira do sistema; duplicar livros e campanhas.
-const { launch, shot, openArea, S } = require('./lib.cjs');
+const { launch, shot, openArea, openArquivos, S } = require('./lib.cjs');
 const fs = require('fs'); const path = require('path');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  ${n} ${x}`);
@@ -27,8 +27,8 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   ok('excluir tira o livro da lista', (await cards()).join('|') === 'Para apagar');
   const onDisk = fs.readdirSync(trashDir);
   ok('a pasta foi para <dados>/Lixeira, com a ficha ao lado', onDisk.filter((n) => n.endsWith('.json')).length === 1 && onDisk.some((n) => /^livro-.*-\d{8}-\d{6}$/.test(n)), onDisk.join(' '));
-  await win.click('.hub-nav:has-text("Lixeira")'); await win.waitForSelector('.arq-lixeira'); await sleep(300);
-  ok('[x] Lixeira lista o livro excluído', (await trashRows()).join('|') === 'Para apagar (cópia)');
+  await openArquivos(win, 'Lixeira'); await sleep(300);
+  ok('Lixeira lista o livro excluído', (await trashRows()).join('|') === 'Para apagar (cópia)');
   await shot(win, 'lx01-lixeira');
 
   // restaurar
@@ -47,7 +47,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await win.click('.pd-detail button[title="Excluir"]'); await win.click('.modal button:has-text("Excluir")'); await sleep(600);
   ok('excluir campanha tira da lista', (await camps()).length === 1);
   await openArea(win, 'Escrita'); await menu('Para apagar', 'Excluir'); await win.click('.modal button:has-text("Excluir livro")'); await sleep(500);
-  await win.click('.hub-nav:has-text("Lixeira")'); await win.waitForSelector('.arq-lixeira'); await sleep(300);
+  await openArquivos(win, 'Lixeira'); await sleep(300);
   ok('lixeira com o livro e a campanha', (await trashRows()).length === 2);
 
   // esvaziar: confirmação e lixeira do sistema

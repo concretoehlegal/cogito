@@ -47,7 +47,7 @@ Histórico: no que conflitar com a seção acima, vale a de cima.
 - **Exceções**: cores escolhidas pelo usuário (campanhas, fichas, cartas, livros) e os seletores de cor ficam como
   estão; a **arte das peças de RPG** (cartas de personagem por tipo, cartas de item e habilidade, raridade) e a
   aparência das **páginas do livro** (`page.css`, igual no PDF) também; o Planejador continua sempre escuro (tema
-  noir, agora com os tokens escuros do ADR-017); o **vermelho** continua indicando perigo e erro; o tema de **Natal** continua, desenhado em 8 bits.
+  noir, agora com os tokens escuros do ADR-017); o **vermelho** continua indicando perigo e erro; o tema de **Natal** continua, desenhado em 8 bits (desde o ADR-019, as luzinhas só dentro do quadro da constelação; fora dele, só o gorro no logo).
 - **Cogito**: mascote e logo; olho em pixel art chapada com bracinhos e perninhas, desenhado em código. Animações em
   passos de pixel; com "reduzir movimento", param (o olhar continua seguindo o mouse).
 - **Ícone do aplicativo**: o Cogito em pixels inteiros num quadrado escuro de cantos retos (`build/icon.*`), gerado

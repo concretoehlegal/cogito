@@ -1,6 +1,7 @@
 # Decisões arquiteturais (ADRs)
 
 Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o dono do produto aprovou; não reverter sem nova aprovação.
+**Quando duas decisões conflitam, vale a mais recente** (decidido em 2026-12-03); a mais antiga continua aqui como histórico.
 
 ---
 
@@ -217,7 +218,8 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
      Favoritos) segue o visual novo; o logo pequeno da barra superior continua sendo o Cogito em pixel.
   4. Continuam: as cores escolhidas pelo usuário e os seletores de cor; o vermelho de perigo.
   5. Ordem: termina a 1.0-f; depois o protótipo; depois a troca, em passos pequenos com os testes de interface.
-- **Pendente:** o visual dos enfeites de Natal fora da constelação (proposta: mais discretos, no visual novo).
+- **Natal (decidido em 2026-12-03):** as luzinhas ficam só dentro do quadro da constelação; fora dele, só o gorro no
+  Cogito do logo.
 - **Substitui (quando aplicado):** no ADR-017, os itens 4 (estilo terminal) e 5 (creme no tema claro) fora da
   constelação. O mascote, a constelação e a paleta preto/branco/oliva continuam.
 - **Volta atrás:** só interface; nenhum arquivo do usuário muda.

@@ -43,7 +43,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await win.click('.shell-tab.on[data-kind="livro"] .shell-tab-x'); await win.waitForSelector('.home-head');
   const dir = path.join(data, 'docs', 'Livros'); const id = fs.readdirSync(dir)[0];
   const saved = fs.readFileSync(path.join(dir, id, 'livro.json'), 'utf8');
-  ok('fechar a aba grava e volta à lista de livros', saved.includes('Primeira anotação.') && (await tabs()).length === 0 && (await win.locator('.hub-crumb').textContent()) === 'Escrita / Livros');
+  ok('fechar a aba grava e volta à lista de livros', saved.includes('Primeira anotação.') && (await tabs()).length === 0 && (await win.locator('.hub-crumb').textContent()) === 'Escrita');
 
   // campanha: idem; Início no balão também guarda o documento
   await openArea(win, 'RPG');
@@ -61,7 +61,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await shot(win, 'sh02-campanha');
   const inicio = nav('inicio');
   await win.click(inicio); await win.waitForSelector('.hub-node');
-  ok('Início no balão vai à constelação, grava a campanha e deixa a aba aberta', (await tabs()).join('|') === 'Mar de Névoa' && (await active()) === '' && (await win.locator('.hub-crumb').textContent()) === 'Início / Constelação');
+  ok('Início no balão vai à constelação, grava a campanha e deixa a aba aberta', (await tabs()).join('|') === 'Mar de Névoa' && (await active()) === '' && (await win.locator('.hub-crumb').textContent()) === 'Início');
 
   // várias abas: livro e campanha ao mesmo tempo; trocar grava e reabre do disco
   await openArea(win, 'Escrita'); await win.click('.book-card'); await win.waitForSelector('.page-content');
@@ -77,7 +77,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await win.keyboard.press('Control+Shift+Tab'); await win.waitForSelector('.page-content'); await sleep(200);
   ok('Ctrl+Shift+Tab vai para a última aba', (await active()) === 'Diário de Bordo');
   await win.keyboard.press('Control+w'); await win.waitForSelector('.book-grid'); await sleep(200);
-  ok('Ctrl+W fecha a aba ativa e volta à lista de livros', (await tabs()).join('|') === 'Mar de Névoa' && (await active()) === '' && (await win.locator('.hub-crumb').textContent()) === 'Escrita / Livros');
+  ok('Ctrl+W fecha a aba ativa e volta à lista de livros', (await tabs()).join('|') === 'Mar de Névoa' && (await active()) === '' && (await win.locator('.hub-crumb').textContent()) === 'Escrita');
 
   // livro apagado com a aba aberta: a aba sai
   await win.click('.book-card'); await win.waitForSelector('.page-content'); await win.click(nav('escrita')); await win.waitForSelector('.book-grid');
@@ -86,7 +86,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   ok('livro apagado: a aba dele some', (await tabs()).join('|') === 'Mar de Névoa', (await tabs()).join('|'));
   await win.click('.shell-tab[data-kind="campanha"] .shell-tab-name'); await win.waitForSelector('.plan-screen');
   await win.click(nav('escrita')); await win.waitForSelector("h2:has-text(\"Meus livros\")");
-  ok('Escrita no balão vai aos livros e a campanha continua na aba', (await win.locator('.hub-crumb').textContent()) === 'Escrita / Livros' && (await tabs()).join('|') === 'Mar de Névoa' && (await active()) === '' && (await navOn()) === 'escrita');
+  ok('Escrita no balão vai aos livros e a campanha continua na aba', (await win.locator('.hub-crumb').textContent()) === 'Escrita' && (await tabs()).join('|') === 'Mar de Névoa' && (await active()) === '' && (await navOn()) === 'escrita');
   await win.click(nav('arquivos')); await win.waitForSelector('.arq-recentes');
   ok('Arquivos no balão abre Recentes', (await navOn()) === 'arquivos');
   await win.click(nav('configuracoes')); await win.waitForSelector('.rpg-switch');

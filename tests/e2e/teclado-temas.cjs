@@ -25,7 +25,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
     prev = h; prevLook = await h.evaluate(look); prevName = name;
   }
   const classes = stops.map((s) => s.name.split(':')[0].split(' '));
-  ok('Tab alcança o balão, tema, navegação e planetas', ['shell-nav-item', 'shell-theme', 'hub-nav', 'hub-node'].every((k) => classes.some((c) => c.includes(k))), [...new Set(classes.map((c) => c[0]))].join(' '));
+  ok('Tab alcança o balão, tema, botões e planetas', ['shell-nav-item', 'shell-theme', 'btn', 'hub-node'].every((k) => classes.some((c) => c.includes(k))), [...new Set(classes.map((c) => c[0]))].join(' '));
   const hidden = stops.filter((s) => !s.visible);
   ok('toda parada do Tab tem foco visível', !hidden.length, hidden.map((s) => s.name).join(' / '));
   await win.keyboard.press('Escape');

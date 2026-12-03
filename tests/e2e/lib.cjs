@@ -39,14 +39,19 @@ async function launch(dataName = 'data', opts = {}) {
 }
 const shot = (win, name) => win.screenshot({ path: path.join(S, name + '.png') });
 /**
- * O app sempre abre na tela Início (constelação, ADR-017). Abre uma área pela navegação lateral:
+ * O app sempre abre na tela Início (constelação, ADR-017). Abre uma área pelo balão do alto (ADR-020):
  * 'Escrita' (lista de livros) ou 'RPG' (lista de campanhas).
  */
 async function openArea(win, area) {
   if (area === 'RPG') await enableRpg(win);
-  await win.waitForSelector('.hub-nav');
-  await win.click(`.hub-nav:has-text("${area}")`);
+  await win.click(`.shell-nav-item[data-nav="${area === 'RPG' ? 'rpg' : 'escrita'}"]`);
   await win.waitForSelector(area === 'RPG' ? '.pd-head' : '.home-head');
+}
+/** Abre Arquivos pelo balão e a seção pedida ('Recentes', 'Favoritos' ou 'Lixeira') pelo seletor em balão. */
+async function openArquivos(win, section) {
+  if (!(await win.locator('.hub-seg').count())) { await win.click('.shell-nav-item[data-nav="arquivos"]'); await win.waitForSelector('.hub-seg'); }
+  await win.click(`.hub-seg button:has-text("${section}")`);
+  await win.waitForSelector(section === 'Lixeira' ? '.arq-lixeira' : `.arq-${section.toLowerCase()}`);
 }
 /**
  * Liga a extensão RPG (ADR-016) pelas preferências, se ainda não estiver ligada. Numa pasta de dados nova o app a deixa
@@ -79,4 +84,4 @@ async function setPrefs(win, patch) {
   await win.evaluate((p) => window.cogito.settingsSet({ prefs: p }), next);
   await win.reload(); await win.waitForSelector('.shell-top');
 }
-module.exports = { launch, shot, openArea, enableRpg, prefs, waitPref, setPrefs, settingsFile, S, APP };
+module.exports = { launch, shot, openArea, openArquivos, enableRpg, prefs, waitPref, setPrefs, settingsFile, S, APP };

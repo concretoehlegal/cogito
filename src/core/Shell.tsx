@@ -8,8 +8,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Monitor, Moon, Sun, X } from 'lucide-react';
 import { api } from '../api';
-import { BrandLogo, XmasLights } from '../components/Logo';
-import { xmasOn } from '../lib/season';
+import { BrandLogo } from '../components/Logo';
 import { setTheme, useApp } from '../store';
 import { accountService } from './account';
 import { useStatus } from './status';
@@ -101,7 +100,6 @@ function TabColumn({ tabs }: { tabs: ShellTab[] }) {
 
 export function Shell({ nav, tabs, info, children }: { nav: NavItem[]; tabs: ShellTab[]; info?: ReactNode; children: ReactNode }) {
   const theme = useApp((s) => s.theme);
-  const xmas = useApp((s) => xmasOn(s.prefs.xmas));
   const text = useStatus((s) => s.text);
   const [version, setVersion] = useState('');
   useEffect(() => { api.info().then((i) => setVersion(i.version), () => {}); }, []);
@@ -120,7 +118,6 @@ export function Shell({ nav, tabs, info, children }: { nav: NavItem[]; tabs: She
             {theme === 'dark' ? <Moon size={16} /> : <Sun size={16} />}
           </button>
         </div>
-        {xmas && <XmasLights />}
       </header>
       <div className="shell-body">
         <TabColumn tabs={tabs} />

@@ -9,7 +9,7 @@ tornar uma ferramenta generalista (projeto **Genesis**) com quatro pilares: **Es
 | `docs/PRODUCT_VISION.md` | Filosofia, princípios e planos (Free, PRO, Teams) |
 | `docs/ARCHITECTURE.md` | Arquitetura atual (auditoria) e arquitetura-alvo (Core, módulos, motores) |
 | `docs/ROADMAP.md` | Versões e o que entra em cada uma |
-| `docs/DECISIONS.md` | Decisões aprovadas (ADRs) — não reverter sem nova aprovação |
+| `docs/DECISIONS.md` | Decisões aprovadas (ADRs) — não reverter sem nova aprovação; se duas conflitam, vale a mais recente |
 | `docs/BACKLOG.md` | O que está planejado, em andamento, implementado, testado e concluído |
 | `docs/DATA_MODEL.md` | Formatos dos arquivos no disco e o registro de objetos |
 | `docs/MIGRATION.md` | Como mudar formatos e pastas sem perder dados |
@@ -50,8 +50,10 @@ Antes de entregar qualquer mudança: `npm run typecheck && npm run lint && npm t
 5. **Plataforma-alvo atual: Windows** (ADR-007). Não gaste esforço com macOS/Linux por enquanto, mas não use nada que
    impeça o porte (caminhos com `path`, atalhos com `ctrlKey || metaKey`).
 6. **Dependências**: verificar licença antes; nada comercial ou pago sem aprovação; registrar em `docs/DECISIONS.md`.
-7. **Interface em português brasileiro**, texto direto, sem emojis como ícones estruturais. Visual pelo ADR-017:
-   estilo terminal, base em preto, branco e verde-oliva (cores escolhidas pelo usuário e o vermelho de perigo ficam).
+7. **Interface em português brasileiro**, texto direto, sem emojis como ícones estruturais. Visual pelo ADR-019 e
+   ADR-020: limpo e moderno (Inter, cantos arredondados, sombras suaves), base em preto, branco, cinzas e verde-oliva;
+   estilo terminal e 8 bits só no quadro da constelação (cores escolhidas pelo usuário e o vermelho de perigo ficam).
+   Decisões mais recentes prevalecem sobre as antigas.
 8. **Trabalhe em passos pequenos e verificáveis**; atualize `docs/BACKLOG.md` (estado real: planejado → em andamento →
    implementado → testado → concluído) e `CHANGELOG.md`.
 9. **Publicação**: um push no `main` que muda a versão do `package.json` publica uma Release automaticamente
@@ -72,7 +74,7 @@ Antes de entregar qualquer mudança: `npm run typecheck && npm run lint && npm t
   `entitlements.ts`, `plans.ts`). Não importa módulos.
 - `src/docTabs.ts` (abas de documento) e `src/rpgBridge.ts` (ponte para o RPG, carregado sob demanda) — composição do App.
 - `src/components/Home.tsx`, `Constellation.tsx`, `Cogito.tsx` + `src/lib/constellation.ts`, `src/lib/cogito.ts` — tela
-  Início e o mascote (ADR-017).
+  Início e o mascote (ADR-017; visual do ADR-019).
 - `tests/*.test.ts` — unidade · `tests/e2e/*.cjs` — interface (Playwright + Electron).
 
 ## Convenções

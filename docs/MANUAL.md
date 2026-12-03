@@ -33,12 +33,12 @@ apagado, e livros com blocos de RPG continuam abrindo e exportando iguais. Relig
 
 ## Arquivos: Recentes e Favoritos
 
-**Arquivos**, no balão do alto (ou a seção **/ Arquivos** da navegação da Início): `[@] Recentes` lista os livros e
-campanhas abertos por último neste computador; `[+] Favoritos`, os marcados com a **estrela** — nos cartões de livro e
+**Arquivos**, no balão do alto, tem três seções num seletor em balão, à direita do título: **Recentes** lista os livros
+e campanhas abertos por último neste computador; **Favoritos**, os marcados com a **estrela** — nos cartões de livro e
 nas linhas de campanha. Um clique abre o documento na aba dele. Campanhas só aparecem com o RPG ligado. Favoritos e
 recentes ficam em `Documentos\COGITO\.cogito` e acompanham a pasta numa cópia de segurança.
 
-**Lixeira** (`[x]`): excluir um livro ou campanha move a pasta para `Documentos\COGITO\Lixeira`. Ali dá para
+**Lixeira**: excluir um livro ou campanha move a pasta para `Documentos\COGITO\Lixeira`. Ali dá para
 **Restaurar** (volta igual, no mesmo lugar) ou **Esvaziar lixeira** (com confirmação; os itens vão para a lixeira do
 Windows). Nada sai da lixeira sozinho.
 
@@ -71,10 +71,10 @@ O **painel da direita** (Inserir, Dados… no Escritor; a ficha selecionada no P
 `[»]`/`[«]` ou com `Ctrl+.`. No Escritor ele reabre na mesma aba; no Planejador, o app lembra se você o deixou recolhido. No canto direito do alto, o botão da **lua** (ou do **sol**) troca o tema claro e escuro em qualquer tela. Embaixo,
 a **barra de status** mostra se o documento está salvo, a resposta da última ação e a versão do app.
 
-À esquerda, a **navegação**: `[~] Início`, `[#] Escrita`, as áreas que ainda não existem, `[&] RPG`, `[=] Configurações`
-e `[/] Pasta dos dados`. A barra de status responde como um terminal (`> abrir escrita · livros / textos`); na Início, a
-tecla `[T]` também troca o tema. Em janelas baixas, a constelação vira uma lista que rola; em janelas estreitas, a
-navegação lateral some e cada área tem o botão **Voltar ao início**.
+Acima da constelação, o título **Início** e o botão **Pasta dos dados** (abre `Documentos\COGITO` no Explorador). O
+quadro da constelação é o único lugar em estilo terminal e 8 bits; a barra de status responde como um terminal
+(`> abrir escrita · livros / textos`) e, na Início, a tecla `[T]` também troca o tema. Em janelas baixas, a
+constelação vira uma lista que rola.
 
 ## Como usar no Windows
 
@@ -131,7 +131,8 @@ As preferências (tema, sons, tamanho da interface, larguras dos painéis…) v�
 
 ## Visual e fontes
 
-**Edição de Natal**, em 8 bits: luzinhas de pixels no alto da janela e gorro em pixel art no Cogito do logo. As luzes fazem o **pisca-pisca clássico** (sequência,
+**Edição de Natal**, em 8 bits: luzinhas de pixels penduradas no alto do quadro da constelação, na Início, e gorro em
+pixel art no Cogito do logo (as outras telas ficam só com o gorro). As luzes fazem o **pisca-pisca clássico** (sequência,
 alternado, todas piscam, ondas, acende devagar, cintilante, combinação e acesas, em ciclo). Em ⚙ Configurações →
 **Enfeites de Natal** escolha **Pisca-pisca** (o programa clássico), **Suave** (cintilar devagar) ou **Sempre acesas**, ou desligue os enfeites.
 

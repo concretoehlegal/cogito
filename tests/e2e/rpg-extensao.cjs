@@ -17,7 +17,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   // pacotes JS na página (o Vite põe um <script> ou <link rel=modulepreload> para cada pacote que carrega)
   const rpgChunks = () => win.evaluate(() => [...document.querySelectorAll('script[src], link[rel=modulepreload]')].map((e) => (e.src || e.href).split('/').pop()).filter((n) => /^(PlanScreen|PlanList|state)-.*\.js$/.test(n)));
   ok('pacote do RPG não é carregado na Início', (await rpgChunks()).length === 0, (await rpgChunks()).join(' '));
-  ok('Início sem o planeta e sem a navegação do RPG', (await win.locator('.hub-node[data-pillar="rpg"]').count()) === 0 && (await win.locator('.hub-nav:has-text("RPG")').count()) === 0 && (await win.locator('.hub-none').count()) === 1);
+  ok('Início sem o planeta e sem a navegação do RPG', (await win.locator('.hub-node[data-pillar="rpg"]').count()) === 0 && (await win.locator('.shell-nav-item[data-nav="rpg"]').count()) === 0 && (await win.locator('.hub-none').count()) === 1);
   await shot(win, 'rx01-sem-rpg');
 
   // Escritor sem as partes de RPG
@@ -36,7 +36,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   ok('ligado: balão ganha RPG', (await navIds()).includes('imagens rpg arquivos'));
 
   // campanha aberta; desligar fecha a aba e não apaga nada
-  await win.click('.shell-nav-item[data-nav="inicio"]'); await win.waitForSelector('.hub-nav');
+  await win.click('.shell-nav-item[data-nav="inicio"]'); await win.waitForSelector('.hub-node');
   await openArea(win, 'RPG');
   await win.click('text=Nova campanha >> nth=0'); await win.fill('.plan-dialog-form input >> nth=0', 'Guardada'); await win.click('.modal >> text=Criar campanha');
   await win.waitForSelector('.plan-screen');

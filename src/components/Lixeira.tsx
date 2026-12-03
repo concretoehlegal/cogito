@@ -3,7 +3,7 @@
  * tudo para a lixeira do sistema (com confirmação). Nada sai daqui sozinho.
  */
 import { useCallback, useEffect, useState } from 'react';
-import { RotateCcw, Trash2 } from 'lucide-react';
+import { BookOpen, Dices, RotateCcw, Trash2 } from 'lucide-react';
 import { api, errorText, type TrashItem } from '../api';
 import { refreshObjects } from '../core/objects';
 import { say } from '../core/status';
@@ -47,7 +47,7 @@ export function Lixeira() {
         {(items ?? []).map((it) => (
           <li key={it.entry} className="arq-row" data-kind={it.kind}>
             <div className="arq-open arq-static">
-              <span className="arq-key">[{it.kind === 'livro' ? '#' : '&'}]</span>
+              <span className="arq-key" aria-hidden="true">{it.kind === 'livro' ? <BookOpen size={16} /> : <Dices size={16} />}</span>
               <span className="arq-title">{it.title}</span>
               <span className="arq-kind">{it.kind === 'livro' ? 'Livro' : 'Campanha'}</span>
               <span className="arq-when">excluído em {fmtDate(it.trashedAt)}</span>

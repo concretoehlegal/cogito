@@ -1,6 +1,6 @@
 // 1.0-e: Recentes e Favoritos — livros e campanhas juntos, do registro de objetos; estrela nos cartões e nas linhas;
 // abrir pela lista; campanhas só com o RPG ligado; favoritos continuam depois de reabrir o app.
-const { launch, shot, openArea, setPrefs, S } = require('./lib.cjs');
+const { launch, shot, openArea, openArquivos, setPrefs, S } = require('./lib.cjs');
 const fs = require('fs'); const path = require('path');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  ${n} ${x}`);
@@ -11,7 +11,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await win.waitForSelector('.hub-node');
   const pill = (id) => `.shell-nav-item[data-nav="${id}"]`;
   const rows = () => win.locator('.arq-row .arq-title').allTextContents();
-  const nav = async (label) => { await win.click(`.hub-nav:has-text("${label}")`); await sleep(400); };
+  const nav = async (label) => { await openArquivos(win, label); await sleep(400); };
 
   await openArea(win, 'Escrita');
   await win.click('text=Novo livro >> nth=0'); await win.fill('.modal input', 'Livro A'); await win.click('.modal >> text=Criar livro');
@@ -21,7 +21,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await win.waitForSelector('.plan-screen'); await win.click(pill('rpg')); await win.waitForSelector('.pd-row');
 
   await nav('Recentes');
-  ok('Recentes: livro e campanha, o mais recente primeiro', (await win.locator('.hub-crumb').textContent()) === 'Arquivos / Recentes' && (await rows()).join('|') === 'Camp B|Livro A', (await rows()).join('|'));
+  ok('Recentes: livro e campanha, o mais recente primeiro', (await win.locator('.hub-crumb').textContent()) === 'Arquivos' && (await win.locator('.hub-seg button.on').textContent()) === 'Recentes' && (await rows()).join('|') === 'Camp B|Livro A', (await rows()).join('|'));
   await nav('Favoritos');
   ok('Favoritos começa vazio', (await rows()).length === 0 && (await win.locator('.arq-empty').count()) === 1);
 

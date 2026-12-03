@@ -54,7 +54,11 @@ Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app
   O verde-limão saiu do Planejador. O vermelho continua só para perigo e erro. As cores que você escolhe para campanhas, fichas, cartas e
   livros não mudam, nem a aparência das páginas dos livros (e dos PDFs).
 - O **Cogito** é o novo logo, também no Escritor e no ícone do aplicativo (janela, barra de tarefas e instalador).
-- **Natal em 8 bits**: luzinhas de pixels, com brilho em degrau, e um gorro em pixel art no Cogito.
+- **Natal em 8 bits**: luzinhas de pixels, com brilho em degrau, só dentro do quadro da constelação, e um gorro em
+  pixel art no Cogito do logo.
+- **Início mais limpa**: título da área, a constelação (o único lugar em estilo terminal e 8 bits) e o botão **Pasta
+  dos dados**; a navegação lateral saiu (o balão do alto faz esse papel). **Arquivos** tem Recentes, Favoritos e
+  Lixeira num seletor em balão.
 - **Design System**: cores, raios, tipografia e espaçamento vêm de um conjunto único de tokens, nos temas claro e escuro.
 - Botões com fundo liso; barra lateral do início sem degradês.
 - **Enfeites de Natal** com três modos: **na época** (de 15 de novembro a 6 de janeiro, o padrão), **sempre** ou

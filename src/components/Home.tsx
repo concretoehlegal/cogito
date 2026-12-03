@@ -1,14 +1,15 @@
 /*
- * Tela inicial (ADR-017): cabeçalho com o Cogito, navegação em estilo terminal, a constelação dos pilares (Início),
- * a lista de livros (Escrita) ou de campanhas (RPG), e a barra de status com as respostas em forma de prompt.
+ * Tela inicial (ADR-017, ADR-019, ADR-020): o título da área e, conforme a área aberta no balão do alto, a constelação
+ * dos pilares (Início, o único lugar em 8 bits), a lista de livros (Escrita), a de campanhas (RPG) ou os Arquivos
+ * (Recentes, Favoritos e Lixeira, num seletor em balão).
  */
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
-import { BookOpen, Copy, MoreHorizontal, Pencil, Plus, Trash2 } from 'lucide-react';
+import { BookOpen, Copy, FolderOpen, MoreHorizontal, Pencil, Plus, Trash2 } from 'lucide-react';
 import { api, errorText } from '../api';
 import { FORMATS, type PageFormat } from '../model';
 import { createBook, deleteBook, openBook, refreshBooks, renameBookOnDisk, setHomeTab, toast, useApp, type HomeTab } from '../store';
 
-import { isOpen, pillarsOf, type Pillar } from '../lib/constellation';
+import { pillarsOf, type Pillar } from '../lib/constellation';
 import { visibleModules } from '../core/modules';
 import { useExtensions } from '../core/useExtensions';
 import { loadRpg } from '../rpgBridge';
@@ -17,7 +18,6 @@ import { Arquivos } from './Arquivos';
 import { Lixeira } from './Lixeira';
 import { FavStar } from '../core/FavStar';
 import { refreshObjects } from '../core/objects';
-import { XmasLights } from './Logo';
 import { say } from '../core/status';
 import { toggleTheme } from '../core/Shell';
 import { Settings } from './Settings';
@@ -52,10 +52,12 @@ function NewBookDialog({ onClose }: { onClose: () => void }) {
   );
 }
 
-/** Título da área aberta (no topo do conteúdo, em forma de caminho). */
-const CRUMB: Record<HomeTab, string> = {
-  inicio: 'Início / Constelação', livros: 'Escrita / Livros', planejador: 'RPG / Campanhas', recentes: 'Arquivos / Recentes', favoritos: 'Arquivos / Favoritos', lixeira: 'Arquivos / Lixeira',
+/** Título da área aberta (o mesmo nome do balão do alto). */
+const TITLE: Record<HomeTab, string> = {
+  inicio: 'Início', livros: 'Escrita', planejador: 'RPG', recentes: 'Arquivos', favoritos: 'Arquivos', lixeira: 'Arquivos',
 };
+/** Seções de Arquivos, no seletor em balão. */
+const ARQ: { tab: HomeTab; label: string }[] = [{ tab: 'recentes', label: 'Recentes' }, { tab: 'favoritos', label: 'Favoritos' }, { tab: 'lixeira', label: 'Lixeira' }];
 /** Área da tela inicial que cada pilar abre (os que ainda não existem não abrem nada). */
 const TAB_OF: Partial<Record<Pillar['id'], HomeTab>> = { escrita: 'livros', rpg: 'planejador' };
 const lower = (t: string) => t.toLowerCase();
@@ -104,55 +106,28 @@ export function Home() {
     const to = TAB_OF[p.id];
     if (to) { setHomeTab(to); say(`> abrindo ${lower(p.name)}`); } else say(`> erro: ${lower(p.name)} chega na versão ${p.plannedFor}`);
   };
-  const navItem = (p: Pillar) => (
-    <li key={p.id}>
-      <button
-        type="button" className={`hub-nav${TAB_OF[p.id] === tab ? ' on' : ''}${isOpen(p) ? '' : ' off'}`} aria-disabled={isOpen(p) ? undefined : true}
-        aria-current={TAB_OF[p.id] === tab ? 'page' : undefined} onClick={() => open(p)}
-      >
-        <span>[{p.key}] {p.short}</span>{p.plannedFor && <small>v{p.plannedFor}</small>}
-      </button>
-    </li>
-  );
-
   return (
     <div className={`home hub home-${tab}`}>
       <div className="hub-mid">
-        <nav className="hub-side" aria-label="Navegação">
-          <h3>/ Navegação</h3>
-          <ul>
-            <li><button type="button" className={`hub-nav${tab === 'inicio' ? ' on' : ''}`} aria-current={tab === 'inicio' ? 'page' : undefined} onClick={() => setHomeTab('inicio')}><span>[~] Início</span></button></li>
-            {PILLARS.filter((p) => p.kind !== 'extensao').map(navItem)}
-          </ul>
-          <h3>/ Extensões</h3>
-          <ul>
-            {PILLARS.filter((p) => p.kind === 'extensao').map(navItem)}
-            {!PILLARS.some((p) => p.kind === 'extensao') && <li className="hub-none">Nenhuma ligada · <button type="button" className="link-btn" onClick={() => setSettings(true)}>Configurações</button></li>}
-          </ul>
-          <h3>/ Arquivos</h3>
-          <ul>
-            <li><button type="button" className={`hub-nav${tab === 'recentes' ? ' on' : ''}`} aria-current={tab === 'recentes' ? 'page' : undefined} onClick={() => setHomeTab('recentes')}><span>[@] Recentes</span></button></li>
-            <li><button type="button" className={`hub-nav${tab === 'favoritos' ? ' on' : ''}`} aria-current={tab === 'favoritos' ? 'page' : undefined} onClick={() => setHomeTab('favoritos')}><span>[+] Favoritos</span></button></li>
-            <li><button type="button" className={`hub-nav${tab === 'lixeira' ? ' on' : ''}`} aria-current={tab === 'lixeira' ? 'page' : undefined} onClick={() => setHomeTab('lixeira')}><span>[x] Lixeira</span></button></li>
-          </ul>
-          <h3>/ Sistema</h3>
-          <ul>
-            <li><button type="button" className="hub-nav" onClick={() => setSettings(true)}><span>[=] Configurações</span></button></li>
-            <li><button type="button" className="hub-nav" onClick={() => { void api.openDataFolder(); }}><span>[/] Pasta dos dados</span></button></li>
-          </ul>
-          <div className="hub-local">
-            {xmas && <XmasLights segments={3} className="card" />}
-            {xmas && <span className="sn-edition">Edição “Pesadelos Antes do Natal”</span>}
-            <p>Tudo fica neste computador, sem internet.</p>
-            {dataDir && <span className="hub-path" title={dataDir}>{dataDir}</span>}
-          </div>
-        </nav>
         <main className="hub-main">
           <div className="hub-crumb-row">
-            <h1 className="hub-crumb">{CRUMB[tab]}</h1>
-            {tab !== 'inicio' && <button type="button" className="hub-btn small" onClick={() => setHomeTab('inicio')}>[~] Voltar ao início</button>}
+            <div>
+              <h1 className="hub-crumb">{TITLE[tab]}</h1>
+              {tab === 'inicio' && (
+                <p className="hub-sub">
+                  Tudo fica neste computador, sem internet.
+                  {!PILLARS.some((p) => p.kind === 'extensao') && <span className="hub-none"> Extensões: nenhuma ligada · <button type="button" className="link-btn" onClick={() => setSettings(true)}>Configurações</button></span>}
+                </p>
+              )}
+            </div>
+            {tab === 'inicio' && <button type="button" className="btn" title={dataDir} onClick={() => { void api.openDataFolder(); }}><FolderOpen size={15} /> Pasta dos dados</button>}
+            {(tab === 'recentes' || tab === 'favoritos' || tab === 'lixeira') && (
+              <nav className="hub-seg" aria-label="Seções de Arquivos">
+                {ARQ.map((x) => <button key={x.tab} type="button" data-tab={x.tab} className={tab === x.tab ? 'on' : undefined} aria-current={tab === x.tab ? 'page' : undefined} onClick={() => setHomeTab(x.tab)}>{x.label}</button>)}
+              </nav>
+            )}
           </div>
-          {tab === 'inicio' ? <Constellation pillars={PILLARS} onOpen={open} onSay={say} /> : (
+          {tab === 'inicio' ? <Constellation pillars={PILLARS} onOpen={open} onSay={say} xmas={xmas} /> : (
           <div className="hub-page">
           <div className="home-inner">
           {tab === 'lixeira' ? <Lixeira /> : tab === 'recentes' || tab === 'favoritos' ? <Arquivos mode={tab} /> : tab === 'planejador' ? <Suspense fallback={<div className="lazy-wait">Carregando o RPG…</div>}><PlanList /></Suspense> : (<>

@@ -7,6 +7,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperti
 import { PLANET_H, isOpen, layoutConstellation, mascotBox, planetCells, planetWidth, type Layout, type Pillar } from '../lib/constellation';
 import { useApp } from '../store';
 import { Cogito, type CogitoHandle } from './Cogito';
+import { XmasLights } from './Logo';
 
 interface Props {
   /** Planetas a mostrar (módulos visíveis do registro). */
@@ -15,11 +16,13 @@ interface Props {
   onOpen: (p: Pillar) => void;
   /** Resposta para a barra de status (`> …`). */
   onSay: (text: string) => void;
+  /** Enfeites de Natal ligados: as luzinhas ficam só aqui dentro do quadro (ADR-019). */
+  xmas?: boolean;
 }
 
 const lower = (t: string) => t.toLowerCase();
 
-export function Constellation({ pillars: PILLARS, onOpen, onSay }: Props) {
+export function Constellation({ pillars: PILLARS, onOpen, onSay, xmas }: Props) {
   const stage = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLSpanElement | null)[]>([]);
   const nodes = useRef<(HTMLButtonElement | null)[]>([]);
@@ -117,6 +120,8 @@ export function Constellation({ pillars: PILLARS, onOpen, onSay }: Props) {
 
   return (
     <div className={`hub-stage${lay?.list ? ' list' : ''}`} ref={stage}>
+      {xmas && <XmasLights className="board" />}
+      {xmas && <span className="hub-edition">Edição “Pesadelos Antes do Natal”</span>}
       <div className={`hub-board${lay?.list ? ' list' : ''}`} style={{ height: lay?.height, visibility: lay ? undefined : 'hidden', '--cw': `${lay?.cw ?? 184}px` } as CSSProperties}>
         {stars.map((t, i) => <span key={i} className="hub-star" style={{ left: t.left, top: t.top, animationDelay: `${t.delay}s`, animationDuration: `${t.dur}s` }} />)}
         <svg className="hub-links" aria-hidden>

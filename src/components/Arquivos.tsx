@@ -3,6 +3,7 @@
  * documento na aba dele. Campanhas só aparecem com a extensão RPG ligada.
  */
 import { useEffect } from 'react';
+import { BookOpen, Dices } from 'lucide-react';
 import { FavStar } from '../core/FavStar';
 import { refreshObjects, useObjects } from '../core/objects';
 import { useExtensions } from '../core/useExtensions';
@@ -33,7 +34,7 @@ export function Arquivos({ mode }: { mode: ArquivosMode }) {
         {list.map((e) => (
           <li key={e.id} className="arq-row" data-kind={e.kind}>
             <button type="button" className="arq-open" onClick={() => { void activate({ kind: e.kind, id: e.id }); }} title={`Abrir ${e.title}`}>
-              <span className="arq-key">[{e.kind === 'livro' ? '#' : '&'}]</span>
+              <span className="arq-key" aria-hidden="true">{e.kind === 'livro' ? <BookOpen size={16} /> : <Dices size={16} />}</span>
               <span className="arq-title">{e.title}</span>
               <span className="arq-kind">{e.kind === 'livro' ? 'Livro' : 'Campanha'}</span>
               <span className="arq-when">{mode === 'recentes' ? `aberto em ${fmtDate(e.openedAt)}` : `alterado em ${fmtDate(e.updatedAt)}`}</span>

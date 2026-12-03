@@ -9,7 +9,7 @@ const results = []; const ok = (n, c, x = '') => results.push(`${c ? 'PASS' : 'F
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1600, 960));
   await win.waitForSelector('.home h1');
   await openArea(win, 'RPG');
-  ok('RPG abre a lista de campanhas (Bestiário removido na 1.0)', (await win.locator('.hub-crumb').textContent()) === 'RPG / Campanhas');
+  ok('RPG abre a lista de campanhas (Bestiário removido na 1.0)', (await win.locator('.hub-crumb').textContent()) === 'RPG');
   await win.click('text=Nova campanha >> nth=0'); await win.waitForSelector('.plan-dialog');
   await win.fill('.plan-dialog-form input >> nth=0', 'Cair da Noite');
   await win.fill('.plan-dialog-form textarea', 'Noir e terror nos dias de hoje. O grupo caça o Verme no porto.');

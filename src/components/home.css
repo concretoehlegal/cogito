@@ -1,46 +1,39 @@
 /*
- * Tela inicial em estilo terminal (ADR-017). As variáveis --hub-* são nomes locais para os tokens do Design System
- * (src/design/tokens.css); só a faixa dos cartões tem cor própria.
+ * Tela inicial (ADR-019, ADR-020): título da área e conteúdo no visual limpo; o quadro da constelação é o único lugar
+ * em estilo terminal e 8 bits (IBM Plex Mono, planetas e Cogito em pixel, sombra dura). As variáveis --hub-* são nomes
+ * locais para os tokens do Design System (src/design/tokens.css); só a faixa dos cartões tem cor própria.
  */
 .hub {
   --hub-bg: var(--surface-0); --hub-panel: var(--surface-1); --hub-card: var(--surface-2);
   --hub-ink: var(--text-1); --hub-ink2: var(--text-2); --hub-ink3: var(--text-3);
   --hub-line: var(--line-2); --hub-dot: var(--line-1); --hub-strip: #575757; --hub-shadow: var(--shadow-hard); --hub-olive: var(--accent);
-  --hub-font: var(--font-mono); /* a Início ainda no estilo terminal: muda no passo 3 do ADR-019 */
+  --hub-font: var(--font-ui);
   background: var(--hub-bg); color: var(--hub-ink); font: 13px/1.45 var(--hub-font);
 }
 :root[data-theme='light'] .hub { --hub-strip: #8e8878; }
 
-/* ── botão da área (Voltar ao início) ── */
-.hub-btn { height: 30px; padding: 0 10px; border: 1px solid var(--hub-line); background: none; color: var(--hub-ink); font: inherit; text-transform: uppercase; white-space: nowrap; }
-.hub-btn:hover, .hub-btn:focus-visible { border-color: var(--hub-ink); outline: none; }
+/* ── título da área ── */
+.hub-mid { flex: 1; min-height: 0; display: flex; padding: 14px 24px 18px 12px; }
+.hub-main { flex: 1; min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
+.hub-crumb-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.hub-crumb { margin: 0; font: 600 26px/1.15 var(--font-ui); letter-spacing: -.02em; color: var(--hub-ink); }
+.hub-sub { margin: 6px 0 0; color: var(--hub-ink2); }
+.hub-none { color: var(--hub-ink3); }
+.hub-none .link-btn { padding: 0; font: inherit; color: var(--hub-ink2); }
 
-/* ── navegação ── */
-.hub-mid { flex: 1; min-height: 0; display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; padding: 30px 16px 18px; }
-.hub-side { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
-.hub-side h3 { margin: 0 0 8px; font: 500 13px/1.3 var(--hub-font); color: var(--hub-ink2); text-transform: uppercase; }
-.hub-side ul { list-style: none; margin: 0 0 16px; padding: 0 0 14px; border-bottom: 1px solid var(--hub-line); }
-.hub-nav { display: flex; width: 100%; justify-content: space-between; gap: 8px; margin: 1px 0; padding: 4px 6px; border: 1px solid transparent; background: none; color: var(--hub-ink); font: inherit; text-align: left; text-transform: uppercase; }
-.hub-nav:hover, .hub-nav:focus-visible { border-color: var(--hub-ink); outline: none; }
-.hub-nav.on { background: var(--hub-ink); color: var(--hub-bg); }
-.hub-nav.off { color: var(--hub-ink3); }
-.hub-nav small { font-size: 13px; color: var(--hub-ink3); }
-.hub-local { position: relative; margin-top: auto; padding: 12px 0 0; color: var(--hub-ink2); }
-.hub-local p { margin: 0 0 4px; }
-.hub-path { display: block; color: var(--hub-ink3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hub-local .xmas-lights.card { top: -8px; left: 0; right: 0; }
+/* seletor em balão (Arquivos: Recentes, Favoritos, Lixeira) */
+.hub-seg { display: flex; gap: 2px; padding: 4px; border-radius: var(--radius-pill); border: 1px solid var(--line-1); background: var(--surface-2); }
+.hub-seg button { height: 32px; padding: 0 16px; border: 0; border-radius: var(--radius-pill); background: none; color: var(--hub-ink2); font: 500 13px/1 var(--font-ui); }
+.hub-seg button:hover { color: var(--hub-ink); background: var(--surface-hover); }
+.hub-seg button.on { color: var(--hub-ink); background: var(--accent-soft); font-weight: 600; }
 
-/* ── conteúdo ── */
-.hub-main { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 10px; }
-.hub-crumb-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 26px; }
-.hub-btn.small { height: 26px; padding: 0 8px; }
-.hub-crumb { margin: 0; font: 600 14px/1.3 var(--hub-font); text-transform: uppercase; color: var(--hub-ink); letter-spacing: 0; }
-.hub-page { min-height: 0; overflow: auto; border: 1px dotted var(--hub-line); background: var(--hub-panel); }
+/* ── conteúdo das listas ── */
+.hub-page { min-height: 0; overflow: auto; scrollbar-gutter: stable; }
 
 /* ── constelação ── */
 /* A constelação foi feita para caber: não rola (uma barra de rolagem mudaria o tamanho e as posições). Só a lista rola,
    com o espaço da barra reservado. */
-.hub-stage { position: relative; min-height: 0; overflow: hidden; border: 1px dotted var(--hub-line); background-color: var(--hub-panel); background-image: radial-gradient(circle, var(--hub-dot) 1px, transparent 1.4px); background-size: 16px 16px; }
+.hub-stage { position: relative; min-height: 0; overflow: hidden; border: 1px solid var(--line-1); border-radius: var(--radius-xl); font-family: var(--font-mono); background-color: var(--hub-panel); background-image: radial-gradient(circle, var(--hub-dot) 1px, transparent 1.4px); background-size: 16px 16px; }
 .hub-stage.list { overflow-x: hidden; overflow-y: auto; scrollbar-gutter: stable; }
 .hub-board { position: relative; min-height: 100%; }
 .hub-links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
@@ -71,25 +64,25 @@
 @keyframes hub-shake { 33% { transform: translateX(-4px); } 66% { transform: translateX(4px); } }
 .hub-board.list .hub-node { flex-direction: row; gap: 16px; transform: none; }
 .hub-hints { position: absolute; left: 16px; bottom: 10px; color: var(--hub-ink2); text-transform: uppercase; white-space: nowrap; }
+/* Natal: as luzinhas só dentro do quadro (ADR-019), penduradas na borda de cima */
+.hub-stage .xmas-lights.board { top: -6px; }
+.hub-edition { position: absolute; z-index: 2; right: 16px; bottom: 10px; color: var(--danger); font-size: 12px; white-space: nowrap; pointer-events: none; }
 
-@media (max-width: 860px) { .hub-mid { grid-template-columns: minmax(0, 1fr); } .hub-side { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .hub-star, .hub-links path.hot, .hub-cogito-name::after, .hub-node.shake .hub-card { animation: none; }
   .hub-card { transition: none; }
 }
-.hub-none { padding: 4px 6px; color: var(--hub-ink3); }
-.hub-none .link-btn { padding: 0; font: inherit; color: var(--hub-ink2); }
 
-/* ── Arquivos: Recentes e Favoritos (1.0-e) ── */
+/* ── Arquivos: Recentes, Favoritos e Lixeira (1.0-e; visual do ADR-019) ── */
 .arq-empty { color: var(--hub-ink2); }
-.arq-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hub-line); }
-.arq-row { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--hub-line); }
-.arq-open { flex: 1; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 10px 8px; border: 1px solid transparent; background: none; color: var(--hub-ink); font: inherit; font-family: var(--hub-font); text-align: left; }
-.arq-open:hover, .arq-open:focus-visible { border-color: var(--hub-ink); outline: none; }
-.arq-key { color: var(--hub-ink2); }
+.arq-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.arq-row { display: flex; align-items: center; gap: 8px; padding-right: 6px; border: 1px solid var(--line-1); border-radius: var(--radius-l); background: var(--surface-2); }
+.arq-row:hover { border-color: var(--line-2); }
+.arq-open { flex: 1; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 10px 12px; border: 0; border-radius: var(--radius-l); background: none; color: var(--hub-ink); font: inherit; text-align: left; }
+.arq-open:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.arq-key { display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--radius-m); background: var(--surface-3); color: var(--hub-ink2); }
 .arq-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.arq-kind, .arq-when { color: var(--hub-ink2); font-size: 12.5px; white-space: nowrap; text-transform: uppercase; }
-.book-card .book-fav { position: absolute; top: 18px; left: 18px; background: rgba(0, 0, 0, .35); }
+.arq-kind, .arq-when { color: var(--hub-ink2); font-size: 12.5px; white-space: nowrap; }
+.book-card .book-fav { position: absolute; top: 18px; left: 18px; background: rgba(0, 0, 0, .35); border-radius: var(--radius-m); }
 .arq-static { cursor: default; }
-.arq-static:hover { border-color: transparent; }
 .arq-restore { flex: none; margin-right: 4px; }
