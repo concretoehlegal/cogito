@@ -73,8 +73,8 @@ a **barra de status** mostra se o documento está salvo, a resposta da última a
 versão do app. Na Início, ela também diz o que cada planeta abre quando você passa o mouse sobre ele.
 
 Acima da constelação, o título **Início** e o botão **Pasta dos dados** (abre `Documentos\COGITO` no Explorador). O
-quadro da constelação é o único lugar em estilo terminal e 8 bits; a barra de status responde como um terminal
-(`> abrir escrita · livros / textos`) e, na Início, a tecla `[T]` também troca o tema. Em janelas baixas, a
+quadro da constelação é o único lugar em estilo terminal e 8 bits; ao passar o mouse sobre um planeta, a barra de status
+diz o que ele abre ("Abrir Escrita · Livros / Textos") e, na Início, a tecla **T** também troca o tema. Em janelas baixas, a
 constelação vira uma lista que rola.
 
 ## Como usar no Windows
@@ -137,12 +137,13 @@ pixel art no Cogito do logo (as outras telas ficam só com o gorro). As luzes fa
 alternado, todas piscam, ondas, acende devagar, cintilante, combinação e acesas, em ciclo). Em ⚙ Configurações →
 **Enfeites de Natal** escolha **Pisca-pisca** (o programa clássico), **Suave** (cintilar devagar) ou **Sempre acesas**, ou desligue os enfeites.
 
-Visual em **estilo terminal**: preto, branco e suas variações (no tema claro, um creme), cantos retos, sombras duras e
-um único destaque, o **verde-oliva** (`#A3AE5E` no escuro, `#5F6B28` no claro), nos botões principais, itens ativos e
+Visual **limpo e moderno**: fonte Inter, cantos arredondados e sombras suaves; tema escuro quase preto com cartões
+grafite, tema claro em branco e cinza bem claro, e um único destaque, o **verde-oliva** (`#A3AE5E` no escuro, `#5F6B28` no claro), nos botões principais, itens ativos e
 links. O vermelho só aparece em perigo e erro (excluir, falhas). As cores que você escolhe para campanhas, fichas,
 cartas e livros não mudam, e os seletores de cor oferecem as mesmas cores de sempre. O Planejador fica sempre escuro.
+O estilo terminal e os 8 bits ficam só no quadro da constelação, na Início.
 
-**Interface, fichas e cartas**: IBM Plex Mono (embutida).
+**Interface**: Inter (embutida). **Quadro da constelação, fichas e cartas**: IBM Plex Mono (embutida).
 
 **Páginas do livro** (o que vai para o PDF):
 
@@ -198,7 +199,7 @@ Atalhos: `Ctrl+S` grava na hora · `Ctrl+M` liga a ferramenta Mover · `Ctrl+Hom
 
 ## Planejador de campanhas
 
-Pelo planeta **RPG** da Início (ou `[&] RPG` na navegação), a lista de campanhas, em forma de painel: números do total (campanhas, fichas,
+Pelo planeta **RPG** da Início (ou **RPG** no balão do alto), a lista de campanhas, em forma de painel: números do total (campanhas, fichas,
 personagens e inimigos), as campanhas abertas por último, pílulas para ordenar (Recentes, Nome, Mais fichas) e a
 busca. Embaixo, a **lista** das campanhas e o **detalhe** da escolhida: nome, ícone, **foto** de capa, descrição, quantas
 fichas de cada tipo, os rostos dos personagens e os botões Editar capa (nome, descrição, ícone, cor e foto), Abrir

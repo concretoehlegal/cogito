@@ -205,7 +205,7 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
 - **Volta atrás:** só interface; nenhum arquivo muda.
 
 ## ADR-019 — Visual limpo e moderno; 8 bits só na constelação
-- **Estado:** direção aprovada (2026-12-03); protótipo aprovado no mesmo dia; aplicação em passos (ver `BACKLOG.md`).
+- **Estado:** direção aprovada (2026-12-03); protótipo aprovado no mesmo dia; aplicado em 5 passos no mesmo dia (ver `BACKLOG.md`).
 - **Contexto:** o dono do produto quer trocar a estética do ADR-017 por um visual "clean, moderno, de banco,
   minimalista" (referências: painéis financeiros escuros com cartões grafite, fonte sem serifa, números grandes, cantos
   arredondados, ícones de linha, uma cor de destaque).
@@ -220,12 +220,12 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
   5. Ordem: termina a 1.0-f; depois o protótipo; depois a troca, em passos pequenos com os testes de interface.
 - **Natal (decidido em 2026-12-03):** as luzinhas ficam só dentro do quadro da constelação; fora dele, só o gorro no
   Cogito do logo.
-- **Substitui (quando aplicado):** no ADR-017, os itens 4 (estilo terminal) e 5 (creme no tema claro) fora da
+- **Substitui:** no ADR-017, os itens 4 (estilo terminal) e 5 (creme no tema claro) fora da
   constelação. O mascote, a constelação e a paleta preto/branco/oliva continuam.
 - **Volta atrás:** só interface; nenhum arquivo do usuário muda.
 
 ## ADR-020 — Moldura: abas à esquerda e áreas num balão no topo
-- **Estado:** aprovada (2026-12-03), a partir do protótipo do ADR-019.
+- **Estado:** aprovada (2026-12-03), a partir do protótipo do ADR-019; aplicada no mesmo dia (passo 2 do visual novo).
 - **Contexto:** o ADR-018 pôs as abas na barra superior e, nos documentos, um trilho fino com a navegação. O dono do
   produto quer as abas à esquerda e a navegação entre áreas no alto, centralizada, num balão de cantos arredondados.
 - **Decisão:**

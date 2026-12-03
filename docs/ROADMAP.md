@@ -15,7 +15,7 @@ O estado detalhado de cada item fica em `BACKLOG.md`.
 | depois | Expansão | Teams, colaboração em tempo real, administração, IA avançada, extensões, macOS/Linux, mobile |
 
 ## 1.0 — Foundation (em andamento)
-Entregas pequenas e verificáveis, nesta ordem. Feitas até 2026-12-03: 1.0-a, 1.0-b, 1.0-b2, 1.0-c, 1.0-d, 1.0-e e 1.0-f.
+Entregas pequenas e verificáveis, nesta ordem. Feitas até 2026-12-03: 1.0-a, 1.0-b, 1.0-b2, 1.0-c, 1.0-d, 1.0-e, 1.0-f e o visual novo (ADR-019 e ADR-020).
 
 | Etapa | Entrega |
 | --- | --- |
@@ -26,13 +26,14 @@ Entregas pequenas e verificáveis, nesta ordem. Feitas até 2026-12-03: 1.0-a, 1
 | 1.0-d | Registro de módulos e extensões: Escrita como módulo, RPG como primeira extensão (sob demanda, liga/desliga) |
 | 1.0-e | Registro de objetos e serviço de arquivos: recentes, favoritos, duplicar, lixeira própria com restauração, cópia de segurança antes da 1.0 (renomear continua pelo título; `cogito://obj/<id>` passou para a 1.1) |
 | 1.0-f | Configurações no Core (arquivo próprio, migradas do localStorage); interfaces de Conta e Planos, só locais |
+| Visual novo | ADR-019 e ADR-020: visual limpo e moderno (Inter, cantos arredondados, sombras suaves, tema claro em branco e cinza), 8 bits e estilo terminal só no quadro da constelação; áreas num balão no alto e abas dos documentos numa coluna à esquerda |
 | 1.0-g | Regressão completa; versão 1.0.0 (a página Início foi adiantada para a 1.0-b2) |
 
 ### Critérios de conclusão da 1.0
 - Documentação permanente e `CLAUDE.md` em dia.
 - Testes de interface versionados e rodando no CI, além dos de unidade.
 - Shell nova operável pelo teclado, nos temas claro e escuro.
-- Tela Início em constelação com o Cogito, e a identidade do ADR-017 em todo o app, nos temas claro e escuro.
+- Tela Início em constelação com o Cogito, e o visual do ADR-019 e a moldura do ADR-020 em todo o app, nos temas claro e escuro.
 - Escrita como módulo e RPG como extensão; o RPG pode ser desligado sem afetar o resto.
 - Bestiário removido sem perder dados (ADR-015).
 - Todas as funções da 0.17 preservadas, exceto o Bestiário (regressão completa passando).

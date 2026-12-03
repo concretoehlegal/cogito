@@ -3,7 +3,7 @@
 Objetivo: aparência minimalista, madura e profissional, com o conteúdo em primeiro plano. Referências conceituais: a
 sobriedade de editores de conhecimento e a consistência de apps desktop profissionais — sem copiar interfaces.
 
-## Visual (ADR-019 e ADR-020, aprovados em 2026-12-03) — em aplicação
+## Visual (ADR-019 e ADR-020, aprovados e aplicados em 2026-12-03)
 Vale sobre tudo o que está abaixo, inclusive a identidade do ADR-017, fora do quadro da constelação.
 - **Limpo e moderno**: fonte **Inter** (embutida) na interface; cantos arredondados (`--radius-s` 6, `-m` 8, `-l` 12,
   `-xl` 16, `--radius-pill` 999 nos balões); sombras suaves; ícones de linha; sem rótulos `[x]`, `/ …` e `> …`.

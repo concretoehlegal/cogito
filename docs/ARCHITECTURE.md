@@ -76,7 +76,7 @@ Um módulo desligado não é carregado.
 
 ### Estado depois da 1.0-f (o que já existe)
 - `src/core/`: `Shell.tsx` (barra superior com o balão das áreas, coluna das abas à esquerda, barra de status — ADR-020), `shell.css`, `status.ts` (resposta
-  `> …`), `PanelToggle.tsx` (painel direito recolhível, `Ctrl+.`), `modules.ts` (registro de módulos) e
+  curta da última ação; dicas de uma tela com `hint`, que somem ao sair dela), `PanelToggle.tsx` (painel direito recolhível, `Ctrl+.`), `modules.ts` (registro de módulos) e
   `useExtensions.ts` (extensões ligadas, das preferências). O Core não importa módulos.
 - Composição no `App` (conhece os módulos; o Core recebe tudo pronto): `src/docTabs.ts` (abas de documento: só a ativa
   carregada, trocar grava e reabre) e `src/rpgBridge.ts` (tudo do RPG que fica no pacote principal: campanha aberta,
@@ -89,7 +89,7 @@ Um módulo desligado não é carregado.
 - Arquivos (1.0-e): `electron/core/workspace.cjs` (registro de objetos, favoritos e aberturas, lixeira própria,
   duplicar; pedidos `objects:*` e `trash:*`) e `electron/core/backup10.cjs` (cópia de segurança antes da 1.0). Na
   interface, `src/core/objects.ts` (lista compartilhada, favoritar, registrar aberturas) e `src/core/FavStar.tsx`; as
-  telas "/ Arquivos" e Lixeira (`src/components/Arquivos.tsx`, `Lixeira.tsx`) são compostas pelo `App`.
+  telas Arquivos (Recentes, Favoritos) e Lixeira (`src/components/Arquivos.tsx`, `Lixeira.tsx`) são compostas pelo `App`.
 - Configurações (1.0-f): `electron/core/settings.cjs` (`.cogito/configuracoes.json`; a ponte entrega o arquivo lido na
   carga da página) e `src/core/settings.ts` (`getSetting`, `setSetting`, migração do localStorage). Conta e planos,
   só locais: `src/core/plans.ts`, `entitlements.ts`, `account.ts`.

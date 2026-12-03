@@ -19,8 +19,8 @@ Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app
   bracinhos e perninhas, em verde-oliva —, fica no centro e segue o mouse com o olhar, pisca, aponta, sorri e pula ao
   abrir uma área, faz cara de dúvida e dorme se ninguém mexe. Cada área é um planeta: **Escrita** abre os livros,
   **RPG** as campanhas; **Quadro e Memórias**, **Finanças** e **Editor de imagens** aparecem apagados, com a versão em
-  que chegam. Navegação em estilo terminal (`[~] Início`, `[#] Escrita`…), barra de status que responde como um
-  prompt e `[T]` para trocar o tema. O Cogito também é o novo logo no alto da tela inicial.
+  que chegam. Passar o mouse sobre um planeta mostra na barra de status o que ele abre, e a tecla **T** troca o tema.
+  O Cogito também é o novo logo, no alto de todas as telas.
 
 - **Nova moldura em todas as telas**: as áreas (Início, Escrita, RPG, Arquivos, Configurações e as que ainda vão
   chegar) num **balão centralizado no alto**; à esquerda, as **abas** dos livros e campanhas abertos, vários ao mesmo
@@ -48,7 +48,7 @@ Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app
   `COGITO-copia-antes-da-1.0-<data>`, confere e avisa onde ficou. Nada é movido.
 
 ### Visual
-- **Visual novo em todo o app** (em andamento): limpo e moderno, com a fonte **Inter**, cantos arredondados e sombras
+- **Visual novo em todo o app**: limpo e moderno, com a fonte **Inter**, cantos arredondados e sombras
   suaves; tema escuro quase preto com cartões grafite, **tema claro em branco e cinza bem claro** (sai o creme) e o
   **verde-oliva** como único destaque. O estilo terminal e os 8 bits ficam só no quadro da constelação, na Início.
   O verde-limão saiu do Planejador. O vermelho continua só para perigo e erro. As cores que você escolhe para campanhas, fichas, cartas e
