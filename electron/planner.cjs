@@ -20,6 +20,8 @@ const MAX_FILE = 25 * 1024 * 1024;
 const BACKUP_INTERVAL = 5 * 60 * 1000;
 const BACKUP_KEEP = 30;
 
+// Remove caracteres de controle de textos vindos da interface (intencional).
+// eslint-disable-next-line no-control-regex
 const str = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').slice(0, max);
 const color = (v, d) => (/^#[0-9a-f]{6}$/i.test(String(v)) ? String(v).toLowerCase() : d);
 const uid = (p) => `${p}-${crypto.randomBytes(6).toString('hex')}`;
@@ -182,13 +184,17 @@ function createPlanner(env) {
     handle('plan:removeCover', async (id) => { const plan = await read(safeId(id)); plan.cover = null; await save(plan); return metaOf(plan); });
     handle('plan:pickImages', (id) => pickImages(safeId(id), true));
     handle('plan:putFile', (id, name, bytes) => putFile(safeId(id), name, bytes));
-    handle('plan:delete', async (id) => ({ where: await env.moveToTrash(planDir(id)) }));
+    // Excluir vai para a Lixeira do COGITO (restaurável); `discard` (exatamente true) é para a campanha recém-criada e
+    // cancelada, que vai direto para a lixeira do sistema.
+    handle('plan:delete', async (id, discard) => ({
+      where: discard === true || typeof env.trashObject !== 'function' ? await env.moveToTrash(planDir(id)) : await env.trashObject(safeId(id)),
+    }));
     handle('plan:openFolder', async (id) => { await env.shell.openPath(id ? planDir(id) : DIR); });
   }
 
   /** Arquivo de imagem de uma campanha, para o protocolo interno do app. */
   const localFile = (id, name) => (ID_RE.test(String(id)) && FILE_RE.test(String(name)) ? path.join(filesDir(id), name) : null);
-  const flush = async () => { await Promise.all([...queues.values()]); };
+  const flush = async () => { await Promise.all(queues.values()); };
 
   return { registerIpc, localFile, flush, save, read, list, create };
 }

@@ -1,0 +1,64 @@
+/*
+ * COGITO — tokens do Design System (fonte única de cores, tipografia, espaçamento, raios, sombras e movimento).
+ * Visual do ADR-019: limpo e moderno, base em preto, branco e cinzas; um único destaque, verde-oliva (--accent),
+ * usado em seleção, foco e na ação principal; vermelho só para perigo e erro. Tema escuro quase preto com cartões
+ * grafite; tema claro em branco e cinza bem claro. Cantos arredondados e sombras suaves. O estilo terminal e os
+ * 8 bits (ADR-017) ficam só no quadro da constelação.
+ * As cores escolhidas pelo usuário (fichas, cartas, livros) não passam por aqui. Ver docs/DESIGN_SYSTEM.md.
+ */
+:root {
+  /* superfícies (escuro): quase preto, cartões grafite */
+  --surface-0: #0a0a0b;      /* fundo da janela */
+  --surface-1: #0d0d0f;      /* barras, painéis e quadros */
+  --surface-2: #141416;      /* cartões, menus, diálogos */
+  --surface-3: #1c1c1f;      /* itens dentro de cartões */
+  --surface-4: #26262b;      /* selecionado, botões */
+  --surface-field: #0f0f11;  /* campos rebaixados */
+  --surface-hover: rgba(242, 242, 239, .06);
+  /* linhas */
+  --line-1: #26262b; --line-2: #35353b;
+  /* texto */
+  --text-1: #f2f2ef; --text-2: #a1a1a7; --text-3: #7f7f86;
+  /* destaque: verde-oliva */
+  --accent: #a3ae5e; --accent-hover: #b8c274; --accent-ink: #13150a;
+  --accent-soft: rgba(163, 174, 94, .14); --accent-glow: transparent;
+  /* preenchimento da ação principal */
+  --accent-fill: var(--accent); --accent-fill-hover: var(--accent-hover);
+  --focus-ring: rgba(163, 174, 94, .7);
+  /* estados: certo e atenção em oliva e branco; o vermelho fica só para perigo e erro */
+  --ok: #a3ae5e; --warn: #d6d6d6; --danger: #f08b8b;
+  --ok-soft: rgba(163, 174, 94, .14); --warn-soft: rgba(214, 214, 214, .1); --danger-soft: rgba(240, 139, 139, .12);
+  /* espaçamento (4 px) */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-8: 32px;
+  /* raios: cantos arredondados (ADR-019); 999px nos balões */
+  --radius-s: 6px; --radius-m: 8px; --radius-l: 12px; --radius-xl: 16px; --radius-pill: 999px;
+  /* tipografia: Inter na interface (embutida); IBM Plex Mono só no quadro da constelação e em código */
+  --font-ui: 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Cascadia Mono', Consolas, monospace;
+  --text-xs: 11px; --text-s: 12.5px; --text-m: 13px; --text-l: 15px; --text-xl: 20px;
+  /* elevação: sombras suaves; a sombra dura (--shadow-hard) fica só no quadro da constelação */
+  --shadow-hard: #262626;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .3);
+  --shadow-2: 0 16px 40px rgba(0, 0, 0, .5), 0 0 0 1px var(--line-1);
+  /* movimento */
+  --ease: cubic-bezier(.2, .7, .2, 1); --dur-fast: 120ms; --dur: 180ms;
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  /* tema claro: branco e cinza bem claro (ADR-019) */
+  --surface-0: #f3f3f1; --surface-1: #fafaf9; --surface-2: #ffffff; --surface-3: #f0f0ed; --surface-4: #e7e7e3;
+  --surface-field: #ffffff; --surface-hover: rgba(18, 18, 19, .05);
+  --line-1: #e2e2de; --line-2: #cfcfca;
+  --text-1: #121213; --text-2: #5d5d64; --text-3: #74747b;
+  --accent: #5f6b28; --accent-hover: #4c5620; --accent-ink: #ffffff;
+  --accent-soft: rgba(95, 107, 40, .10); --focus-ring: rgba(95, 107, 40, .55);
+  --ok: #5f6b28; --warn: #5d5d64; --danger: #c03b3b;
+  --ok-soft: rgba(95, 107, 40, .10); --warn-soft: rgba(93, 93, 100, .1); --danger-soft: rgba(192, 59, 59, .1);
+  --shadow-hard: #d6d6d1;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .06);
+  --shadow-2: 0 16px 40px rgba(0, 0, 0, .12), 0 0 0 1px var(--line-1);
+  color-scheme: light;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; }
+}

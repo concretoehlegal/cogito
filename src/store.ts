@@ -1,9 +1,11 @@
 /* Estado da aplicação, ações sobre o livro e salvamento automático. */
 import { create } from 'zustand';
+import { normalizeSeasonPref, type SeasonPref } from './lib/season';
 import { produce } from 'immer';
 import type { Editor } from '@tiptap/core';
 import { api, errorText } from './api';
 import { soundSettings } from './lib/sound';
+import { getSetting, setSetting } from './core/settings';
 import {
   type Book, type BookMeta, type DocNode, type Page, type PageFormat, type TocCustom, type TocOverride,
   findPageContainer, findSection, flatPages, newBook, newChapter, newPage, newSection, nodeText, normalizeBook, pagesOf, uid,
@@ -12,27 +14,33 @@ import {
 export type Selection = { kind: 'toc' } | { kind: 'page'; pageId: string };
 export type SaveStatus = { state: 'saved' | 'dirty' | 'saving' | 'error'; at?: number; error?: string };
 export type RightTab = 'inserir' | 'dados' | 'biblioteca' | 'anexos';
-/** As três áreas do app. Valores antigos (campanhas, caçada) caem no lugar novo. */
-export type HomeTab = 'livros' | 'planejador' | 'bestiario';
-const homeTabOf = (v: string): HomeTab => (v === 'planejador' || v === 'campanhas' ? 'planejador' : v === 'bestiario' || v === 'cacada' ? 'bestiario' : 'livros');
+/**
+ * As áreas da tela inicial: Início (constelação), livros (Escrita) e campanhas (RPG). O app sempre abre na Início
+ * (ADR-017); a área aberta por último não é mais lembrada entre sessões.
+ */
+export type HomeTab = 'inicio' | 'livros' | 'planejador' | 'recentes' | 'favoritos' | 'lixeira';
 
 export interface Viewer { key: string; kind: 'pdf' | 'image' | 'other'; title: string; url: string; source: 'biblioteca' | 'anexo'; name?: string }
-export type HuntBackdrop = 'mesa' | 'ritual' | 'preto' | 'cinza' | 'branco' | 'imagem';
 export interface Prefs {
   sound: boolean; volume: number; diceAnim: boolean; spell: boolean; uiScale: number; leftWidth: number; rightWidth: number; diceColor: string;
-  /** Fundo do Bestiário, a imagem própria (nome do arquivo), se o círculo de runas aparece e quanto escurecer a imagem. */
-  huntBg: HuntBackdrop; huntBgImage: string | null; huntCircle: boolean; huntBgDim: number;
   /** Larguras das barras do Planejador. */
   planLeftWidth: number; planRightWidth: number;
-  /** Enfeites de Natal (luzinhas e gorro no logo). */
-  xmas: boolean;
+  /** Painel direito do Planejador aberto (Ctrl+. ou o botão Painel recolhe). */
+  planRightOpen: boolean;
+  /**
+   * Extensão RPG ligada (ADR-016). Ausente = ainda não decidido: na primeira abertura, liga se a pasta Planejador tiver
+   * campanhas. Desligar só esconde; nada é apagado.
+   */
+  rpg?: boolean;
+  /** Enfeites de Natal (luzinhas e gorro no logo): automático na época (15/11 a 6/1), sempre ou desligado. */
+  xmas: SeasonPref;
   /** Como as luzinhas piscam: programa clássico de pisca-pisca, cintilar suave ou sempre acesas. */
   xmasAnim: 'classica' | 'suave' | 'fixa';
 }
 export interface Toast { id: number; kind: 'info' | 'error' | 'ok'; text: string; action?: { label: string; run: () => void } }
 
 interface AppState {
-  screen: 'home' | 'editor' | 'plano' | 'bestiario';
+  screen: 'home' | 'editor' | 'plano';
   homeTab: HomeTab;
   books: BookMeta[];
   booksLoaded: boolean;
@@ -57,19 +65,24 @@ interface AppState {
   prefs: Prefs;
 }
 
-const stored = <T,>(key: string, fallback: T): T => {
-  try { const v = localStorage.getItem(key); return v ? (JSON.parse(v) as T) : fallback; } catch { return fallback; }
-};
+/** Estado de uso que fica no localStorage (histórico de rolagens, página de cada PDF); preferências vão para o arquivo de configurações (`core/settings`). */
 export const remember = (key: string, value: unknown) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* sem espaço */ } };
 
 export const useApp = create<AppState>(() => ({
-  moveTool: false, screen: 'home', homeTab: homeTabOf(stored('cogito.homeTab', 'livros')), books: [], booksLoaded: false, book: null, sel: { kind: 'toc' },
-  viewMode: stored('cogito.viewMode', 'single'), zoom: stored('cogito.zoom', 'fit'),
+  moveTool: false, screen: 'home', homeTab: 'inicio', books: [], booksLoaded: false, book: null, sel: { kind: 'toc' },
+  viewMode: getSetting('viewMode', 'single'), zoom: getSetting('zoom', 'fit'),
   save: { state: 'saved' }, contentRev: {}, epoch: 0, activeEditor: null, toasts: [], viewer: null,
-  theme: stored('cogito.theme', 'dark'), leftOpen: true, rightTab: stored('cogito.rightTab', 'inserir'),
+  theme: getSetting('theme', 'dark'), leftOpen: true, rightTab: getSetting<RightTab | false>('rightTab', 'inserir') || null,
   renaming: null, busy: null,
-  prefs: { sound: true, volume: 0.6, diceAnim: true, spell: true, uiScale: 1, leftWidth: 286, rightWidth: 300, diceColor: '#f2f2f2', huntBg: 'mesa', huntBgImage: null, huntCircle: true, huntBgDim: 0.25, planLeftWidth: 84, planRightWidth: 340, xmas: true, xmasAnim: 'classica', ...stored<Partial<Prefs>>('cogito.prefs', {}) },
+  prefs: { sound: true, volume: 0.6, diceAnim: true, spell: true, uiScale: 1, leftWidth: 286, rightWidth: 300, diceColor: '#f2f2f2', planLeftWidth: 84, planRightWidth: 340, planRightOpen: true, xmas: 'auto', xmasAnim: 'classica', ...getSetting<Partial<Prefs>>('prefs', {}) },
 }));
+
+// Preferência antiga dos enfeites (liga/desliga) → modo novo.
+useApp.setState((st) => {
+  // Preferências do Bestiário (removido na 1.0) saem das preferências guardadas.
+  const { huntBg: _a, huntBgImage: _b, huntCircle: _c, huntBgDim: _d, ...prefs } = st.prefs as Prefs & Record<string, unknown>;
+  return { prefs: { ...prefs, xmas: normalizeSeasonPref(st.prefs.xmas) } };
+});
 
 const get = useApp.getState;
 const set = useApp.setState;
@@ -78,7 +91,7 @@ const applySound = (p: Prefs) => { soundSettings.enabled = p.sound; soundSetting
 applySound(get().prefs);
 export function setPrefs(patch: Partial<Prefs>) {
   const prefs = { ...get().prefs, ...patch };
-  set({ prefs }); remember('cogito.prefs', prefs); applySound(prefs);
+  set({ prefs }); setSetting('prefs', prefs); applySound(prefs);
   if (patch.spell !== undefined) void api.setSpellcheck(prefs.spell);
   if (patch.uiScale !== undefined) void api.setUiScale(prefs.uiScale);
 }
@@ -503,11 +516,11 @@ export const removeTocCustom = (id: string) => mutate((b) => { b.toc.custom = b.
 
 /* ───────────── interface ───────────── */
 
-export function setViewMode(viewMode: 'single' | 'spread') { set({ viewMode }); remember('cogito.viewMode', viewMode); }
-export function setZoom(zoom: number | 'fit') { set({ zoom }); remember('cogito.zoom', zoom); }
-export function setRightTab(rightTab: RightTab | null) { set({ rightTab }); remember('cogito.rightTab', rightTab); }
+export function setViewMode(viewMode: 'single' | 'spread') { set({ viewMode }); setSetting('viewMode', viewMode); }
+export function setZoom(zoom: number | 'fit') { set({ zoom }); setSetting('zoom', zoom); }
+export function setRightTab(rightTab: RightTab | null) { set({ rightTab }); setSetting('rightTab', rightTab ?? false); }
 export function setTheme(theme: 'dark' | 'light') {
-  set({ theme }); remember('cogito.theme', theme);
+  set({ theme }); setSetting('theme', theme);
   document.documentElement.dataset.theme = theme;
   void api.setTheme(theme);
 }
@@ -515,5 +528,5 @@ export const setActiveEditor = (editor: Editor | null) => { if (get().activeEdit
 export const openViewer = (viewer: Viewer | null) => set({ viewer });
 export const setRenaming = (id: string | null) => set({ renaming: id });
 export const setBusy = (busy: string | null) => set({ busy });
-export function setHomeTab(homeTab: HomeTab) { set({ homeTab }); remember('cogito.homeTab', homeTab); }
+export const setHomeTab = (homeTab: HomeTab) => set({ homeTab });
 export const setLeftOpen = (leftOpen: boolean) => set({ leftOpen });

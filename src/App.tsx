@@ -1,16 +1,36 @@
-import { useEffect } from 'react';
-import { CheckCircle2, Info, Loader2, X, XCircle } from 'lucide-react';
-import { api } from './api';
-import { EditorScreen } from './components/EditorScreen';
+import { Suspense, lazy, useEffect, useState } from 'react';
+import { BookOpen, CheckCircle2, Dices, Folder, House, Image as ImageIcon, Info, LayoutGrid, Loader2, PenLine, SlidersHorizontal, Wallet, X, XCircle } from 'lucide-react';
+import { api, formatBytes } from './api';
 import { Home } from './components/Home';
-import { PlanScreen } from './planner/PlanScreen';
-import { flushPlan } from './planner/state';
-import { HuntScreen } from './hunt/HuntScreen';
+import { flushPlan, loadRpg, useRpgDoc } from './rpgBridge';
+
+// A tela do Escritor (pilar Escrita: editor TipTap, exportação PDF e DOCX) também fica num pacote à parte, carregado ao
+// abrir um livro (ADR-016, "Escrita como módulo").
+const EditorScreen = lazy(() => import('./components/EditorScreen').then((m) => ({ default: m.EditorScreen })));
+
+// O Planejador (extensão RPG) fica num pacote separado, carregado só ao abrir uma campanha (ADR-016).
+const PlanScreen = lazy(async () => { await loadRpg(); const m = await import('./planner/PlanScreen'); return { default: m.PlanScreen }; });
+
+/** Gravação da campanha aberta, na barra de status. */
+function RpgSaveBadge() {
+  const save = useRpgDoc((s) => s.save); const at = useRpgDoc((s) => s.savedAt);
+  const text = save === 'saving' ? 'Salvando…' : save === 'pending' ? 'Alterações pendentes' : save === 'error' ? 'Erro ao salvar' : `Salvo · ${new Date(at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
+  return <span className={`plan-save ${save}`}>{text}</span>;
+}
+import { activate, closeKind, closeTab, cycle, goArea, goHome, syncBooks, trackOpen, useDocTabs } from './docTabs';
+import { Shell, type NavItem, type ShellTab } from './core/Shell';
+import { say } from './core/status';
+import { visibleModules, type ModuleId } from './core/modules';
+import { useExtensions } from './core/useExtensions';
+import { touchObject } from './core/objects';
+import { Settings } from './components/Settings';
+import { StatusSave } from './components/SaveIndicator';
 import './game/game.css';
 import { DialogHost, confirmDialog } from './components/ui';
 import { loadUserFonts } from './lib/fonts';
 import { playClick } from './lib/sound';
-import { dismissToast, saveNow, useApp } from './store';
+import { dismissToast, saveNow, setBusy, setPrefs, toast, useApp } from './store';
+import { flushSettings } from './core/settings';
 
 function Toasts() {
   const toasts = useApp((s) => s.toasts);
@@ -32,6 +52,13 @@ export function App() {
   const screen = useApp((s) => s.screen);
   const busy = useApp((s) => s.busy);
   const theme = useApp((s) => s.theme);
+
+  const homeTab = useApp((s) => s.homeTab);
+  // Módulo ativo na janela: o RPG (Planejador) tem destaque próprio (tokens em src/design/tokens.css).
+  useEffect(() => {
+    const rpg = screen === 'plano' || (screen === 'home' && homeTab === 'planejador');
+    if (rpg) document.documentElement.dataset.module = 'rpg'; else delete document.documentElement.dataset.module;
+  }, [screen, homeTab]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -58,6 +85,7 @@ export function App() {
     // Ao fechar a janela: grava o que estiver pendente antes de sair.
     api.onBeforeClose(async () => {
       await flushPlan().catch(() => {});
+      await flushSettings();
       const ok = await saveNow();
       if (ok || await confirmDialog({ title: 'O livro não pôde ser salvo', message: 'Há alterações que não foram gravadas. Fechar agora pode perder as últimas mudanças.', confirmText: 'Fechar sem salvar', danger: true })) {
         void api.readyToClose();
@@ -69,9 +97,90 @@ export function App() {
     return () => window.removeEventListener('blur', onBlur);
   }, []);
 
+  // Cópia de segurança antes da 1.0 (ADR-004): na primeira abertura desta versão, copia a pasta de dados inteira. Se
+  // demorar, a tela fica ocupada para ninguém editar no meio da cópia.
+  useEffect(() => {
+    const wait = window.setTimeout(() => setBusy('Fazendo uma cópia de segurança dos seus arquivos antes da 1.0…'), 300);
+    api.backupRun10().then((r) => {
+      if (!r.fresh) return;
+      if (r.state === 'feita' && r.dest) {
+        const dest = r.dest;
+        toast(`Cópia de segurança antes da 1.0: ${r.files} arquivo(s), ${formatBytes(r.bytes ?? 0)}, em ${dest}. Pode apagá-la quando quiser.`, 'ok', { label: 'Mostrar na pasta', run: () => { void api.showInFolder(dest); } });
+      } else if (r.state === 'sem-espaco') {
+        toast(`Não há espaço para a cópia de segurança antes da 1.0 (precisa de ${formatBytes(r.need ?? 0)}, há ${formatBytes(r.free ?? 0)}). Libere espaço: o COGITO tenta de novo na próxima abertura.`, 'error');
+      } else if (r.state === 'falhou') {
+        toast(`A cópia de segurança antes da 1.0 não deu certo (${r.motivo}). O COGITO tenta de novo na próxima abertura.`, 'error');
+      }
+    }, () => {}).finally(() => { window.clearTimeout(wait); setBusy(null); });
+  }, []);
+
+  // Extensão RPG (ADR-016): na primeira abertura, liga se já houver campanhas; desligada, as abas de campanha fecham.
+  const ext = useExtensions();
+  useEffect(() => {
+    if (useApp.getState().prefs.rpg !== undefined) return;
+    api.planList().then((plans) => { if (useApp.getState().prefs.rpg === undefined) setPrefs({ rpg: plans.length > 0 }); }, () => {});
+  }, []);
+  useEffect(() => { if (!ext.rpg) void closeKind('campanha'); }, [ext.rpg]);
+
+  // Abas da shell (ADR-018, ADR-020): os documentos abertos, na coluna da esquerda. Só o da aba ativa fica carregado (src/docTabs.ts).
+  const bookId = useApp((s) => s.book?.id); const bookTitle = useApp((s) => s.book?.title);
+  const planId = useRpgDoc((s) => s.id ?? undefined); const planName = useRpgDoc((s) => s.name);
+  const books = useApp((s) => s.books); const booksLoaded = useApp((s) => s.booksLoaded);
+  const docTabs = useDocTabs((s) => s.tabs);
+  useEffect(() => { if (screen === 'editor' && bookId && bookTitle !== undefined) trackOpen({ kind: 'livro', id: bookId, title: bookTitle }); }, [screen, bookId, bookTitle]);
+  useEffect(() => { if (screen === 'plano' && planId && planName !== undefined) trackOpen({ kind: 'campanha', id: planId, title: planName }); }, [screen, planId, planName]);
+  useEffect(() => { if (booksLoaded) syncBooks(books); }, [books, booksLoaded]);
+  // Recentes (1.0-e): cada documento que abre numa aba fica registrado.
+  useEffect(() => { if (screen === 'editor' && bookId) touchObject(bookId); }, [screen, bookId]);
+  useEffect(() => { if (screen === 'plano' && planId) touchObject(planId); }, [screen, planId]);
+  // Ctrl+Tab / Ctrl+Shift+Tab trocam de aba; Ctrl+W fecha a aba do documento ativo.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      if (e.key === 'Tab') { e.preventDefault(); void cycle(e.shiftKey ? -1 : 1); return; }
+      if (e.key.toLowerCase() === 'w' && !e.shiftKey) {
+        const s = useApp.getState(); const p = useRpgDoc.getState().id ? useRpgDoc.getState() : null;
+        const doc = s.screen === 'editor' && s.book ? { kind: 'livro' as const, id: s.book.id } : s.screen === 'plano' && p?.id ? { kind: 'campanha' as const, id: p.id } : null;
+        if (doc) { e.preventDefault(); void closeTab(doc); }
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, []);
+  const activeKind = screen === 'editor' ? 'livro' : screen === 'plano' ? 'campanha' : null;
+  const activeId = screen === 'editor' ? bookId : screen === 'plano' ? planId : null;
+  const tabs: ShellTab[] = docTabs.map((t): ShellTab => ({
+    id: `${t.kind}:${t.id}`, kind: t.kind, label: t.title,
+    icon: t.kind === 'livro' ? <BookOpen size={16} /> : <Dices size={16} />,
+    active: t.kind === activeKind && t.id === activeId,
+    onSelect: () => { void activate(t); }, onClose: () => { void closeTab(t); },
+  }));
+  const info = screen === 'editor' ? <StatusSave /> : screen === 'plano' ? <RpgSaveBadge /> : undefined;
+
+  // Balão das áreas no alto (ADR-020): Início, os módulos visíveis (os futuros apagados), Arquivos e Configurações.
+  const [settings, setSettings] = useState(false);
+  const area: Partial<Record<ModuleId, 'livros' | 'planejador'>> = { escrita: 'livros', rpg: 'planejador' };
+  const icons: Record<ModuleId, JSX.Element> = {
+    escrita: <PenLine size={16} />, quadro: <LayoutGrid size={16} />, financas: <Wallet size={16} />, imagens: <ImageIcon size={16} />, rpg: <Dices size={16} />,
+  };
+  const onHome = screen === 'home';
+  const nav: NavItem[] = [
+    { id: 'inicio', label: 'Início', icon: <House size={16} />, active: onHome && homeTab === 'inicio', onClick: () => { void goHome(); } },
+    ...visibleModules(ext).map((p): NavItem => ({
+      id: p.id, label: p.short, icon: icons[p.id], off: p.plannedFor,
+      active: (p.id === 'escrita' && (screen === 'editor' || (onHome && homeTab === 'livros'))) || (p.id === 'rpg' && (screen === 'plano' || (onHome && homeTab === 'planejador'))),
+      onClick: () => { const to = area[p.id]; if (to) void goArea(to); else say(`${p.name}: em breve, na versão ${p.plannedFor}`); },
+    })),
+    { id: 'arquivos', label: 'Arquivos', icon: <Folder size={16} />, sep: true, active: onHome && (homeTab === 'recentes' || homeTab === 'favoritos' || homeTab === 'lixeira'), onClick: () => { void goArea('recentes'); } },
+    { id: 'configuracoes', label: 'Configurações', icon: <SlidersHorizontal size={16} />, iconOnly: true, active: settings, onClick: () => setSettings(true) },
+  ];
+
   return (
     <>
-      {screen === 'home' ? <Home /> : screen === 'plano' ? <PlanScreen /> : screen === 'bestiario' ? <HuntScreen /> : <EditorScreen />}
+      <Shell nav={nav} tabs={tabs} info={info}>
+        {screen === 'home' ? <Home /> : screen === 'plano' ? <Suspense fallback={<div className="lazy-wait">Carregando o RPG…</div>}><PlanScreen /></Suspense> : <Suspense fallback={<div className="lazy-wait">Carregando a Escrita…</div>}><EditorScreen /></Suspense>}
+      </Shell>
+      {settings && <Settings onClose={() => setSettings(false)} />}
       <DialogHost />
       <Toasts />
       {busy && <div className="busy" role="status"><Loader2 size={22} className="spin" /> {busy}</div>}

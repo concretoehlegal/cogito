@@ -12,6 +12,9 @@ const fsp = fs.promises;
 const crypto = require('node:crypto');
 const { Readable } = require('node:stream');
 const { createPlanner } = require('./planner.cjs');
+const { createWorkspace } = require('./core/workspace.cjs');
+const { createBackup10 } = require('./core/backup10.cjs');
+const { createSettings } = require('./core/settings.cjs');
 
 const DEV_URL = process.env.COGITO_DEV_URL || '';
 const DIST = path.join(__dirname, '..', 'dist');
@@ -23,8 +26,10 @@ protocol.registerSchemesAsPrivileged([
   { scheme: 'cogito', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true } },
 ]);
 
-let DATA, BOOKS, LIB, TRASH, RECOVERY, FONTS, HUNT_BG;
+let DATA, BOOKS, LIB, TRASH, RECOVERY, FONTS;
 let planner = null;
+let workspace = null;
+let settings = null;
 let win = null;
 let allowClose = false;
 const approvedExportPaths = new Set();
@@ -296,7 +301,6 @@ function registerProtocol() {
       if (parts[0] === '__ref' && parts.length === 3) return serveFile(path.join(bookDir(parts[1]), 'anexos', safeName(parts[2])), request);
       if (parts[0] === '__lib' && parts.length === 2) return serveFile(path.join(LIB, safeName(parts[1])), request);
       if (parts[0] === '__font' && parts.length === 2) return serveFile(path.join(FONTS, safeName(parts[1])), request);
-      if (parts[0] === '__huntbg' && parts.length === 2) return serveFile(path.join(HUNT_BG, safeName(parts[1])), request);
       if (parts[0] === '__plan' && parts.length === 3) { const f = planner && planner.localFile(parts[1], parts[2]); return f ? serveFile(f, request) : new Response('Não encontrado', { status: 404 }); }
       const rel = parts.length ? path.join(...parts) : 'index.html';
       const file = path.resolve(DIST, rel);
@@ -411,7 +415,7 @@ function registerIpc() {
   handle('app:info', () => ({ dataDir: DATA, version: app.getVersion(), platform: process.platform }));
   handle('app:openDataFolder', async () => { await shell.openPath(DATA); });
   handle('app:showInFolder', (p) => { if (typeof p === 'string' && approvedExportPaths.has(p)) shell.showItemInFolder(p); });
-  handle('app:readyToClose', async () => { if (planner) await planner.flush().catch(() => {}); allowClose = true; if (win) win.close(); });
+  handle('app:readyToClose', async () => { if (planner) await planner.flush().catch(() => {}); if (settings) await settings.flush().catch(() => {}); allowClose = true; if (win) win.close(); });
   handle('app:setTheme', (theme) => {
     const t = theme === 'light' ? 'light' : 'dark';
     nativeTheme.themeSource = t;
@@ -425,25 +429,6 @@ function registerIpc() {
     return names.filter((n) => /\.(ttf|otf|woff2?)$/i.test(n)).map((n) => ({ name: n, url: `${APP_ORIGIN}/__font/${encodeURIComponent(n)}` }));
   });
   handle('fonts:openFolder', async () => { await fsp.mkdir(FONTS, { recursive: true }); await shell.openPath(FONTS); });
-  // Fundo do Bestiário escolhido pela pessoa: copiado para Documentos\COGITO\Bestiario\fundos (só o mais recente fica).
-  handle('hunt:pickBackground', async () => {
-    const exts = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp'];
-    const r = await dialog.showOpenDialog(win, { title: 'Imagem de fundo do Bestiário', properties: ['openFile'], filters: [{ name: 'Imagens', extensions: exts }] });
-    if (r.canceled || !r.filePaths[0]) return null;
-    const src = r.filePaths[0];
-    const ext = path.extname(src).slice(1).toLowerCase();
-    if (!exts.includes(ext)) throw new Error('Escolha um arquivo de imagem (PNG, JPG, WEBP, GIF ou BMP).');
-    const st = await fsp.stat(src);
-    if (st.size > 25 * 1024 * 1024) throw new Error('Imagem grande demais (máximo de 25 MB).');
-    await fsp.mkdir(HUNT_BG, { recursive: true });
-    const name = `fundo-${Date.now()}.${ext === 'jpeg' ? 'jpg' : ext}`;
-    await fsp.copyFile(src, path.join(HUNT_BG, name));
-    for (const old of await fsp.readdir(HUNT_BG).catch(() => [])) {
-      if (old !== name && /^fundo-\d+\.[a-z]+$/.test(old)) await fsp.rm(path.join(HUNT_BG, old), { force: true }).catch(() => {});
-    }
-    return name;
-  });
-
   handle('app:setSpellcheck', (enabled) => { session.defaultSession.setSpellCheckerEnabled(!!enabled); });
   handle('app:copyText', (text) => { clipboard.writeText(String(text ?? '').slice(0, 4000)); });
   handle('app:setUiScale', (scale) => {
@@ -473,7 +458,7 @@ function registerIpc() {
   });
   handle('books:delete', async (id) => {
     await (saveQueues.get(safeId(id)) || Promise.resolve());
-    const where = await moveToTrash(bookDir(id));
+    const where = await workspace.trashObject('livro', safeId(id));
     await fsp.rm(path.join(RECOVERY, `${id}.json`), { force: true }).catch(() => {});
     return { where };
   });
@@ -626,7 +611,6 @@ if (!app.requestSingleInstanceLock()) {
     BOOKS = path.join(DATA, 'Livros'); LIB = path.join(DATA, 'Biblioteca'); TRASH = path.join(DATA, 'Lixeira');
     RECOVERY = path.join(app.getPath('userData'), 'recuperacao');
     FONTS = path.join(DATA, 'Fontes');
-    HUNT_BG = path.join(DATA, 'Bestiario', 'fundos');
     await fsp.mkdir(FONTS, { recursive: true }).catch(() => {});
     await fsp.mkdir(BOOKS, { recursive: true }).catch(() => {});
     await fsp.mkdir(LIB, { recursive: true }).catch(() => {});
@@ -642,10 +626,19 @@ if (!app.requestSingleInstanceLock()) {
     // Nenhuma permissão extra para as páginas do app (câmera, microfone, notificações…).
     session.defaultSession.setPermissionRequestHandler((_wc, _perm, cb) => cb(false));
     await setupSpellchecker();
-    planner = createPlanner({ dataDir: DATA, getWin: () => win, dialog, shell, moveToTrash });
+    // Registro de objetos (1.0-e): índice, favoritos e recentes em <dados>/.cogito; lixeira do COGITO; duplicar.
+    workspace = createWorkspace({ dataDir: DATA, osTrash: (p) => shell.trashItem(p) });
+    planner = createPlanner({ dataDir: DATA, getWin: () => win, dialog, shell, moveToTrash, trashObject: (id) => workspace.trashObject('campanha', id) });
     registerProtocol();
     registerIpc();
     planner.registerIpc(handle);
+    workspace.register(handle);
+    // Configurações em arquivo (1.0-f): <dados>/.cogito/configuracoes.json; a interface lê ao abrir, antes de desenhar.
+    settings = createSettings({ dataDir: DATA });
+    settings.register(handle, ipcMain);
+    // Cópia de segurança antes da primeira abertura da 1.0 (ADR-004): a interface pede ao abrir; só acontece uma vez.
+    const backup10 = createBackup10({ dataDir: DATA });
+    handle('backup:run10', async () => { const r = await backup10.run(); if (r.dest) approvedExportPaths.add(r.dest); return r; });
     createWindow();
   });
   app.on('window-all-closed', () => app.quit());

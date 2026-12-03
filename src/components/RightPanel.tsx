@@ -1,8 +1,10 @@
 /* Painel direito: inserir conteúdo, rolar dados, biblioteca de PDFs e anexos de consulta. */
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { PanelToggle } from '../core/PanelToggle';
+import { useOffered } from '../core/useExtensions';
 import {
   Dices, ExternalLink, FilePlus2, FileText, FileType2, Heading1, Heading2, Heading3, ImageIcon, MessageSquareQuote, MoreHorizontal,
-  Pencil, Plus, ScrollText, Search, Shield, Skull, Sparkles, Table2, Trash2, X,
+  Pencil, Plus, ScrollText, Search, Shield, Skull, Sparkles, Table2, Trash2,
 } from 'lucide-react';
 import { api, errorText, formatBytes, type LibraryItem, type RefFile } from '../api';
 import { DICE, HISTORY_LIMIT, pushHistory, roll, type RollResult } from '../lib/dice';
@@ -17,7 +19,6 @@ import { addPageAtEnd, openViewer, remember, setPrefs, setRightTab, toast, useAp
 import { ResizeHandle } from './ResizeHandle';
 import { SHAPES, shapeParts } from '../editor/shapes';
 import { insertBlock } from './Workspace';
-import { BrandLogo } from './Logo';
 import { IconAttach, IconDice, IconExport, IconGear, IconImage, IconLibrary, IconText } from './icons';
 import { Menu, confirmDialog, fmtTime, promptDialog } from './ui';
 
@@ -39,8 +40,11 @@ export async function pickAndInsertImages() {
   } catch (e) { toast(`Não foi possível inserir a imagem: ${errorText(e)}`, 'error'); }
 }
 
-export function RightPanel({ onHome, onSettings }: { onHome: () => void; onSettings: () => void }) {
+export function RightPanel({ onSettings }: { onSettings: () => void }) {
   const tab = useApp((s) => s.rightTab);
+  const dice = useOffered('escrita.dados');
+  useEffect(() => { if (tab === 'dados' && !dice) setRightTab('inserir'); }, [tab, dice]);
+  const tabs = TABS.filter((t) => t.id !== 'dados' || dice);
   const panelWidth = useApp((s) => s.prefs.rightWidth);
   return (
     <aside className={`right-side${tab ? ' open' : ''}`} aria-label="Ferramentas">
@@ -49,19 +53,18 @@ export function RightPanel({ onHome, onSettings }: { onHome: () => void; onSetti
         <div className="right-panel" style={{ '--w': `${panelWidth}px` } as React.CSSProperties}>
           <header className="panel-head">
             <h3>{TABS.find((t) => t.id === tab)?.label}</h3>
-            <button className="icon-btn" title="Recolher painel" onClick={() => setRightTab(null)}><X size={16} /></button>
+            <PanelToggle open onToggle={() => setRightTab(null)} />
           </header>
           <div className="panel-body">
             {tab === 'inserir' && <InsertPanel />}
-            {tab === 'dados' && <DicePanel />}
+            {tab === 'dados' && dice && <DicePanel />}
             {tab === 'biblioteca' && <LibraryPanel />}
             {tab === 'anexos' && <RefsPanel />}
           </div>
         </div>
       )}
       <nav className="rail" aria-label="Ferramentas">
-        <button className="rail-logo" title="Meus livros" aria-label="Meus livros" onClick={onHome}><BrandLogo size={44} /></button>
-        {TABS.map((t) => (
+        {tabs.map((t) => (
           <button key={t.id} className={`rail-btn${tab === t.id ? ' on' : ''}`} title={t.label} aria-label={t.label} aria-pressed={tab === t.id} onClick={() => setRightTab(tab === t.id ? null : t.id)}>
             {t.icon}
           </button>
@@ -93,6 +96,8 @@ function InsertButton({ icon, label, hint, onClick, disabled }: { icon: ReactNod
 
 function InsertPanel() {
   const editor = useApp((s) => s.activeEditor);
+  const rpgBlocks = useOffered('escrita.blocos-rpg');
+  const rollTable = useOffered('escrita.tabela-rolagem');
   const [rows, setRows] = useState(4);
   const [cols, setCols] = useState(3);
   const [sides, setSides] = useState(6);
@@ -120,12 +125,12 @@ function InsertPanel() {
         <label className="num" title="Linhas"><input type="number" min={2} max={40} value={rows} onChange={(e) => setRows(Math.min(40, Math.max(2, Number(e.target.value) || 2)))} /> lin.</label>
         <label className="num" title="Colunas"><input type="number" min={1} max={10} value={cols} onChange={(e) => setCols(Math.min(10, Math.max(1, Number(e.target.value) || 1)))} /> col.</label>
       </div>
-      <div className="insert-line">
+      {rollTable && <div className="insert-line">
         <InsertButton icon={<Dices size={17} />} label="Tabela de rolagem" hint="Tabela numerada para sortear resultados com um dado" disabled={off} onClick={() => put(rollTableTemplate(sides))} />
         <select className="mini-select" value={sides} onChange={(e) => setSides(Number(e.target.value))} title="Dado da tabela">
           {DICE.map((d) => <option key={d} value={d}>d{d}</option>)}
         </select>
-      </div>
+      </div>}
 
       <h4>Formas</h4>
       <div className="shape-grid">
@@ -140,14 +145,14 @@ function InsertPanel() {
         ))}
       </div>
 
-      <h4>Blocos de RPG</h4>
+      {rpgBlocks && <><h4>Blocos de RPG</h4>
       <div className="insert-grid one">
         <InsertButton icon={<Shield size={17} />} label="Ficha de personagem" disabled={off} onClick={() => put(characterSheet())} />
         <InsertButton icon={<Skull size={17} />} label="Bloco de criatura" disabled={off} onClick={() => put(creatureBlock())} />
         <InsertButton icon={<Sparkles size={17} />} label="Item ou magia" disabled={off} onClick={() => put(itemBlock())} />
         <InsertButton icon={<ScrollText size={17} />} label="Nota do mestre" disabled={off} onClick={() => put(masterNote())} />
         <InsertButton icon={<MessageSquareQuote size={17} />} label="Texto para leitura" hint="Caixa de texto para ler em voz alta aos jogadores" disabled={off} onClick={() => put(readAloud())} />
-      </div>
+      </div></>}
 
       <h4>Página</h4>
       <div className="insert-grid one">

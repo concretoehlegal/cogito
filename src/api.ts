@@ -2,6 +2,19 @@
 import type { Book, BookMeta } from './model';
 import type { Plan, PlanMeta } from './game/types';
 
+/** Um livro ou campanha no registro de objetos (electron/core/workspace.cjs). */
+export interface TrashItem { entry: string; id: string; kind: 'livro' | 'campanha'; title: string; trashedAt: number; legacy: boolean }
+
+export interface ObjectEntry {
+  id: string; kind: 'livro' | 'campanha'; module: 'writer' | 'rpg'; title: string;
+  /** Caminho relativo à pasta de dados (ex.: 'Livros/livro-…/livro.json'). */
+  path: string;
+  createdAt: number; updatedAt: number; formatVersion: number;
+  favorite: boolean;
+  /** Última vez que foi aberto neste computador (0 = nunca, desde a 1.0). */
+  openedAt: number;
+}
+
 export interface BackupInfo { file: string; at: number; size: number }
 export interface LibraryItem { id: string; title: string; file: string; size: number; addedAt: number; url: string }
 export interface RefFile { name: string; size: number; addedAt: number; url: string }
@@ -45,6 +58,24 @@ export interface CogitoApi {
   removeLibraryItem(id: string): Promise<LibraryItem[]>;
 
   planList(): Promise<PlanMeta[]>;
+  /** Registro de objetos (1.0-e): livros e campanhas, com favorito e última abertura. */
+  objectsList(): Promise<ObjectEntry[]>;
+  objectsFavorite(id: string, on: boolean): Promise<boolean>;
+  objectsTouch(id: string): Promise<void>;
+  objectsDuplicate(kind: 'livro' | 'campanha', id: string): Promise<{ kind: 'livro' | 'campanha'; id: string; title: string }>;
+  /** Lixeira do COGITO (1.0-e): itens excluídos, restaurar, esvaziar (manda para a lixeira do sistema). */
+  trashList(): Promise<TrashItem[]>;
+  trashRestore(entry: string): Promise<{ kind: 'livro' | 'campanha'; id: string; title: string }>;
+  trashEmpty(): Promise<number>;
+  /**
+   * Cópia de segurança antes da primeira abertura da 1.0 (ADR-004). 'feita' (com `fresh` se acabou de ser feita),
+   * 'nada' (sem dados), 'sem-espaco' ou 'falhou' (tenta de novo na próxima abertura).
+   */
+  /** Configurações em arquivo (1.0-f): lidas na carga da página; `exists` falso = ainda não migradas do localStorage. */
+  settingsInitial: { exists: boolean; values: Record<string, unknown>; migrated?: { from: string; at: number; keys: number } };
+  settingsSet(patch: Record<string, unknown>): Promise<boolean>;
+  settingsMigrate(values: Record<string, unknown>): Promise<{ migrated: boolean; values: Record<string, unknown> }>;
+  backupRun10(): Promise<{ state: 'feita' | 'nada' | 'sem-espaco' | 'falhou'; fresh: boolean; dest?: string; files?: number; bytes?: number; need?: number; free?: number; motivo?: string }>;
   planCreate(meta: { name: string; description?: string; icon?: string; color?: string }): Promise<PlanMeta>;
   planLoad(id: string): Promise<Plan>;
   planSave(plan: Plan): Promise<{ savedAt: number }>;
@@ -53,10 +84,9 @@ export interface CogitoApi {
   planRemoveCover(id: string): Promise<PlanMeta>;
   planPickImages(id: string): Promise<{ file: string; name: string }[]>;
   planPutFile(id: string, name: string, bytes: Uint8Array): Promise<string>;
-  planDelete(id: string): Promise<{ where: string }>;
+  /** Exclui a campanha (vai para a Lixeira do COGITO); `discard` true manda direto para a lixeira do sistema. */
+  planDelete(id: string, discard?: boolean): Promise<{ where: string }>;
   planOpenFolder(id?: string): Promise<void>;
-  /** Escolhe uma imagem de fundo para o Bestiário; devolve o nome do arquivo copiado (ou null se cancelar). */
-  huntPickBackground(): Promise<string | null>;
 
   chooseExportPath(kind: 'pdf' | 'docx', defaultName: string): Promise<string | null>;
   printPdf(path: string): Promise<{ path: string; size: number }>;

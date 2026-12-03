@@ -1,5 +1,6 @@
 /* Configurações: livro aberto, backups e preferências do aplicativo (sons, animação, tema, fonte dos títulos). */
 import { useEffect, useState } from 'react';
+import { xmasOn } from '../lib/season';
 import { FolderOpen, RotateCcw } from 'lucide-react';
 import { api, errorText, formatBytes, type BackupInfo } from '../api';
 import { loadUserFonts, useFonts, type FontSource } from '../lib/fonts';
@@ -7,6 +8,22 @@ import { playClick } from '../lib/sound';
 import { FORMATS, type PageFormat, type PageStyle } from '../model';
 import { restoreBackup, saveNow, setBookProps, setPrefs, setTheme, toast, useApp } from '../store';
 import { Modal, confirmDialog, fmtDate } from './ui';
+import { accountService } from '../core/account';
+import { PLANS, REMOTE_FEATURES } from '../core/plans';
+
+/** Conta e plano (ADR-012): o estado real, sem botões — na 1.0 não há conta nem nada remoto. */
+function Account() {
+  const plan = PLANS[accountService.entitlements().plan];
+  const remote = REMOTE_FEATURES.map((f) => f.name);
+  const list = remote.length > 1 ? `${remote.slice(0, -1).join(', ')} e ${remote[remote.length - 1]}` : remote[0];
+  return (
+    <div className="set-account">
+      <h3>Conta</h3>
+      <p><b>Uso local, sem conta.</b> Plano {plan.name}: tudo que roda neste computador, sem limite de livros, campanhas ou arquivos.</p>
+      <p className="muted small set-note">Login, {list} chegam na versão {REMOTE_FEATURES[0].since}, com o plano PRO. Até lá, nada sai deste computador.</p>
+    </div>
+  );
+}
 
 function Preferences() {
   const prefs = useApp((s) => s.prefs);
@@ -16,6 +33,12 @@ function Preferences() {
   const [scale, setScale] = useState(prefs.uiScale);
   return (
     <section>
+      <Account />
+      <h3>Extensões</h3>
+      <label className="check rpg-switch" title="Campanhas do Planejador, sistema de regras, fichas e cartas; no Escritor, os blocos de RPG, a tabela de rolagem e os dados">
+        <input type="checkbox" checked={prefs.rpg === true} onChange={(e) => setPrefs({ rpg: e.target.checked })} /> RPG — campanhas, fichas, blocos de RPG e dados
+      </label>
+      <p className="muted small set-note">Desligar só esconde: nenhuma campanha ou livro é apagado, e religar mostra tudo de novo.</p>
       <h3>Preferências</h3>
       <label className="check"><input type="checkbox" checked={prefs.sound} onChange={(e) => { setPrefs({ sound: e.target.checked }); if (e.target.checked) playClick(); }} /> Sons de clique e de dados</label>
       <label className="field">
@@ -26,8 +49,15 @@ function Preferences() {
         <input type="checkbox" checked={prefs.spell} onChange={(e) => setPrefs({ spell: e.target.checked })} /> Corretor ortográfico (português)
       </label>
       <label className="check"><input type="checkbox" checked={prefs.diceAnim} onChange={(e) => setPrefs({ diceAnim: e.target.checked })} /> Animar a rolagem dos dados</label>
-      <label className="check" title="Luzinhas piscando e o gorro de Papai Noel no logo (edição Pesadelos Antes do Natal)"><input type="checkbox" checked={prefs.xmas} onChange={(e) => setPrefs({ xmas: e.target.checked })} /> Enfeites de Natal</label>
-      {prefs.xmas && (
+      <div className="field">
+        <span>Enfeites de Natal</span>
+        <div className="seg xmas-mode" role="radiogroup" aria-label="Enfeites de Natal">
+          {([['auto', 'Na época', 'Luzinhas e gorro no logo de 15 de novembro a 6 de janeiro'], ['on', 'Sempre', 'Enfeites o ano inteiro'], ['off', 'Desligados', 'Sem enfeites']] as const).map(([k, l, t]) => (
+            <button key={k} type="button" title={t} className={prefs.xmas === k ? 'on' : ''} onClick={() => setPrefs({ xmas: k })}>{l}</button>
+          ))}
+        </div>
+      </div>
+      {xmasOn(prefs.xmas) && (
         <div className="seg xmas-seg" role="radiogroup" aria-label="Como as luzinhas piscam">
           {([['classica', 'Pisca-pisca', 'Programa de pisca-pisca: sequência, alternado, todas piscam, ondas, acende devagar, cintilante…'], ['suave', 'Suave', 'Cada lâmpada cintila devagar'], ['fixa', 'Sempre acesas', 'Sem piscar']] as const).map(([k, l, t]) => (
             <button key={k} type="button" title={t} className={prefs.xmasAnim === k ? 'on' : ''} onClick={() => setPrefs({ xmasAnim: k })}>{l}</button>

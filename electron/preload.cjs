@@ -8,6 +8,10 @@ contextBridge.exposeInMainWorld('cogito', {
   openDataFolder: call('app:openDataFolder'),
   showInFolder: call('app:showInFolder'),
   readyToClose: call('app:readyToClose'),
+  // Configurações (1.0-f): lidas uma vez, de forma síncrona, quando a página carrega.
+  settingsInitial: (() => { try { return ipcRenderer.sendSync('settings:loadSync'); } catch { return { exists: false, values: {} }; } })(),
+  settingsSet: call('settings:set'),
+  settingsMigrate: call('settings:migrate'),
   setTheme: call('app:setTheme'),
   setSpellcheck: call('app:setSpellcheck'),
   setUiScale: call('app:setUiScale'),
@@ -41,6 +45,14 @@ contextBridge.exposeInMainWorld('cogito', {
   removeLibraryItem: call('library:remove'),
 
   planList: call('plan:list'),
+  objectsList: call('objects:list'),
+  objectsFavorite: call('objects:favorite'),
+  objectsTouch: call('objects:touch'),
+  backupRun10: call('backup:run10'),
+  objectsDuplicate: call('objects:duplicate'),
+  trashList: call('trash:list'),
+  trashRestore: call('trash:restore'),
+  trashEmpty: call('trash:empty'),
   planCreate: call('plan:create'),
   planLoad: call('plan:load'),
   planSave: call('plan:save'),
@@ -51,7 +63,6 @@ contextBridge.exposeInMainWorld('cogito', {
   planPutFile: call('plan:putFile'),
   planDelete: call('plan:delete'),
   planOpenFolder: call('plan:openFolder'),
-  huntPickBackground: call('hunt:pickBackground'),
 
   chooseExportPath: call('export:choosePath'),
   printPdf: call('export:printPdf'),

@@ -2,16 +2,80 @@
 
 > Guia completo de uso. Para baixar o aplicativo, veja a [página principal](../README.md) ou as [Releases](../../../releases/latest).
 
-Aplicativo para **Windows** com três áreas separadas, escolhidas na barra lateral da tela inicial:
+Aplicativo para **Windows** com duas áreas que já funcionam, abertas a partir da tela **Início**:
 
 - **Escritor (local, offline)**: escrever, diagramar e exportar livros de RPG, com biblioteca de PDFs de consulta.
   Nada disso sai do seu computador.
 - **Planejador de campanhas**: um quadro livre para cada campanha (no espírito do Miro e do Obsidian), com
   personagens, NPCs, inimigos, locais, itens, facções, sessões, notas, imagens e molduras ligados entre si.
-- **Bestiário**: combate em turnos com visual de RPG de computador, usando os personagens e os inimigos dos quadros
-  do Planejador. Você escreve o que o personagem faz e o Bestiário interpreta.
 
 Tudo fica neste computador: não há contas, internet nem servidor.
+
+## Cópia de segurança antes da 1.0
+
+Na primeira vez que esta versão abre, o COGITO copia a pasta `Documentos\COGITO` inteira para
+`Documentos\COGITO-copia-antes-da-1.0-<data>` e confere a cópia. Um aviso mostra onde ela ficou (com **Mostrar na
+pasta**). Ela é só sua: pode apagá-la quando quiser. Se faltar espaço no disco, o aviso diz quanto é preciso e o
+COGITO tenta de novo na próxima abertura.
+
+## Conta e plano
+
+O COGITO funciona inteiro sem conta e sem internet. Em **Configurações → Conta** aparece "Uso local, sem conta" e o
+plano Free: tudo que roda no seu computador, sem limite de livros, campanhas ou arquivos. Login, sincronização e cópias
+na nuvem chegam na versão 1.4, com o plano PRO.
+
+## Extensões
+
+O **RPG** (campanhas do Planejador, sistema de regras, fichas e cartas; no Escritor, os blocos de RPG, a tabela de
+rolagem e os dados) é uma **extensão**: liga e desliga em ⚙ Configurações → **Extensões**. Quem já tinha campanhas
+começa com ela ligada; numa instalação nova ela vem desligada. Desligar só esconde: nenhuma campanha ou livro é
+apagado, e livros com blocos de RPG continuam abrindo e exportando iguais. Religar mostra tudo de novo.
+
+## Arquivos: Recentes e Favoritos
+
+**Arquivos**, no balão do alto, tem três seções num seletor em balão, à direita do título: **Recentes** lista os livros
+e campanhas abertos por último neste computador; **Favoritos**, os marcados com a **estrela** — nos cartões de livro e
+nas linhas de campanha. Um clique abre o documento na aba dele. Campanhas só aparecem com o RPG ligado. Favoritos e
+recentes ficam em `Documentos\COGITO\.cogito` e acompanham a pasta numa cópia de segurança.
+
+**Lixeira**: excluir um livro ou campanha move a pasta para `Documentos\COGITO\Lixeira`. Ali dá para
+**Restaurar** (volta igual, no mesmo lugar) ou **Esvaziar lixeira** (com confirmação; os itens vão para a lixeira do
+Windows). Nada sai da lixeira sozinho.
+
+**Duplicar**: no menu do livro (`…` no cartão) e nos botões da campanha. A cópia leva imagens, anexos e arquivos, e
+ganha "(cópia)" no nome.
+
+## Tela Início
+
+O app sempre abre na **Início**: uma constelação com o **Cogito** — o mascote, um olho em pixel art com bracinhos e
+perninhas — no centro e um **planeta** para cada área, ligado a ele por linhas tracejadas. **Escrita** abre a lista de
+livros e **RPG** (extensão) a lista de campanhas. **Quadro e Memórias**, **Finanças** e **Editor de imagens** aparecem
+apagados, com a versão em que chegam (1.1, 1.2 e 1.3); clicar neles só avisa isso.
+
+O Cogito segue o mouse com o olhar, pisca, aponta para o planeta sob o mouse, sorri e pula ao abrir uma área, faz cara
+de dúvida diante do que ainda não existe e dorme se ninguém mexe por um tempo. Com "reduzir movimento" ligado no
+Windows, ele e os planetas ficam parados (o olhar continua seguindo o mouse).
+
+No alto da janela, no centro, o **balão das áreas**: **Início**, **Escrita**, **Quadro**, **Finanças**, **Imagens**
+(as três últimas apagadas, com a versão em que chegam), **RPG** (se estiver ligado), **Arquivos** e o ícone das
+**Configurações**. A área em que você está fica destacada em verde-oliva. Ir a outra área grava o documento aberto,
+que continua na sua aba. Em janelas mais estreitas, o balão mostra só os ícones (o nome aparece ao parar o mouse).
+
+À esquerda, as **abas dos documentos abertos** (**Abertos**): livros e campanhas, vários ao mesmo tempo, cada um com
+o seu `×`. Trocar de aba grava o documento atual e reabre o outro (o "desfazer" recomeça a cada troca); o `×` grava e
+fecha. Atalhos: `Ctrl+Tab` e `Ctrl+Shift+Tab` trocam de aba (passando pela Início), `Ctrl+W` fecha a aba ativa. As abas
+não ficam guardadas ao fechar o app. Embaixo da coluna, o cartão **Uso local, sem conta**. Em janelas estreitas, a
+coluna mostra só os ícones.
+
+O **painel da direita** (Inserir, Dados… no Escritor; a ficha selecionada no Planejador) recolhe e volta com o botão
+**Painel** (no alto, à direita) ou com `Ctrl+.`. No Escritor ele reabre na mesma aba; no Planejador, o app lembra se você o deixou recolhido. No canto direito do alto, o botão da **lua** (ou do **sol**) troca o tema claro e escuro em qualquer tela. Embaixo,
+a **barra de status** mostra se o documento está salvo, a resposta da última ação (por exemplo, "Abrindo Escrita") e a
+versão do app. Na Início, ela também diz o que cada planeta abre quando você passa o mouse sobre ele.
+
+Acima da constelação, o título **Início** e o botão **Pasta dos dados** (abre `Documentos\COGITO` no Explorador). O
+quadro da constelação é o único lugar em estilo terminal e 8 bits; ao passar o mouse sobre um planeta, a barra de status
+diz o que ele abre ("Abrir Escrita · Livros / Textos") e, na Início, a tecla **T** também troca o tema. Em janelas baixas, a
+constelação vira uma lista que rola.
 
 ## Como usar no Windows
 
@@ -49,10 +113,12 @@ Documentos\COGITO
 │   └─ backups\          cópias automáticas com data e hora
 ├─ Planejador\           campanhas do Planejador (quadro, imagens e cópias automáticas)
 ├─ Biblioteca\           PDFs de consulta, independentes dos livros (NÃO entram na exportação)
-└─ Fontes\               fontes suas (ex.: Bree Serif Bold para os capítulos)
+├─ Fontes\               fontes suas (ex.: Bree Serif Bold para os capítulos)
+└─ .cogito\              arquivos do próprio app: suas preferências (configuracoes.json), favoritos e recentes
 ```
 
 Para copiar seus livros para outro computador ou fazer um backup externo, basta copiar a pasta `Documentos\COGITO`.
+As preferências (tema, sons, tamanho da interface, larguras dos painéis…) vão junto, na pasta `.cogito`.
 
 ### Salvamento e proteção contra perda
 
@@ -61,22 +127,23 @@ Para copiar seus livros para outro computador ou fazer um backup externo, basta 
 - Backups automáticos: ao abrir o livro e a cada 5 minutos de trabalho (ficam os 40 mais recentes). Restaure em ⚙ › Backups.
 - Se o arquivo principal estiver ilegível, o COGITO abre a cópia mais recente e avisa.
 - Se não for possível gravar na pasta do livro, uma cópia de recuperação é guardada em `%APPDATA%\COGITO\recuperacao`.
-- Livros, anexos e PDFs excluídos vão para a Lixeira do Windows.
+- Livros e campanhas excluídos vão para a Lixeira do COGITO (Arquivos → Lixeira), de onde dá para restaurar; anexos e
+  PDFs da biblioteca excluídos vão para a Lixeira do Windows.
 
 ## Visual e fontes
 
-**Edição de Natal**: luzinhas no alto da janela e gorro no logo. As luzes fazem o **pisca-pisca clássico** (sequência,
+**Edição de Natal**, em 8 bits: luzinhas de pixels penduradas no alto do quadro da constelação, na Início, e gorro em
+pixel art no Cogito do logo (as outras telas ficam só com o gorro). As luzes fazem o **pisca-pisca clássico** (sequência,
 alternado, todas piscam, ondas, acende devagar, cintilante, combinação e acesas, em ciclo). Em ⚙ Configurações →
 **Enfeites de Natal** escolha **Pisca-pisca** (o programa clássico), **Suave** (cintilar devagar) ou **Sempre acesas**, ou desligue os enfeites.
 
-Paleta cinza (escuro: `#0A0A0A` `#171717` `#262626` `#373737` … `#FAFAFA`; claro: o inverso) com um único destaque
-**verde-limão fluorescente** `#B8FF2C` nos botões principais, itens ativos e links. A tela inicial tem uma **barra
-lateral** com as três áreas (Escritor, Planejador de Campanhas, Bestiário), Configurações e a pasta dos dados; o logo
-**brilha em verde** ao passar o mouse.
+Visual **limpo e moderno**: fonte Inter, cantos arredondados e sombras suaves; tema escuro quase preto com cartões
+grafite, tema claro em branco e cinza bem claro, e um único destaque, o **verde-oliva** (`#A3AE5E` no escuro, `#5F6B28` no claro), nos botões principais, itens ativos e
+links. O vermelho só aparece em perigo e erro (excluir, falhas). As cores que você escolhe para campanhas, fichas,
+cartas e livros não mudam, e os seletores de cor oferecem as mesmas cores de sempre. O Planejador fica sempre escuro.
+O estilo terminal e os 8 bits ficam só no quadro da constelação, na Início.
 
-**Interface**: Inter (embutida). **Fichas e cartas de personagem**: IBM Plex Mono (embutida).
-
-**Interface**: Inter (embutida).
+**Interface**: Inter (embutida). **Quadro da constelação, fichas e cartas**: IBM Plex Mono (embutida).
 
 **Páginas do livro** (o que vai para o PDF):
 
@@ -132,7 +199,7 @@ Atalhos: `Ctrl+S` grava na hora · `Ctrl+M` liga a ferramenta Mover · `Ctrl+Hom
 
 ## Planejador de campanhas
 
-Na tela inicial, área **Planejador de Campanhas**, em forma de painel: números do total (campanhas, fichas,
+Pelo planeta **RPG** da Início (ou **RPG** no balão do alto), a lista de campanhas, em forma de painel: números do total (campanhas, fichas,
 personagens e inimigos), as campanhas abertas por último, pílulas para ordenar (Recentes, Nome, Mais fichas) e a
 busca. Embaixo, a **lista** das campanhas e o **detalhe** da escolhida: nome, ícone, **foto** de capa, descrição, quantas
 fichas de cada tipo, os rostos dos personagens e os botões Editar capa (nome, descrição, ícone, cor e foto), Abrir
@@ -169,20 +236,17 @@ pasta, Excluir (vai para a lixeira) e **Abrir quadro** (ou dois cliques na campa
 - **Desfazer e refazer** (Ctrl+Z / Ctrl+Y), **Delete** apaga, **Ctrl+D** duplica, **Ctrl+A** seleciona tudo.
 - **Painel da direita**: edita a ficha selecionada (tipo, nome, subtítulo, cor, ícone, imagem, etiquetas, texto e,
   nos personagens e inimigos, a ficha de jogo — Vida, Resiliência, Defesa, Alma, atributos, **capacidades**, ataques e cartas); sem seleção, mostra a campanha e os atalhos.
-- **Enfrentar no Bestiário**: no painel de um inimigo (ou "Caçar com esta ficha" num personagem) leva direto para o
-  Bestiário com essa ficha escolhida.
 - **Salvamento automático** a cada alteração, com cópia da versão anterior e cópias periódicas na pasta `backups`.
 
 **Cartas no quadro**: tons cinza sóbrios, com um filete de cor discreto por tipo e ícones em todos os números, atributos
 e capacidades. O **chefe** vira uma carta larga, do tamanho de duas cartas lado a lado, com a arte maior à esquerda.
 
-**Cartas de personagem no Bestiário** (bordas grossas, sombra dura e blocos de cor chapada, em pares de cor: um tom escuro no corpo e
+**Cartas de personagem** (bordas grossas, sombra dura e blocos de cor chapada, em pares de cor: um tom escuro no corpo e
 um vivo no destaque): jogadores azul-marinho e amarelo-ouro, NPCs verde-floresta e sálvia, criaturas meia-noite e pink,
 chefes bordô e bege. As cartas de equipamento, habilidade e poder oculto usam a mesma paleta de 10 pares (escolha o par
 no editor da carta). A arte é o retrato (sem retrato, o ícone).
 **Dois cliques na carta** (ou "Abrir ficha" no painel) abrem a **ficha completa**: retrato, Vida, Resiliência, Defesa e
-Alma (nas criaturas, o Dano), a história, os atributos, as ações e a lista de cartas, nos cinzas do sistema, com os botões para levar ao
-Bestiário ou editar.
+Alma (nas criaturas, o Dano), a história, os atributos, as ações e a lista de cartas, nos cinzas do sistema, com o botão para editar.
 - Canto superior esquerdo: **Vida** (gota) e **Resiliência** (escudo); direito: **Defesa** (alvo) e **Alma** (espírito).
 - Nome no centro, **atributos** abaixo (3 letras e o valor, até 6) e o **instrumento** no rodapé: a arma equipada com
   rolagem, com o dano e as ações para recarregar.
@@ -190,8 +254,8 @@ Bestiário ou editar.
 
 ## Sistema de regras (qualquer RPG)
 
-Cada campanha do Planejador tem o seu **sistema de regras**. Ele define o que existe nas fichas e como o Bestiário
-resolve os ataques, para você testar o seu sistema próprio ou jogar com D&D, Call of Cthulhu, Ordem Paranormal,
+Cada campanha do Planejador tem o seu **sistema de regras**. Ele define o que existe nas fichas e como os ataques
+são rolados, para você testar o seu sistema próprio ou jogar com D&D, Call of Cthulhu, Ordem Paranormal,
 Daggerheart, Pathfinder ou qualquer outro.
 
 **Escolher**: ao criar a campanha, em **Sistema de regras**. Depois, em **Editar sistema** (painel da campanha, sem
@@ -208,72 +272,27 @@ nada selecionado, ou no topo da ficha de jogo de um personagem ou criatura).
 | Em branco | Só Vida e Defesa e uma lista de Atributos vazia |
 
 **O editor tem quatro abas**:
-- **Campos**: cada número, barra ou texto da ficha, com ícone, nome, sigla, tipo, **função no Bestiário**, quem tem
+- **Campos**: cada número, barra ou texto da ficha, com ícone, nome, sigla, tipo, **função**, quem tem
   (personagem, NPC, criatura), se aparece na carta e o valor inicial (e um valor próprio para criaturas). As setas
   mudam a ordem; o X remove. Os botões embaixo criam um número, uma barra ou um texto.
 - **Listas**: grupos de nome e valor (Atributos, Perícias…), com ícone, quem tem, se aparecem na carta e os itens de
   partida das fichas novas (cada item com ícone).
 - **Nomes**: como se chamam personagem, NPC, criatura e chefe; ataques, habilidades, acerto, dano e as habilidades de
   origem; e os três tipos de carta (ex.: Item, Poder e Ritual, ou Equipamento, Característica e Magia).
-- **Combate**: como o ataque acerta (rolagem contra a defesa, porcentagem com 1d100 ou automático), o crítico, se a
-  armadura desconta do dano e a rolagem de acerto das ações novas. Embaixo, o resumo do que o Bestiário está usando.
+- **Rolagens**: como o ataque acerta (rolagem contra a defesa, porcentagem com 1d100 ou automático) e a rolagem de
+  acerto das ações novas.
 
-**Funções dos campos**: *Vida* (quando chega a zero, a ficha cai), *Defesa* (o número que o acerto precisa alcançar),
-*Recurso* (o que as cartas gastam: uma carta com custo “2 PE” gasta 2 do recurso de sigla PE), *Armadura* (desconta
-do dano), *Ações por turno* e *Movimento*. Campos sem função aparecem na ficha e na carta sem efeito no combate.
+**Funções dos campos**: *Vida* (a barra em destaque na carta), *Defesa* (o número que o acerto precisa alcançar),
+*Recurso* (o que as cartas gastam: uma carta com custo “2 PE” gasta 2 do recurso de sigla PE), *Armadura*, *Ações por
+turno* e *Movimento*. Campos sem função aparecem na ficha e na carta.
 
 **Na ficha**: o painel mostra os textos (identidade), os números e as listas do sistema. Cada item de lista tem
 ícone, nome e valor próprios, e dá para somar ou tirar itens só naquela ficha. Valores aceitam texto (“16 (+3)”,
-“9 m”, “5%”); o Bestiário usa o primeiro número.
+“9 m”, “5%”).
 
 **Trocar de sistema não apaga nada**: os valores ficam guardados pelo nome interno de cada campo; campos novos
 recebem o valor inicial; listas com o mesmo nome levam os valores dos itens iguais, e itens antigos preenchidos
 continuam no fim da lista. **Copiar de outra campanha** traz o sistema inteiro de outra campanha.
-
-## Bestiário
-
-Na tela inicial, área **Bestiário**. Escolha a campanha do Planejador, o **caçador** (um personagem ou NPC) e até **4 criaturas**
-(inimigos, inclusive repetidos) e comece. Tudo acontece só neste computador: as fichas da campanha não mudam.
-
-- **Tela de jogo**: ao fundo, a **mesa de um investigador** vista de cima — tábuas de madeira com moldura, abajur verde,
-  cinzeiro com fumaça, copo, caneca, telefone de disco, arquivo de fichas, fotos presas com clipe, caderno com caneta,
-  pasta de caso e um papel com sigilo — e no meio um **círculo de runas** que brilha (laranja na sua vez, vermelho e mais
-  rápido na vez das criaturas). As criaturas ficam sobre a mesa, como cartas, com a barra de vida; a que está na mira
-  ganha contorno turquesa. Uma faixa repete o último acontecimento. Números de dano e cura saltam de quem foi atingido.
-- **HUD do jogador**:
-  - **No alto, à esquerda**: Sair, a rodada, de quem é a vez, Recuar e **Fundo** (escolhe o fundo da mesa: mesa do
-    investigador, mesa de ritual, preto, cinza escuro, branco ou uma imagem sua, com o círculo de runas opcional e a
-    opção de escurecer a imagem; a escolha fica salva e também aparece na preparação do confronto).
-  - **Painel da esquerda**: **Habilidades de Origem** (cartas de habilidade marcadas como "Habilidade de origem"),
-    **Habilidades** (habilidades e poderes ocultos), **Itens**, **Atributos** e **Capacidades** (os ataques da ficha e as
-    capacidades com valor), cada seção com seu ícone. O que pode ser usado mostra a tecla (1 a 9), fica clicável e mostra
-    a recarga; passe o mouse para ver a carta inteira.
-  - **No alto, no meio**: o **inimigo na mira**, com retrato, **PV** e **PA** (ou Defesa e Resiliência, se ele não tiver Alma).
-  - **No alto, à direita**: o nome do caçador com o subtítulo, a **Defesa** e as **Ações** do turno.
-  - **Embaixo**: os **atalhos numerados** (uma caixa por ação, com recarga, usos e custo); **O que você faz?** com o
-    **Histórico de Ações** logo abaixo (suas falas em verde, as criaturas em rosa, o sistema no meio, separados por
-    rodada); e, à direita, as barras de **PV** e **PA** e o cartão do **Instrumento** — a arma em mãos, com dano,
-    recarga, alcance (um número chamado "Alcance" na carta, ou um bônus como "20 m") e melhorias. Clique na arma para usá-la.
-- **O que você faz?**: escreva a ação com suas palavras, por exemplo
-  “atiro no segundo cultista”, “tomo o remédio”, “me protejo com o colete” ou “sussurro as palavras contra o chefe”.
-  O Bestiário escolhe, entre os ataques, armas, itens e habilidades da ficha, o que combina com o texto e o alvo
-  (pelo nome, “o segundo…”, “o chefe”, “o mais ferido”), mostra o que entendeu antes de agir e sugere outras opções.
-  “Ataco o verme” usa a melhor opção de dano disponível; o que está em recarga ou acabou é explicado; “fujo” recua.
-  Enter age. A frase vai para o registro. É uma leitura por palavras-chave, sem internet, para ser aprimorada depois.
-- **Teclas 1 a 9**: usam, pela ordem, os ataques da ficha e as cartas com efeito no Bestiário (o número aparece no painel).
-- **Cartas no Bestiário**: no editor de cartas, o campo **No Bestiário** escolhe **Dano**, **Cura**, **Defesa** ou Nenhum.
-  A rolagem da carta é o valor (o acerto das cartas de dano usa o primeiro ataque da ficha). A **recarga** vem do texto
-  ("3 turnos"; "1 cena" = uma vez por confronto), o **custo** em barra também ("2 Alma" gasta 2 de Alma), e os consumíveis
-  acabam. Cartas passivas não viram ação. Cartas antigas com rolagem já vêm como Dano.
-- **Turnos**: iniciativa com 1d20; você age, depois cada criatura. 20 natural acerta e dobra o dano; 1 natural erra.
-- **IA das criaturas (Agressiva)**: cada criatura calcula, para cada golpe, a chance de acerto contra a sua Defesa e o dano
-  médio, e escolhe o que tira mais vida **neste turno** (dano que passaria da vida restante não conta), dando um peso
-  extra à chance de derrubar você agora. Com você inteiro, ela vai no maior dano esperado; com você quase caindo, no
-  golpe mais certeiro. Outros comportamentos por criatura ficam para depois (o campo já existe nas fichas).
-- **Histórico de Ações** (embaixo, no centro, logo abaixo de "O que você faz?"): narra cada decisão das criaturas ("vai de Mordida: 65% de acerto, ≈ 7,5 de dano
-  esperado") e cada resultado, com as rolagens.
-- **Fim**: vitória, derrota ou recuo, com rodadas, dano causado e sofrido, cura e críticos; **Enfrentar de novo** repete
-  o mesmo confronto.
 
 ## Desenvolvimento
 
@@ -297,6 +316,4 @@ Tecnologia: Electron + React + TypeScript (Vite). Editor TipTap/ProseMirror, lei
 - `electron/planner.cjs` — campanhas do Planejador no disco (gravação atômica, cópias, imagens).
 - `src/planner/` — lista de campanhas, quadro infinito, painel e modelo (`model.ts`, testado em `tests/planner.test.ts`).
 - `src/game/` — cartas, cartas de personagem, ícones do sistema e tipos.
-- `src/hunt/` — Bestiário: motor em turnos e IA (`engine.ts`), intérprete das ações escritas (`interpret.ts`) a tela de jogo e a mesa de fundo (`Desk.tsx`)
-  (testados em `tests/hunt.test.ts` e `tests/interpret.test.ts`).
 - `src/styles/page.css` — aparência das páginas (a mesma no editor e no PDF).

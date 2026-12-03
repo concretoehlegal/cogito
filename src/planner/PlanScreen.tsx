@@ -1,9 +1,9 @@
 /* Tela de uma campanha do Planejador: barra de cima, ferramentas à esquerda, quadro no meio e painel à direita. */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ImagePlus, Link2, Maximize, Minus, MousePointer2, Plus, Redo2, Search, SquarePen, Type, Undo2 } from 'lucide-react';
+import { ImagePlus, Link2, Maximize, Minus, MousePointer2, Plus, Redo2, Search, SquarePen, Type, Undo2 } from 'lucide-react';
 import { api, errorText } from '../api';
-import { TitleStrip } from '../components/Logo';
-import { toast, useApp } from '../store';
+import { setPrefs, toast, useApp } from '../store';
+import { PanelToggle, usePanelShortcut } from '../core/PanelToggle';
 import { ResizeHandle } from '../components/ResizeHandle';
 import { GameIcon } from '../game/icons';
 import type { NodeType } from '../game/types';
@@ -13,15 +13,9 @@ import { Ficha } from './Ficha';
 import { SystemEditorHost } from './SystemEditor';
 import { ORDER, TYPES, freeSpot, isChar, matches, newNode, uid } from './model';
 import { DEFAULT_SYSTEM, kindLabel } from '../game/system';
-import { closePlan, edit, redo, select, undo, usePlan } from './state';
+import { edit, redo, select, undo, usePlan } from './state';
+import { getSetting, setSetting } from '../core/settings';
 import './planner.css';
-
-function SaveBadge() {
-  const save = usePlan((s) => s.save);
-  const at = usePlan((s) => s.savedAt);
-  const text = save === 'saving' ? 'Salvando…' : save === 'pending' ? 'Alterações pendentes' : save === 'error' ? 'Erro ao salvar' : `Salvo · ${new Date(at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
-  return <span className={`plan-save ${save}`}>{text}</span>;
-}
 
 export function PlanScreen() {
   const plan = usePlan((s) => s.plan);
@@ -29,13 +23,16 @@ export function PlanScreen() {
   const canRedo = usePlan((s) => s.future.length > 0);
   const [search, setSearch] = useState('');
   const [hit, setHit] = useState(0);
-  const [textLinks, setTextLinks] = useState(() => localStorage.getItem('cogito.planTextLinks') !== '0');
+  const [textLinks, setTextLinks] = useState(() => getSetting<boolean>('planTextLinks', true) !== false);
   const searchRef = useRef<HTMLInputElement>(null);
   const [zoomPct, setZoomPct] = useState(100);
   const [sheetId, setSheetId] = useState<string | null>(null);
   const [tool, setTool] = useState<Tool>('mover');
   const leftW = useApp((st) => st.prefs.planLeftWidth);
   const rightW = useApp((st) => st.prefs.planRightWidth);
+  const rightOpen = useApp((st) => st.prefs.planRightOpen);
+  const toggleRight = () => setPrefs({ planRightOpen: !useApp.getState().prefs.planRightOpen });
+  usePanelShortcut(toggleRight);
   useEffect(() => {
     const open = (e: Event) => setSheetId(String((e as CustomEvent).detail ?? ''));
     window.addEventListener('plan:open-sheet', open);
@@ -109,11 +106,8 @@ export function PlanScreen() {
   if (!plan) return null;
   return (
     <div className="editor-screen plan-screen">
-      <TitleStrip book={`Planejador · ${plan.name}`} />
       <header className="plan-top">
-        <button className="btn small" onClick={() => { void closePlan(); }}><ArrowLeft size={14} /> Campanhas</button>
         <span className="plan-title" style={{ color: plan.color }}><GameIcon id={plan.icon} size={18} /> {plan.name}</span>
-        <SaveBadge />
         <span className="grow" />
         <div className="plan-search">
           <Search size={14} />
@@ -123,8 +117,9 @@ export function PlanScreen() {
         </div>
         <button className="icon-btn" title="Desfazer (Ctrl+Z)" disabled={!canUndo} onClick={undo}><Undo2 size={16} /></button>
         <button className="icon-btn" title="Refazer (Ctrl+Y)" disabled={!canRedo} onClick={redo}><Redo2 size={16} /></button>
+        <PanelToggle open={rightOpen} onToggle={toggleRight} />
       </header>
-      <div className="plan-body" style={{ gridTemplateColumns: `${leftW}px 6px minmax(0, 1fr) 6px ${rightW}px` }}>
+      <div className="plan-body" style={{ gridTemplateColumns: rightOpen ? `${leftW}px 6px minmax(0, 1fr) 6px ${rightW}px` : `${leftW}px 6px minmax(0, 1fr) 8px` }}>
         <nav className={`plan-tools${leftW > 150 ? ' wide' : ''}`} aria-label="Criar no quadro">
           <div className="plan-toolset" role="radiogroup" aria-label="Ferramentas">
             <button className={`plan-tool${tool === 'mover' ? ' on' : ''}`} title="Mover (V) — arraste para mover; segure Shift para alinhar com as guias; setas empurram" onClick={() => setTool('mover')}><MousePointer2 size={19} /><span>Mover</span></button>
@@ -139,7 +134,7 @@ export function PlanScreen() {
           ))}
           <button className="plan-tool" title="Imagens do computador" onClick={() => { void addImages(); }}><ImagePlus size={19} /><span>Imagem</span></button>
           <span className="grow" />
-          <button className={`plan-tool small${textLinks ? ' on' : ''}`} title="Mostrar as ligações feitas com [[Nome]] no texto" onClick={() => { setTextLinks(!textLinks); localStorage.setItem('cogito.planTextLinks', textLinks ? '0' : '1'); }}><Link2 size={16} /><span>[[ ]]</span></button>
+          <button className={`plan-tool small${textLinks ? ' on' : ''}`} title="Mostrar as ligações feitas com [[Nome]] no texto" onClick={() => { setTextLinks(!textLinks); setSetting('planTextLinks', !textLinks); }}><Link2 size={16} /><span>[[ ]]</span></button>
           <button className="plan-tool small" title="Afastar" onClick={() => canvas.zoomBy(1 / 1.25)}><Minus size={16} /></button>
           <span className="plan-zoom">{zoomPct}%</span>
           <button className="plan-tool small" title="Aproximar" onClick={() => canvas.zoomBy(1.25)}><Plus size={16} /></button>
@@ -147,8 +142,8 @@ export function PlanScreen() {
         </nav>
         <ResizeHandle side="left" panel="planLeft" />
         <main className="plan-main"><Canvas plan={plan} search={search} textLinks={textLinks} tool={tool} onToolDone={() => setTool('mover')} /></main>
-        <ResizeHandle side="right" panel="planRight" />
-        <aside className="plan-panel"><NodePanel /></aside>
+        {rightOpen && <ResizeHandle side="right" panel="planRight" />}
+        {rightOpen ? <aside className="plan-panel"><NodePanel /></aside> : <span />}
       </div>
       <SystemEditorHost />
       {sheetId && (() => { const n = plan.nodes.find((m) => m.id === sheetId); return n ? <Ficha n={n} planId={plan.id} sys={plan.system ?? DEFAULT_SYSTEM()} onClose={() => setSheetId(null)} onEdit={() => { setSheetId(null); select([n.id]); }} /> : null; })()}

@@ -3,6 +3,84 @@
 Todas as mudanças de cada versão. A mais nova fica no topo.
 Para baixar, use a página de [Releases](../../releases).
 
+## [1.0.0] — 2026-12-03 · Foundation (projeto Genesis)
+
+Primeira etapa da transformação do COGITO numa ferramenta geral, com quatro pilares: **Escrita**, **Quadro e
+Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app de RPG.
+
+### Removido
+- **Bestiário**: o combate em turnos saiu do app, junto com os botões "Enfrentar no Bestiário" e "Caçar com esta
+  ficha", o campo "No Bestiário" das cartas e as opções de crítico e armadura do editor do sistema (a aba Combate
+  virou **Rolagens**). Nada se perde: a pasta `Bestiario` continua em `Documentos\COGITO` e as fichas guardam todos os
+  valores. O Planejador de campanhas continua e vai virar uma extensão à parte.
+
+### Novo
+- **Tela Início em constelação**: o app sempre abre nela. O **Cogito**, o mascote — um olho em pixel art com
+  bracinhos e perninhas, em verde-oliva —, fica no centro e segue o mouse com o olhar, pisca, aponta, sorri e pula ao
+  abrir uma área, faz cara de dúvida e dorme se ninguém mexe. Cada área é um planeta: **Escrita** abre os livros,
+  **RPG** as campanhas; **Quadro e Memórias**, **Finanças** e **Editor de imagens** aparecem apagados, com a versão em
+  que chegam. Passar o mouse sobre um planeta mostra na barra de status o que ele abre, e a tecla **T** troca o tema.
+  O Cogito também é o novo logo, no alto de todas as telas.
+
+- **Nova moldura em todas as telas**: as áreas (Início, Escrita, RPG, Arquivos, Configurações e as que ainda vão
+  chegar) num **balão centralizado no alto**; à esquerda, as **abas** dos livros e campanhas abertos, vários ao mesmo
+  tempo; trocar de aba grava o documento atual; `×` fecha (grava antes); `Ctrl+Tab`, `Ctrl+Shift+Tab` e `Ctrl+W`; o
+  painel da direita recolhe com o botão **Painel**
+  ou `Ctrl+.`, no Escritor e no Planejador; o tema troca de qualquer lugar; a barra de status mostra se está salvo. Saem o botão do logo no
+  Escritor e o "← Campanhas" do Planejador, que as abas substituem.
+
+- **RPG como extensão**: liga e desliga em Configurações → Extensões. Quem já tem campanhas continua com ele ligado;
+  instalações novas começam sem ele. Desligado, somem o planeta, a navegação, as abas de campanha e, no Escritor, os
+  blocos de RPG, a tabela de rolagem e os dados — sem apagar nada.
+
+- **Recentes e Favoritos**: em "/ Arquivos", livros e campanhas juntos; a estrela marca favoritos nos cartões de
+  livro e nas linhas de campanha. Ficam guardados na própria pasta do COGITO (`.cogito`), sem mexer nos seus arquivos.
+
+- **Lixeira do COGITO**: excluir um livro ou campanha agora vai para Arquivos → Lixeira, de onde dá para restaurar;
+  esvaziar manda para a lixeira do Windows. **Duplicar** livros e campanhas (com imagens e anexos).
+
+- **Conta e plano nas Configurações**: mostram o que é real hoje — uso local, sem conta, plano Free sem limite de
+  livros, campanhas ou arquivos. Login e nuvem chegam na 1.4.
+- **Preferências na sua pasta**: tema, sons, tamanho da interface, larguras dos painéis e outras escolhas ficam agora
+  em `Documentos\COGITO\.cogito\configuracoes.json` e vão junto quando você copia a pasta. Na primeira abertura, o
+  COGITO traz as preferências que você já tinha.
+- **Cópia de segurança antes da 1.0**: na primeira abertura, o COGITO copia a pasta `Documentos\COGITO` inteira para
+  `COGITO-copia-antes-da-1.0-<data>`, confere e avisa onde ficou. Nada é movido.
+
+### Visual
+- **Visual novo em todo o app**: limpo e moderno, com a fonte **Inter**, cantos arredondados e sombras
+  suaves; tema escuro quase preto com cartões grafite, **tema claro em branco e cinza bem claro** (sai o creme) e o
+  **verde-oliva** como único destaque. O estilo terminal e os 8 bits ficam só no quadro da constelação, na Início.
+  O verde-limão saiu do Planejador. O vermelho continua só para perigo e erro. As cores que você escolhe para campanhas, fichas, cartas e
+  livros não mudam, nem a aparência das páginas dos livros (e dos PDFs).
+- O **Cogito** é o novo logo, também no Escritor e no ícone do aplicativo (janela, barra de tarefas e instalador).
+- **Natal em 8 bits**: luzinhas de pixels, com brilho em degrau, só dentro do quadro da constelação, e um gorro em
+  pixel art no Cogito do logo.
+- **Página do repositório** nova, no visual da 1.0, com capturas novas.
+- **Início mais limpa**: título da área, a constelação (o único lugar em estilo terminal e 8 bits) e o botão **Pasta
+  dos dados**; a navegação lateral saiu (o balão do alto faz esse papel). **Arquivos** tem Recentes, Favoritos e
+  Lixeira num seletor em balão.
+- **Sem rótulos de terminal fora da constelação**: o painel da direita recolhe com o botão **Painel**; a barra de
+  status responde em frases comuns ("Abrindo Escrita", "Finanças chega na versão 1.2") e as dicas da Início somem ao
+  sair dela; campos, seletores e controles do RPG, dos dados e das Configurações com cantos arredondados.
+- **Design System**: cores, raios, tipografia e espaçamento vêm de um conjunto único de tokens, nos temas claro e escuro.
+- Botões com fundo liso; barra lateral do início sem degradês.
+- **Enfeites de Natal** com três modos: **na época** (de 15 de novembro a 6 de janeiro, o padrão), **sempre** ou
+  **desligados**. Quem tinha desligado continua com eles desligados.
+
+### Corrigido
+- No Escritor, com o zoom **Ajustado**, as páginas podiam ficar tremendo quando a barra de rolagem aparecia e sumia.
+
+### Desenvolvimento
+- Documentação permanente do projeto: visão do produto, arquitetura, roadmap, decisões, modelo de dados, migração,
+  design system, módulos, segurança, monetização e backlog (`CLAUDE.md` e `docs/`).
+- Testes de interface (Playwright controlando o Electron) agora no repositório: 12 roteiros cobrindo início, Escritor,
+  Planejador, sistema de regras e enfeites (`npm run test:e2e`), e um job próprio no CI.
+- Linter (oxlint) sem nenhum aviso, também no CI; código sem uso removido.
+- O código do RPG (Planejador, sistema de regras, cartas) e o do Escritor (editor, exportação PDF e DOCX) viraram
+  pacotes à parte, carregados só ao abrir uma campanha ou um livro: o app abre com 266 kB de JavaScript em vez de 1,55 MB.
+- O teste de interface de fechar o app ficou estável: espera o campo do nome ganhar o foco antes de digitar.
+
 ## [0.17.0] — 2026-11-18 · Qualquer sistema
 
 ### Sistema de regras por campanha
