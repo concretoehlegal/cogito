@@ -15,6 +15,8 @@ import './shell.css';
 
 export interface ShellTab {
   id: string;
+  /** Tipo da aba ("inicio", "livro", "campanha"…), para estilo e testes. */
+  kind: string;
   /** Tecla entre colchetes antes do nome (ex.: "~" para a Início, "#" para um livro). */
   key: string;
   label: string;
@@ -40,7 +42,7 @@ export function Shell({ tabs, info, children }: { tabs: ShellTab[]; info?: React
         <span className="shell-name">COGITO</span>
         <nav className="shell-tabs" role="tablist" aria-label="Abas">
           {tabs.map((t) => (
-            <div key={t.id} className={`shell-tab${t.active ? ' on' : ''}`} data-tab={t.id}>
+            <div key={t.id} className={`shell-tab${t.active ? ' on' : ''}`} data-tab={t.id} data-kind={t.kind}>
               <button type="button" role="tab" aria-selected={t.active} className="shell-tab-name" title={t.label} onClick={t.onSelect}>
                 [{t.key}] {t.label}
               </button>

@@ -4,20 +4,15 @@ import { api } from './api';
 import { EditorScreen } from './components/EditorScreen';
 import { Home } from './components/Home';
 import { PlanScreen, SaveBadge } from './planner/PlanScreen';
-import { closePlan, flushPlan, usePlan } from './planner/state';
+import { flushPlan, usePlan } from './planner/state';
+import { activate, closeTab, cycle, goHome, syncBooks, trackOpen, useDocTabs } from './docTabs';
 import { Shell, type ShellTab } from './core/Shell';
 import { StatusSave } from './components/SaveIndicator';
 import './game/game.css';
 import { DialogHost, confirmDialog } from './components/ui';
 import { loadUserFonts } from './lib/fonts';
 import { playClick } from './lib/sound';
-import { closeBook, dismissToast, saveNow, setHomeTab, useApp } from './store';
-
-/** Fecha o livro gravando antes; se não der para gravar, pergunta. */
-async function leaveBook() {
-  if (await closeBook()) return;
-  if (await confirmDialog({ title: 'O livro não pôde ser salvo', message: 'Há alterações que não foram gravadas. Sair mesmo assim pode perder as últimas mudanças.', confirmText: 'Sair sem salvar', danger: true })) await closeBook(true);
-}
+import { dismissToast, saveNow, useApp } from './store';
 
 function Toasts() {
   const toasts = useApp((s) => s.toasts);
@@ -83,13 +78,38 @@ export function App() {
     return () => window.removeEventListener('blur', onBlur);
   }, []);
 
-  // Abas da shell: a Início e o documento aberto (livro ou campanha). Ir à Início fecha o documento, gravando antes.
-  const bookTitle = useApp((s) => s.book?.title);
-  const planName = usePlan((s) => s.plan?.name);
-  const goHome = () => { if (screen === 'editor') void leaveBook(); else if (screen === 'plano') void closePlan(); else setHomeTab('inicio'); };
-  const tabs: ShellTab[] = [{ id: 'inicio', key: '~', label: 'Início', active: screen === 'home', onSelect: goHome }];
-  if (screen === 'editor' && bookTitle) tabs.push({ id: 'livro', key: '#', label: bookTitle, active: true, onSelect: () => {}, onClose: () => { void leaveBook(); } });
-  if (screen === 'plano' && planName) tabs.push({ id: 'campanha', key: '&', label: planName, active: true, onSelect: () => {}, onClose: () => { void closePlan(); } });
+  // Abas da shell (ADR-018): a Início e os documentos abertos. Só o da aba ativa fica carregado (src/docTabs.ts).
+  const bookId = useApp((s) => s.book?.id); const bookTitle = useApp((s) => s.book?.title);
+  const planId = usePlan((s) => s.plan?.id); const planName = usePlan((s) => s.plan?.name);
+  const books = useApp((s) => s.books); const booksLoaded = useApp((s) => s.booksLoaded);
+  const docTabs = useDocTabs((s) => s.tabs);
+  useEffect(() => { if (screen === 'editor' && bookId && bookTitle !== undefined) trackOpen({ kind: 'livro', id: bookId, title: bookTitle }); }, [screen, bookId, bookTitle]);
+  useEffect(() => { if (screen === 'plano' && planId && planName !== undefined) trackOpen({ kind: 'campanha', id: planId, title: planName }); }, [screen, planId, planName]);
+  useEffect(() => { if (booksLoaded) syncBooks(books); }, [books, booksLoaded]);
+  // Ctrl+Tab / Ctrl+Shift+Tab trocam de aba; Ctrl+W fecha a aba do documento ativo.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      if (e.key === 'Tab') { e.preventDefault(); void cycle(e.shiftKey ? -1 : 1); return; }
+      if (e.key.toLowerCase() === 'w' && !e.shiftKey) {
+        const s = useApp.getState(); const p = usePlan.getState().plan;
+        const doc = s.screen === 'editor' && s.book ? { kind: 'livro' as const, id: s.book.id } : s.screen === 'plano' && p ? { kind: 'campanha' as const, id: p.id } : null;
+        if (doc) { e.preventDefault(); void closeTab(doc); }
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, []);
+  const activeKind = screen === 'editor' ? 'livro' : screen === 'plano' ? 'campanha' : null;
+  const activeId = screen === 'editor' ? bookId : screen === 'plano' ? planId : null;
+  const tabs: ShellTab[] = [
+    { id: 'inicio', kind: 'inicio', key: '~', label: 'Início', active: screen === 'home', onSelect: () => { void goHome(); } },
+    ...docTabs.map((t): ShellTab => ({
+      id: `${t.kind}:${t.id}`, kind: t.kind, key: t.kind === 'livro' ? '#' : '&', label: t.title,
+      active: t.kind === activeKind && t.id === activeId,
+      onSelect: () => { void activate(t); }, onClose: () => { void closeTab(t); },
+    })),
+  ];
   const info = screen === 'editor' ? <StatusSave /> : screen === 'plano' ? <SaveBadge /> : undefined;
 
   return (
