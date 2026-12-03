@@ -8,7 +8,7 @@ import { flushPlan, usePlan } from './planner/state';
 import { activate, closeTab, cycle, goArea, goHome, syncBooks, trackOpen, useDocTabs } from './docTabs';
 import { Shell, type RailItem, type ShellTab } from './core/Shell';
 import { say } from './core/status';
-import { PILLARS } from './lib/constellation';
+import { visibleModules } from './core/modules';
 import { Settings } from './components/Settings';
 import { StatusSave } from './components/SaveIndicator';
 import './game/game.css';
@@ -120,10 +120,10 @@ export function App() {
   const area: Partial<Record<string, 'livros' | 'planejador'>> = { escrita: 'livros', rpg: 'planejador' };
   const rail: RailItem[] | undefined = screen === 'home' ? undefined : [
     { section: 'Navegação', key: '~', label: 'Início', onClick: () => { void goHome(); } },
-    ...PILLARS.map((p): RailItem => ({
-      section: p.ext ? 'Extensões' : 'Navegação', key: p.key, label: p.name, off: p.version,
+    ...visibleModules({ rpg: true }).map((p): RailItem => ({
+      section: p.kind === 'extensao' ? 'Extensões' : 'Navegação', key: p.key, label: p.name, off: p.plannedFor,
       active: (p.id === 'escrita' && screen === 'editor') || (p.id === 'rpg' && screen === 'plano'),
-      onClick: () => { const to = area[p.id]; if (to) void goArea(to); else say(`> ${p.name.toLowerCase()}: em breve, na versão ${p.version}`); },
+      onClick: () => { const to = area[p.id]; if (to) void goArea(to); else say(`> ${p.name.toLowerCase()}: em breve, na versão ${p.plannedFor}`); },
     })),
     { section: 'Sistema', key: '=', label: 'Configurações', onClick: () => setSettings(true) },
     { section: 'Sistema', key: '/', label: 'Pasta dos dados', onClick: () => { void api.openDataFolder(); } },

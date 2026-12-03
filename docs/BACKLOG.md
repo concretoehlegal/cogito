@@ -26,7 +26,8 @@ passando) → **concluído** (testado, documentado e entregue). Atualize a cada 
 | Shell 2: várias abas de documento (trocar grava e reabre; Ctrl+Tab, Ctrl+W) | testado | 1.0-c (ADR-018); `src/docTabs.ts`; ir à Início deixa a aba aberta e mostra a lista daquele tipo; aba de livro apagado some; abas não são lembradas ao reabrir o app; roteiro `shell` |
 | Shell 3: barra lateral em trilho fino nas telas de documento | testado | 1.0-c (ADR-018); `ShellRail` em `src/core/Shell.tsx` (itens montados pelo `App`); 44 px com as teclas, `[»]` expande por cima com os nomes, `Esc` recolhe; áreas futuras só avisam; não aparece na Início; roteiro `shell` |
 | Shell 4: painel direito recolhível igual no Escritor e no Planejador; revisão pelo teclado nos dois temas | testado | 1.0-c (ADR-018); `src/core/PanelToggle.tsx`: `[»]`/`[«]` e `Ctrl+.` nos dois; o Escritor reabre na última aba do painel, o Planejador lembra se ficou recolhido; roteiro `teclado-temas` (Tab alcança abas, tema, navegação e planetas com foco visível; tema claro) |
-| Registro de módulos e extensões, carregamento sob demanda | planejado | 1.0-d (ADR-016) |
+| Registro de módulos e extensões (manifestos) | testado | 1.0-d (ADR-016); `src/core/modules.ts` (id, nomes, tecla, pilar ou extensão, versão em que chega, o que oferece, permissões); Início, navegação e trilho leem dele; constelação com 4 ou 5 planetas; 4 testes novos (`tests/modules.test.ts`, `tests/constellation.test.ts`) |
+| Carregamento do RPG sob demanda (pacote separado) | planejado | 1.0-d (ADR-016) |
 | RPG como extensão, liga/desliga nas Configurações | planejado | 1.0-d (ADR-016); ligada para quem já tem campanhas |
 | Registro de objetos (`.cogito/indice.json`) e serviço de arquivos | planejado | 1.0-e |
 | Recentes, favoritos, renomear, duplicar, lixeira e restauração universais | planejado | 1.0-e |

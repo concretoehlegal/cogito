@@ -1,12 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CARD_H_GUESS, PILLARS, PLANET_H, isOpen, layoutConstellation, mascotBox, planetCells, planetWidth, type Layout } from '../src/lib/constellation.ts';
+import { CARD_H_GUESS, PILLARS, PLANET_H, isOpen, layoutConstellation, mascotBox, pillarsOf, planetCells, planetWidth, type Layout, type Pillar } from '../src/lib/constellation.ts';
+import { visibleModules } from '../src/core/modules.ts';
+
+const SEM_RPG = pillarsOf(visibleModules({}));
 
 test('pilares: Escrita e a extensão RPG abrem; os outros mostram a versão prevista', () => {
   assert.deepEqual(PILLARS.map((p) => p.id), ['escrita', 'quadro', 'financas', 'imagens', 'rpg']);
   assert.deepEqual(PILLARS.filter(isOpen).map((p) => p.id), ['escrita', 'rpg']);
-  assert.deepEqual(PILLARS.filter((p) => !isOpen(p)).map((p) => p.version), ['1.1', '1.2', '1.3'], 'versões do ROADMAP');
-  assert.deepEqual(PILLARS.filter((p) => p.ext).map((p) => p.id), ['rpg']);
+  assert.deepEqual(PILLARS.filter((p) => !isOpen(p)).map((p) => p.plannedFor), ['1.1', '1.2', '1.3'], 'versões do ROADMAP');
+  assert.deepEqual(PILLARS.filter((p) => p.kind === 'extensao').map((p) => p.id), ['rpg']);
   assert.equal(new Set(PILLARS.map((p) => p.key)).size, PILLARS.length, 'teclas diferentes');
   assert.equal(new Set(PILLARS.map((p) => p.spot)).size, PILLARS.length, 'um lugar para cada planeta');
 });
@@ -36,10 +39,10 @@ test('planetas: Finanças tem anel e o RPG tem lua, fora do disco do planeta', (
 });
 
 type Box = { x0: number; y0: number; x1: number; y1: number; name: string };
-function boxes(lay: Layout, cardH: number): Box[] {
+function boxes(lay: Layout, cardH: number, pillars: Pillar[] = PILLARS): Box[] {
   const P = PLANET_H * lay.S; const m = mascotBox(lay.S);
   const out: Box[] = [{ name: 'Cogito', x0: lay.mascot.x - m.w / 2, y0: lay.mascot.y, x1: lay.mascot.x + m.w / 2, y1: lay.mascot.y + m.h }];
-  PILLARS.forEach((p, i) => {
+  pillars.forEach((p, i) => {
     const n = lay.nodes[i]; const pw = planetWidth(p) * lay.S;
     if (lay.list) out.push({ name: p.id, x0: n.x, y0: n.y, x1: n.x + pw + 16 + lay.cw, y1: n.y + Math.max(P, cardH) });
     else { const w = Math.max(pw, lay.cw + 8); out.push({ name: p.id, x0: n.x - w / 2, y0: n.y, x1: n.x + w / 2, y1: n.y + P + 10 + cardH + 8 }); }
@@ -75,5 +78,16 @@ test('formato: a decisão é a mesma medindo na lista ou na constelação (não 
     const fromWide = layoutConstellation({ W, H, cardH: PILLARS.map(() => 110), measuredList: false, wideCardH: 110 });
     const fromList = layoutConstellation({ W, H, cardH: PILLARS.map(() => 80), measuredList: true, wideCardH: 110 });
     assert.equal(fromWide.list, fromList.list, `${W}×${H}`);
+  }
+});
+
+test('sem o RPG: quatro planetas, Escrita à esquerda, nada se sobrepõe', () => {
+  assert.deepEqual(SEM_RPG.map((p) => `${p.id}:${p.spot}`), ['escrita:left', 'quadro:right', 'financas:br', 'imagens:bl']);
+  for (const [W, H] of [[1000, 560], [1280, 700], [1600, 860]]) {
+    const lay = layoutConstellation({ W, H, pillars: SEM_RPG, cardH: SEM_RPG.map(() => CARD_H_GUESS), measuredList: false });
+    assert.equal(lay.list, false, `${W}×${H}`); assert.equal(lay.nodes.length, 4); assert.equal(lay.paths.length, 4);
+    const b = boxes(lay, CARD_H_GUESS, SEM_RPG);
+    for (const x of b) assert.ok(x.x0 >= 0 && x.x1 <= W && x.y0 >= 0 && x.y1 <= H, `${W}×${H}: ${x.name} sai do quadro`);
+    for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) assert.ok(!overlap(b[i], b[j]), `${W}×${H}: ${b[i].name} cobre ${b[j].name}`);
   }
 });

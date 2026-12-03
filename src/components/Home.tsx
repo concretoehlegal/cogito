@@ -8,7 +8,8 @@ import { api } from '../api';
 import { FORMATS, type PageFormat } from '../model';
 import { createBook, deleteBook, openBook, refreshBooks, renameBookOnDisk, setHomeTab, useApp, type HomeTab } from '../store';
 import { PlanList } from '../planner/PlanList';
-import { PILLARS, isOpen, type Pillar } from '../lib/constellation';
+import { isOpen, pillarsOf, type Pillar } from '../lib/constellation';
+import { visibleModules } from '../core/modules';
 import { Constellation } from './Constellation';
 import { XmasLights } from './Logo';
 import { say } from '../core/status';
@@ -51,6 +52,9 @@ const CRUMB: Record<HomeTab, string> = { inicio: 'Início / Constelação', livr
 const TAB_OF: Partial<Record<Pillar['id'], HomeTab>> = { escrita: 'livros', rpg: 'planejador' };
 const lower = (t: string) => t.toLowerCase();
 
+/** Módulos visíveis como planetas: os pilares e o RPG (o liga/desliga entra no passo 2 da etapa 1.0-d). */
+const PILLARS = pillarsOf(visibleModules({ rpg: true }));
+
 export function Home() {
   const books = useApp((s) => s.books);
   const loaded = useApp((s) => s.booksLoaded);
@@ -80,7 +84,7 @@ export function Home() {
 
   const open = (p: Pillar) => {
     const to = TAB_OF[p.id];
-    if (to) { setHomeTab(to); say(`> abrindo ${lower(p.name)}`); } else say(`> erro: ${lower(p.name)} chega na versão ${p.version}`);
+    if (to) { setHomeTab(to); say(`> abrindo ${lower(p.name)}`); } else say(`> erro: ${lower(p.name)} chega na versão ${p.plannedFor}`);
   };
   const navItem = (p: Pillar) => (
     <li key={p.id}>
@@ -88,7 +92,7 @@ export function Home() {
         type="button" className={`hub-nav${TAB_OF[p.id] === tab ? ' on' : ''}${isOpen(p) ? '' : ' off'}`} aria-disabled={isOpen(p) ? undefined : true}
         aria-current={TAB_OF[p.id] === tab ? 'page' : undefined} onClick={() => open(p)}
       >
-        <span>[{p.key}] {p.short}</span>{p.version && <small>v{p.version}</small>}
+        <span>[{p.key}] {p.short}</span>{p.plannedFor && <small>v{p.plannedFor}</small>}
       </button>
     </li>
   );
@@ -100,10 +104,10 @@ export function Home() {
           <h3>/ Navegação</h3>
           <ul>
             <li><button type="button" className={`hub-nav${tab === 'inicio' ? ' on' : ''}`} aria-current={tab === 'inicio' ? 'page' : undefined} onClick={() => setHomeTab('inicio')}><span>[~] Início</span></button></li>
-            {PILLARS.filter((p) => !p.ext).map(navItem)}
+            {PILLARS.filter((p) => p.kind !== 'extensao').map(navItem)}
           </ul>
           <h3>/ Extensões</h3>
-          <ul>{PILLARS.filter((p) => p.ext).map(navItem)}</ul>
+          <ul>{PILLARS.filter((p) => p.kind === 'extensao').map(navItem)}</ul>
           <h3>/ Sistema</h3>
           <ul>
             <li><button type="button" className="hub-nav" onClick={() => setSettings(true)}><span>[=] Configurações</span></button></li>
@@ -121,7 +125,7 @@ export function Home() {
             <h1 className="hub-crumb">{CRUMB[tab]}</h1>
             {tab !== 'inicio' && <button type="button" className="hub-btn small" onClick={() => setHomeTab('inicio')}>[~] Voltar ao início</button>}
           </div>
-          {tab === 'inicio' ? <Constellation onOpen={open} onSay={say} /> : (
+          {tab === 'inicio' ? <Constellation pillars={PILLARS} onOpen={open} onSay={say} /> : (
           <div className="hub-page">
           <div className="home-inner">
           {tab === 'planejador' ? <PlanList /> : (<>

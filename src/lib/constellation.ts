@@ -1,37 +1,32 @@
 /*
- * Tela Início em constelação (ADR-017): os pilares e extensões viram planetas em volta do Cogito.
- * Lógica pura — lista dos pilares, desenho dos planetas em 1 bit e posições na tela —, sem DOM, para ser testada.
+ * Tela Início em constelação (ADR-017): os módulos do registro (src/core/modules.ts) viram planetas em volta do Cogito.
+ * Lógica pura — desenho dos planetas em 1 bit e posições na tela —, sem DOM, para ser testada.
  * O componente que desenha é `src/components/Constellation.tsx`.
  */
+import { MODULES, isAvailable, type ModuleId, type ModuleManifest } from '../core/modules.ts';
 
-/* ───────────── pilares ───────────── */
+/* ───────────── pilares (do registro de módulos) ───────────── */
 
 export type PlanetKind = 'ruled' | 'nodes' | 'bands' | 'blobs' | 'craters';
-export interface PlanetSpec { kind: PlanetKind; ring?: boolean; moon?: boolean }
-export type PillarId = 'escrita' | 'quadro' | 'financas' | 'imagens' | 'rpg';
+export interface PlanetSpec { look: PlanetKind; ring?: boolean; moon?: boolean }
 export type Spot = 'top' | 'left' | 'right' | 'bl' | 'br';
+/** Um módulo do registro como planeta: manifesto, desenho e lugar na constelação. */
+export type Pillar = ModuleManifest & PlanetSpec & { spot: Spot };
 
-export interface Pillar extends PlanetSpec {
-  id: PillarId;
-  /** Nome completo, nome curto (navegação) e tecla entre colchetes. */
-  name: string; short: string; key: string;
-  /** Número no cartão ("01.") ou "Ext." para extensões. */
-  num: string; sub: string;
-  /** Versão prevista quando ainda não existe (ROADMAP); ausente = já funciona. */
-  version?: string;
-  ext?: boolean;
-  spot: Spot;
+/** Desenho do planeta de cada módulo: pautas (Escrita), pontos ligados (Quadro), faixas e anel (Finanças), manchas (Imagens), crateras e lua (RPG). */
+const PLANETS: Record<ModuleId, PlanetSpec> = {
+  escrita: { look: 'ruled' }, quadro: { look: 'nodes' }, financas: { look: 'bands', ring: true }, imagens: { look: 'blobs' }, rpg: { look: 'craters', moon: true },
+};
+const SPOTS: Record<ModuleId, Spot> = { escrita: 'top', quadro: 'right', financas: 'br', imagens: 'bl', rpg: 'left' };
+
+/** Os módulos visíveis como planetas. Sem o RPG, a Escrita passa para a esquerda e a constelação fica equilibrada. */
+export function pillarsOf(mods: ModuleManifest[]): Pillar[] {
+  const rpg = mods.some((m) => m.id === 'rpg');
+  return mods.map((m) => ({ ...m, ...PLANETS[m.id], spot: m.id === 'escrita' && !rpg ? 'left' : SPOTS[m.id] }));
 }
-
-/** Os quatro pilares (ADR-014) e a extensão RPG (ADR-016), na ordem dos cartões. */
-export const PILLARS: Pillar[] = [
-  { id: 'escrita', name: 'Escrita', short: 'Escrita', key: '#', num: '01.', sub: 'Livros / Textos', kind: 'ruled', spot: 'top' },
-  { id: 'quadro', name: 'Quadro e Memórias', short: 'Quadro', key: '*', num: '02.', sub: 'Quadro / Notas', version: '1.1', kind: 'nodes', spot: 'right' },
-  { id: 'financas', name: 'Finanças', short: 'Finanças', key: '$', num: '03.', sub: 'Carteira / Orçamento', version: '1.2', kind: 'bands', ring: true, spot: 'br' },
-  { id: 'imagens', name: 'Editor de imagens', short: 'Imagens', key: '%', num: '04.', sub: 'Edição / Criação', version: '1.3', kind: 'blobs', spot: 'bl' },
-  { id: 'rpg', name: 'RPG', short: 'RPG', key: '&', num: 'Ext.', sub: 'Campanhas / Fichas', ext: true, kind: 'craters', moon: true, spot: 'left' },
-];
-export const isOpen = (p: Pillar) => !p.version;
+/** Todos os módulos do registro como planetas. */
+export const PILLARS: Pillar[] = pillarsOf(MODULES);
+export const isOpen = (p: Pillar) => isAvailable(p);
 
 /* ───────────── planetas em 1 bit ───────────── */
 
@@ -79,14 +74,14 @@ export function planetCells(p: PlanetSpec, rot: number): Cell[] {
       const nz = Math.sqrt(1 - q); const b = -0.5 * nx - 0.55 * ny + 0.67 * nz;
       const L = wrap(Math.atan2(nx, nz) + rot); const A = Math.asin(ny);
       let v = Math.max(0, Math.min(1, 0.12 + 0.9 * b));
-      if (p.kind === 'ruled') { if (Math.abs(Math.sin(A * 6)) < 0.24) v *= 0.2; if (Math.abs(L - 1.2) < 0.14) v = Math.max(v, 0.95); }
-      if (p.kind === 'nodes') v = DOTS.some(([l, a]) => angDist(L, A, l, a) < 0.26) ? 1 : v * 0.5;
-      if (p.kind === 'bands' && Math.sin(A * 5 + Math.sin(L * 2) * 0.7) > 0.45) v *= 0.3;
-      if (p.kind === 'blobs') {
+      if (p.look === 'ruled') { if (Math.abs(Math.sin(A * 6)) < 0.24) v *= 0.2; if (Math.abs(L - 1.2) < 0.14) v = Math.max(v, 0.95); }
+      if (p.look === 'nodes') v = DOTS.some(([l, a]) => angDist(L, A, l, a) < 0.26) ? 1 : v * 0.5;
+      if (p.look === 'bands' && Math.sin(A * 5 + Math.sin(L * 2) * 0.7) > 0.45) v *= 0.3;
+      if (p.look === 'blobs') {
         const n = Math.sin(L * 2 + 1) * Math.cos(A * 3) + Math.sin(L * 3 - A * 2 + 2) * 0.6;
         if (n > 0.6) v = Math.min(1, v + 0.45); else if (n < -0.5) v *= 0.15;
       }
-      if (p.kind === 'craters') {
+      if (p.look === 'craters') {
         for (const [l, a, s] of CRATERS) { const k = angDist(L, A, l, a); if (k < s) v *= 0.3; else if (k < s + 0.08 && b > 0.1) v = 1; }
       }
       if (v * 16 > B4[y & 3][x & 3]) out.push([x, y, 'ink']);
@@ -109,7 +104,9 @@ export function mascotBox(S: number) {
 export interface LayoutInput {
   /** Área visível do quadro, em pixels. */
   W: number; H: number;
-  /** Altura medida de cada cartão (na ordem de PILLARS), no formato em que está agora. */
+  /** Planetas na tela (padrão: todos os módulos). */
+  pillars?: Pillar[];
+  /** Altura medida de cada cartão (na ordem dos planetas), no formato em que está agora. */
   cardH: number[];
   /** Formato em que os cartões foram medidos. */
   measuredList: boolean;
@@ -134,27 +131,27 @@ export interface Layout {
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
 export function layoutConstellation(inp: LayoutInput): Layout {
-  const { W, H } = inp;
+  const { W, H } = inp; const PL = inp.pillars ?? PILLARS; const hasTop = PL.some((p) => p.spot === 'top');
   const wideH = Math.max(CARD_H_GUESS, inp.wideCardH ?? 0, ...(inp.measuredList ? [] : inp.cardH));
   // formato largo: Escrita no topo, RPG e Quadro dos lados, Imagens e Finanças embaixo
   // (planetas e Cogito diminuem até caber; se nem na menor escala couber, vira lista)
   for (let S = clamp(Math.round(Math.min(W / 260, H / 190)), 2, 4); W >= 640 && H >= 470 && S >= 2; S--) {
     const P = 20 * S; const m = mascotBox(S);
-    const nodeH = P + 10 + wideH; const topB = 24 + nodeH; const botT = H - 40 - nodeH;
+    const nodeH = P + 10 + wideH; const topB = hasTop ? 24 + nodeH : 8; const botT = H - 40 - nodeH;
     const lo = topB + 16 + (m.bodyCy - m.bodyTop); const hi = botT - 24 - (m.h - m.bodyCy);
     const cy = (lo + hi) / 2;
     // os planetas laterais ficam na altura do Cogito, ou sobem o bastante para não encostar nos de baixo
     const sideTop = Math.min(cy - P / 2, botT - 16 - nodeH);
     if (lo <= hi && sideTop >= 24) {
       const cx = W / 2; const rx = Math.min(W * 0.34, 380); const sideCy = sideTop + P / 2;
-      const nodes = PILLARS.map((p) => {
+      const nodes = PL.map((p) => {
         if (p.spot === 'top') return { x: cx, y: 24 };
         if (p.spot === 'left' || p.spot === 'right') return { x: cx + (p.spot === 'left' ? -rx : rx), y: sideTop };
         return { x: cx + (p.spot === 'bl' ? -rx : rx) * 0.52, y: botT };
       });
       const bodyTop = cy - (m.bodyCy - m.bodyTop) - 8; const trunk = cy - m.bodyCy + m.h + 8; const midY = (trunk + botT) / 2;
       const side = (from: number, to: number) => (Math.abs(sideCy - cy) < 1 ? `M${from} ${cy}H${to}` : `M${from} ${cy}H${(from + to) / 2}V${sideCy}H${to}`);
-      const paths = PILLARS.map((p, i) => {
+      const paths = PL.map((p, i) => {
         const n = nodes[i]; const half = (planetWidth(p) * S) / 2;
         if (p.spot === 'top') return `M${cx} ${bodyTop}V${topB + 10}`;
         if (p.spot === 'left') return side(cx - m.w / 2 - 10, n.x + half + 10);
@@ -170,7 +167,7 @@ export function layoutConstellation(inp: LayoutInput): Layout {
   const cw = clamp(W - 32 - P - 16 - 24, 150, 240);
   const nodes: { x: number; y: number }[] = []; const paths: string[] = [];
   let y = y0; let prev = 0;
-  PILLARS.forEach((_, i) => {
+  PL.forEach((_, i) => {
     const h = Math.max(P, inp.measuredList ? inp.cardH[i] || CARD_H_GUESS : CARD_H_GUESS); const c = y + h / 2;
     nodes.push({ x: 16, y });
     paths.push(i === 0 ? `M${W / 2} ${16 + m.h + 4}V${y0 - 14}H${x0}V${c - P / 2 - 8}` : `M${x0} ${prev}V${c - P / 2 - 8}`);
