@@ -6,7 +6,7 @@
  */
 import { create } from 'zustand';
 import { confirmDialog } from './components/ui';
-import { closeBook, openBook, setHomeTab, useApp } from './store';
+import { closeBook, openBook, setHomeTab, useApp, type HomeTab } from './store';
 import type { BookMeta } from './model';
 import { closePlan, openPlan, usePlan } from './planner/state';
 
@@ -80,6 +80,12 @@ async function guarded(run: () => Promise<void>) {
 export const goHome = () => guarded(async () => {
   if (!activeDoc()) { setHomeTab('inicio'); return; }
   await parkActive();
+});
+
+/** Vai a uma área da Início (livros, campanhas): grava o documento ativo, que continua na sua aba. */
+export const goArea = (area: HomeTab) => guarded(async () => {
+  if (activeDoc() && !(await parkActive())) return;
+  setHomeTab(area);
 });
 
 /** Ativa a aba de um documento: grava o atual e abre o da aba. Se ele não abrir (apagado, ilegível), a aba sai. */

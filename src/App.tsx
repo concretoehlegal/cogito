@@ -1,12 +1,15 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { CheckCircle2, Info, Loader2, X, XCircle } from 'lucide-react';
 import { api } from './api';
 import { EditorScreen } from './components/EditorScreen';
 import { Home } from './components/Home';
 import { PlanScreen, SaveBadge } from './planner/PlanScreen';
 import { flushPlan, usePlan } from './planner/state';
-import { activate, closeTab, cycle, goHome, syncBooks, trackOpen, useDocTabs } from './docTabs';
-import { Shell, type ShellTab } from './core/Shell';
+import { activate, closeTab, cycle, goArea, goHome, syncBooks, trackOpen, useDocTabs } from './docTabs';
+import { Shell, type RailItem, type ShellTab } from './core/Shell';
+import { say } from './core/status';
+import { PILLARS } from './lib/constellation';
+import { Settings } from './components/Settings';
 import { StatusSave } from './components/SaveIndicator';
 import './game/game.css';
 import { DialogHost, confirmDialog } from './components/ui';
@@ -112,11 +115,26 @@ export function App() {
   ];
   const info = screen === 'editor' ? <StatusSave /> : screen === 'plano' ? <SaveBadge /> : undefined;
 
+  // Trilho lateral nas telas de documento (a Início tem a navegação completa): as mesmas áreas, em teclas.
+  const [settings, setSettings] = useState(false);
+  const area: Partial<Record<string, 'livros' | 'planejador'>> = { escrita: 'livros', rpg: 'planejador' };
+  const rail: RailItem[] | undefined = screen === 'home' ? undefined : [
+    { section: 'Navegação', key: '~', label: 'Início', onClick: () => { void goHome(); } },
+    ...PILLARS.map((p): RailItem => ({
+      section: p.ext ? 'Extensões' : 'Navegação', key: p.key, label: p.name, off: p.version,
+      active: (p.id === 'escrita' && screen === 'editor') || (p.id === 'rpg' && screen === 'plano'),
+      onClick: () => { const to = area[p.id]; if (to) void goArea(to); else say(`> ${p.name.toLowerCase()}: em breve, na versão ${p.version}`); },
+    })),
+    { section: 'Sistema', key: '=', label: 'Configurações', onClick: () => setSettings(true) },
+    { section: 'Sistema', key: '/', label: 'Pasta dos dados', onClick: () => { void api.openDataFolder(); } },
+  ];
+
   return (
     <>
-      <Shell tabs={tabs} info={info}>
+      <Shell tabs={tabs} info={info} rail={rail}>
         {screen === 'home' ? <Home /> : screen === 'plano' ? <PlanScreen /> : <EditorScreen />}
       </Shell>
+      {settings && <Settings onClose={() => setSettings(false)} />}
       <DialogHost />
       <Toasts />
       {busy && <div className="busy" role="status"><Loader2 size={22} className="spin" /> {busy}</div>}

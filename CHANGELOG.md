@@ -23,7 +23,8 @@ Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app
   prompt e `[T]` para trocar o tema. O Cogito também é o novo logo no alto da tela inicial.
 
 - **Abas e barra de status** em todas as telas: `[~] Início` e vários livros e campanhas abertos ao mesmo tempo;
-  trocar de aba grava o documento atual; `×` fecha (grava antes); `Ctrl+Tab`, `Ctrl+Shift+Tab` e `Ctrl+W`; o tema troca de qualquer lugar; a barra de status mostra se está salvo. Saem o botão do logo no
+  trocar de aba grava o documento atual; `×` fecha (grava antes); `Ctrl+Tab`, `Ctrl+Shift+Tab` e `Ctrl+W`; dentro dos
+  documentos, um trilho fino de navegação à esquerda (`[»]` mostra os nomes); o tema troca de qualquer lugar; a barra de status mostra se está salvo. Saem o botão do logo no
   Escritor e o "← Campanhas" do Planejador, que as abas substituem.
 
 ### Visual

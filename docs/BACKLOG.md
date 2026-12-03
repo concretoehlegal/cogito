@@ -24,7 +24,7 @@ passando) → **concluído** (testado, documentado e entregue). Atualize a cada 
 | Ícone do aplicativo com o Cogito | implementado | 1.0-b2; `build/icon.svg/png/ico` gerados por `scripts/icons.mjs` (`npm run icons`) a partir de `src/lib/cogito.ts`; ícone da janela conferido nos testes de interface; o instalador (`npm run dist`) não foi gerado neste ambiente Linux |
 | Shell 1: moldura comum — barra superior (Cogito, abas, tema, área de arrastar) e barra de status | testado | 1.0-c (ADR-018); `src/core/Shell.tsx`, `status.ts`, `shell.css`; abas Início + documento aberto; roteiro `shell` (14 verificações) |
 | Shell 2: várias abas de documento (trocar grava e reabre; Ctrl+Tab, Ctrl+W) | testado | 1.0-c (ADR-018); `src/docTabs.ts`; ir à Início deixa a aba aberta e mostra a lista daquele tipo; aba de livro apagado some; abas não são lembradas ao reabrir o app; roteiro `shell` |
-| Shell 3: barra lateral em trilho fino nas telas de documento | planejado | 1.0-c (ADR-018) |
+| Shell 3: barra lateral em trilho fino nas telas de documento | testado | 1.0-c (ADR-018); `ShellRail` em `src/core/Shell.tsx` (itens montados pelo `App`); 44 px com as teclas, `[»]` expande por cima com os nomes, `Esc` recolhe; áreas futuras só avisam; não aparece na Início; roteiro `shell` |
 | Shell 4: painel direito recolhível igual no Escritor e no Planejador; revisão pelo teclado nos dois temas | planejado | 1.0-c (ADR-018) |
 | Registro de módulos e extensões, carregamento sob demanda | planejado | 1.0-d (ADR-016) |
 | RPG como extensão, liga/desliga nas Configurações | planejado | 1.0-d (ADR-016); ligada para quem já tem campanhas |

@@ -25,7 +25,11 @@ Windows, ele e os planetas ficam parados (o olhar continua seguindo o mouse).
 No alto da janela, a **barra de abas**: `[~] Início` e os livros (`[#]`) e campanhas (`[&]`) abertos — vários ao
 mesmo tempo. Trocar de aba grava o documento atual e reabre o outro (o "desfazer" recomeça a cada troca). Clicar na
 Início grava e deixa a aba aberta; o `×` da aba grava e fecha. Atalhos: `Ctrl+Tab` e `Ctrl+Shift+Tab` trocam de aba,
-`Ctrl+W` fecha a aba ativa. As abas não ficam guardadas ao fechar o app. No canto, `[T] Tema` troca claro e escuro em qualquer tela. Embaixo,
+`Ctrl+W` fecha a aba ativa. As abas não ficam guardadas ao fechar o app.
+
+Dentro de um livro ou campanha, à esquerda, o **trilho de navegação**: só as teclas (`[~]` Início, `[#]` Escrita,
+`[&]` RPG, `[=]` Configurações, `[/]` Pasta dos dados; as áreas que ainda não existem aparecem apagadas). `[»]` abre o
+trilho com os nomes; `Esc` ou um clique fora fecha. Ir a outra área grava o documento, que continua na sua aba. No canto, `[T] Tema` troca claro e escuro em qualquer tela. Embaixo,
 a **barra de status** mostra se o documento está salvo, a resposta como num terminal e a versão do app.
 
 À esquerda, a **navegação**: `[~] Início`, `[#] Escrita`, as áreas que ainda não existem, `[&] RPG`, `[=] Configurações`

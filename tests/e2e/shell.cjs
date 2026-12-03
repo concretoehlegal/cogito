@@ -17,6 +17,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   const region = await win.evaluate(() => [getComputedStyle(document.querySelector('.shell-top')).webkitAppRegion, getComputedStyle(document.querySelector('.shell-theme')).webkitAppRegion, parseFloat(getComputedStyle(document.querySelector('.shell-top')).paddingRight)]);
   ok('barra superior arrasta a janela; botões não; espaço para os botões do Windows', region[0] === 'drag' && region[1] === 'no-drag' && region[2] >= 140, JSON.stringify(region));
   ok('sem a faixa de título antiga', (await win.locator('.titlestrip').count()) === 0);
+  ok('Início sem o trilho (ela tem a navegação completa)', (await win.locator('.shell-rail').count()) === 0);
 
   // livro: abre numa aba; o salvamento aparece na barra de status; a aba fecha gravando
   await openArea(win, 'Escrita');
@@ -41,6 +42,20 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await win.click('.shell-theme'); await sleep(200);
   ok('tema troca também dentro de um documento', (await win.evaluate(() => document.documentElement.dataset.theme)) === 'light');
   await win.click('.shell-theme'); await sleep(200);
+
+  // trilho lateral nos documentos: só as teclas; expande com os nomes; áreas futuras só avisam
+  const rail = await win.locator('.shell-rail-panel').boundingBox();
+  const keys = (await win.locator('.shell-rail-item .k').allTextContents()).join('');
+  ok('trilho fino com as teclas da navegação', Math.round(rail.width) === 44 && keys === '[~][#][*][$][%][&][=][/]', `${rail.width} ${keys}`);
+  ok('trilho marca a área atual (RPG)', (await win.locator('.shell-rail-item.on .k').textContent()) === '[&]');
+  await win.click('.shell-rail-toggle'); await sleep(150);
+  const open = await win.locator('.shell-rail-panel').boundingBox();
+  ok('[»] expande o trilho com os nomes', Math.round(open.width) === 230 && (await win.locator('.shell-rail-item .l').allTextContents()).includes('Pasta dos dados'));
+  await shot(win, 'sh02b-trilho-aberto');
+  await win.keyboard.press('Escape'); await sleep(150);
+  ok('Esc recolhe o trilho', Math.round((await win.locator('.shell-rail-panel').boundingBox()).width) === 44);
+  await win.click('.shell-rail-item:has-text("[$]")', { force: true }); await sleep(900);
+  ok('área futura no trilho só avisa', (await win.locator('.shell-say').textContent()) === '> finanças: em breve, na versão 1.2' && (await win.locator('.plan-screen').count()) === 1);
   await shot(win, 'sh02-campanha');
   const inicio = '.shell-tab[data-kind="inicio"] .shell-tab-name';
   await win.click(inicio); await win.waitForSelector('.pd-row');
@@ -67,6 +82,9 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await win.locator('.book-card .icon-btn').first().click({ force: true }); await win.click('[role="menuitem"]:has-text("Excluir")');
   await win.click('.modal button:has-text("Excluir livro")'); await sleep(800);
   ok('livro apagado: a aba dele some', (await tabs()).join('|') === '[~] Início|[&] Mar de Névoa', (await tabs()).join('|'));
+  await win.click('.shell-tab[data-kind="campanha"] .shell-tab-name'); await win.waitForSelector('.plan-screen');
+  await win.click('.shell-rail-item:has-text("[#]")'); await win.waitForSelector("h2:has-text(\"Meus livros\")");
+  ok('[#] no trilho vai aos livros e a campanha continua na aba', (await win.locator('.hub-crumb').textContent()) === 'Escrita / Livros' && (await tabs()).join('|') === '[~] Início|[&] Mar de Névoa' && (await active()) === '[~] Início');
   await win.click(inicio); await win.waitForSelector('.hub-node');
   ok('aba Início, já na Início, volta à constelação', (await win.locator('.hub-crumb').textContent()) === 'Início / Constelação');
 
