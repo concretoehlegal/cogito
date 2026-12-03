@@ -50,7 +50,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   // trilho lateral nos documentos: só as teclas; expande com os nomes; áreas futuras só avisam
   const rail = await win.locator('.shell-rail-panel').boundingBox();
   const keys = (await win.locator('.shell-rail-item .k').allTextContents()).join('');
-  ok('trilho fino com as teclas da navegação', Math.round(rail.width) === 44 && keys === '[~][#][*][$][%][&][@][+][=][/]', `${rail.width} ${keys}`);
+  ok('trilho fino com as teclas da navegação', Math.round(rail.width) === 44 && keys === '[~][#][*][$][%][&][@][+][x][=][/]', `${rail.width} ${keys}`);
   ok('trilho marca a área atual (RPG)', (await win.locator('.shell-rail-item.on .k').textContent()) === '[&]');
   await win.click('.shell-rail-toggle'); await sleep(150);
   const open = await win.locator('.shell-rail-panel').boundingBox();

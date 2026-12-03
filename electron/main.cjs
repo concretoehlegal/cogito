@@ -26,6 +26,7 @@ protocol.registerSchemesAsPrivileged([
 
 let DATA, BOOKS, LIB, TRASH, RECOVERY, FONTS;
 let planner = null;
+let workspace = null;
 let win = null;
 let allowClose = false;
 const approvedExportPaths = new Set();
@@ -454,7 +455,7 @@ function registerIpc() {
   });
   handle('books:delete', async (id) => {
     await (saveQueues.get(safeId(id)) || Promise.resolve());
-    const where = await moveToTrash(bookDir(id));
+    const where = await workspace.trashObject('livro', safeId(id));
     await fsp.rm(path.join(RECOVERY, `${id}.json`), { force: true }).catch(() => {});
     return { where };
   });
@@ -622,12 +623,13 @@ if (!app.requestSingleInstanceLock()) {
     // Nenhuma permissão extra para as páginas do app (câmera, microfone, notificações…).
     session.defaultSession.setPermissionRequestHandler((_wc, _perm, cb) => cb(false));
     await setupSpellchecker();
-    planner = createPlanner({ dataDir: DATA, getWin: () => win, dialog, shell, moveToTrash });
+    // Registro de objetos (1.0-e): índice, favoritos e recentes em <dados>/.cogito; lixeira do COGITO; duplicar.
+    workspace = createWorkspace({ dataDir: DATA, osTrash: (p) => shell.trashItem(p) });
+    planner = createPlanner({ dataDir: DATA, getWin: () => win, dialog, shell, moveToTrash, trashObject: (id) => workspace.trashObject('campanha', id) });
     registerProtocol();
     registerIpc();
     planner.registerIpc(handle);
-    // Registro de objetos (1.0-e): índice e estado em <dados>/.cogito, apontando para Livros/ e Planejador/.
-    createWorkspace({ dataDir: DATA }).register(handle);
+    workspace.register(handle);
     createWindow();
   });
   app.on('window-all-closed', () => app.quit());

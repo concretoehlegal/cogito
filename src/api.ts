@@ -3,6 +3,8 @@ import type { Book, BookMeta } from './model';
 import type { Plan, PlanMeta } from './game/types';
 
 /** Um livro ou campanha no registro de objetos (electron/core/workspace.cjs). */
+export interface TrashItem { entry: string; id: string; kind: 'livro' | 'campanha'; title: string; trashedAt: number; legacy: boolean }
+
 export interface ObjectEntry {
   id: string; kind: 'livro' | 'campanha'; module: 'writer' | 'rpg'; title: string;
   /** Caminho relativo à pasta de dados (ex.: 'Livros/livro-…/livro.json'). */
@@ -60,6 +62,11 @@ export interface CogitoApi {
   objectsList(): Promise<ObjectEntry[]>;
   objectsFavorite(id: string, on: boolean): Promise<boolean>;
   objectsTouch(id: string): Promise<void>;
+  objectsDuplicate(kind: 'livro' | 'campanha', id: string): Promise<{ kind: 'livro' | 'campanha'; id: string; title: string }>;
+  /** Lixeira do COGITO (1.0-e): itens excluídos, restaurar, esvaziar (manda para a lixeira do sistema). */
+  trashList(): Promise<TrashItem[]>;
+  trashRestore(entry: string): Promise<{ kind: 'livro' | 'campanha'; id: string; title: string }>;
+  trashEmpty(): Promise<number>;
   planCreate(meta: { name: string; description?: string; icon?: string; color?: string }): Promise<PlanMeta>;
   planLoad(id: string): Promise<Plan>;
   planSave(plan: Plan): Promise<{ savedAt: number }>;
@@ -68,7 +75,8 @@ export interface CogitoApi {
   planRemoveCover(id: string): Promise<PlanMeta>;
   planPickImages(id: string): Promise<{ file: string; name: string }[]>;
   planPutFile(id: string, name: string, bytes: Uint8Array): Promise<string>;
-  planDelete(id: string): Promise<{ where: string }>;
+  /** Exclui a campanha (vai para a Lixeira do COGITO); `discard` true manda direto para a lixeira do sistema. */
+  planDelete(id: string, discard?: boolean): Promise<{ where: string }>;
   planOpenFolder(id?: string): Promise<void>;
 
   chooseExportPath(kind: 'pdf' | 'docx', defaultName: string): Promise<string | null>;

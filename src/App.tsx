@@ -152,6 +152,7 @@ export function App() {
     })),
     { section: 'Arquivos', key: '@', label: 'Recentes', onClick: () => { void goArea('recentes'); } },
     { section: 'Arquivos', key: '+', label: 'Favoritos', onClick: () => { void goArea('favoritos'); } },
+    { section: 'Arquivos', key: 'x', label: 'Lixeira', onClick: () => { void goArea('lixeira'); } },
     { section: 'Sistema', key: '=', label: 'Configurações', onClick: () => setSettings(true) },
     { section: 'Sistema', key: '/', label: 'Pasta dos dados', onClick: () => { void api.openDataFolder(); } },
   ];

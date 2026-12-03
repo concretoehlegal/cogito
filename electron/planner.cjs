@@ -184,7 +184,11 @@ function createPlanner(env) {
     handle('plan:removeCover', async (id) => { const plan = await read(safeId(id)); plan.cover = null; await save(plan); return metaOf(plan); });
     handle('plan:pickImages', (id) => pickImages(safeId(id), true));
     handle('plan:putFile', (id, name, bytes) => putFile(safeId(id), name, bytes));
-    handle('plan:delete', async (id) => ({ where: await env.moveToTrash(planDir(id)) }));
+    // Excluir vai para a Lixeira do COGITO (restaurável); `discard` (exatamente true) é para a campanha recém-criada e
+    // cancelada, que vai direto para a lixeira do sistema.
+    handle('plan:delete', async (id, discard) => ({
+      where: discard === true || typeof env.trashObject !== 'function' ? await env.moveToTrash(planDir(id)) : await env.trashObject(safeId(id)),
+    }));
     handle('plan:openFolder', async (id) => { await env.shell.openPath(id ? planDir(id) : DIR); });
   }
 

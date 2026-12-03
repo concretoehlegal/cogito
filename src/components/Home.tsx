@@ -3,10 +3,10 @@
  * a lista de livros (Escrita) ou de campanhas (RPG), e a barra de status com as respostas em forma de prompt.
  */
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
-import { BookOpen, MoreHorizontal, Pencil, Plus, Trash2 } from 'lucide-react';
-import { api } from '../api';
+import { BookOpen, Copy, MoreHorizontal, Pencil, Plus, Trash2 } from 'lucide-react';
+import { api, errorText } from '../api';
 import { FORMATS, type PageFormat } from '../model';
-import { createBook, deleteBook, openBook, refreshBooks, renameBookOnDisk, setHomeTab, useApp, type HomeTab } from '../store';
+import { createBook, deleteBook, openBook, refreshBooks, renameBookOnDisk, setHomeTab, toast, useApp, type HomeTab } from '../store';
 
 import { isOpen, pillarsOf, type Pillar } from '../lib/constellation';
 import { visibleModules } from '../core/modules';
@@ -14,6 +14,7 @@ import { useExtensions } from '../core/useExtensions';
 import { loadRpg } from '../rpgBridge';
 import { Constellation } from './Constellation';
 import { Arquivos } from './Arquivos';
+import { Lixeira } from './Lixeira';
 import { FavStar } from '../core/FavStar';
 import { refreshObjects } from '../core/objects';
 import { XmasLights } from './Logo';
@@ -53,7 +54,7 @@ function NewBookDialog({ onClose }: { onClose: () => void }) {
 
 /** Título da área aberta (no topo do conteúdo, em forma de caminho). */
 const CRUMB: Record<HomeTab, string> = {
-  inicio: 'Início / Constelação', livros: 'Escrita / Livros', planejador: 'RPG / Campanhas', recentes: 'Arquivos / Recentes', favoritos: 'Arquivos / Favoritos',
+  inicio: 'Início / Constelação', livros: 'Escrita / Livros', planejador: 'RPG / Campanhas', recentes: 'Arquivos / Recentes', favoritos: 'Arquivos / Favoritos', lixeira: 'Arquivos / Lixeira',
 };
 /** Área da tela inicial que cada pilar abre (os que ainda não existem não abrem nada). */
 const TAB_OF: Partial<Record<Pillar['id'], HomeTab>> = { escrita: 'livros', rpg: 'planejador' };
@@ -61,6 +62,12 @@ const lower = (t: string) => t.toLowerCase();
 
 /** Lista de campanhas (extensão RPG): pacote separado, carregado só quando aberta (ADR-016). */
 const PlanList = lazy(async () => { await loadRpg(); const m = await import('../planner/PlanList'); return { default: m.PlanList }; });
+
+/** Duplica um livro (com imagens e anexos; sem os backups) e mostra a cópia na lista. */
+async function duplicateBook(id: string) {
+  try { const r = await api.objectsDuplicate('livro', id); toast(`Cópia criada: ${r.title}.`, 'ok'); await refreshBooks(); void refreshObjects(); }
+  catch (e) { toast(`Não foi possível duplicar: ${errorText(e)}`, 'error'); }
+}
 
 export function Home() {
   const books = useApp((s) => s.books);
@@ -126,6 +133,7 @@ export function Home() {
           <ul>
             <li><button type="button" className={`hub-nav${tab === 'recentes' ? ' on' : ''}`} aria-current={tab === 'recentes' ? 'page' : undefined} onClick={() => setHomeTab('recentes')}><span>[@] Recentes</span></button></li>
             <li><button type="button" className={`hub-nav${tab === 'favoritos' ? ' on' : ''}`} aria-current={tab === 'favoritos' ? 'page' : undefined} onClick={() => setHomeTab('favoritos')}><span>[+] Favoritos</span></button></li>
+            <li><button type="button" className={`hub-nav${tab === 'lixeira' ? ' on' : ''}`} aria-current={tab === 'lixeira' ? 'page' : undefined} onClick={() => setHomeTab('lixeira')}><span>[x] Lixeira</span></button></li>
           </ul>
           <h3>/ Sistema</h3>
           <ul>
@@ -147,7 +155,7 @@ export function Home() {
           {tab === 'inicio' ? <Constellation pillars={PILLARS} onOpen={open} onSay={say} /> : (
           <div className="hub-page">
           <div className="home-inner">
-          {tab === 'recentes' || tab === 'favoritos' ? <Arquivos mode={tab} /> : tab === 'planejador' ? <Suspense fallback={<div className="lazy-wait">Carregando o RPG…</div>}><PlanList /></Suspense> : (<>
+          {tab === 'lixeira' ? <Lixeira /> : tab === 'recentes' || tab === 'favoritos' ? <Arquivos mode={tab} /> : tab === 'planejador' ? <Suspense fallback={<div className="lazy-wait">Carregando o RPG…</div>}><PlanList /></Suspense> : (<>
           <div className="home-head">
             <div>
               <h2>Meus livros</h2>
@@ -181,8 +189,9 @@ export function Home() {
                     items={[
                       { label: 'Abrir', icon: <BookOpen size={14} />, onClick: () => { void openBook(b.id); } },
                       { label: 'Renomear', icon: <Pencil size={14} />, onClick: async () => { const t = await promptDialog({ title: 'Renomear livro', label: 'Título', value: b.title, confirmText: 'Renomear' }); if (t) await renameBookOnDisk(b.id, t); } },
+                      { label: 'Duplicar', icon: <Copy size={14} />, onClick: () => { void duplicateBook(b.id); } },
                       'sep',
-                      { label: 'Excluir', icon: <Trash2 size={14} />, danger: true, onClick: async () => { if (await confirmDialog({ title: 'Excluir livro', message: `Excluir “${b.title}” com todas as páginas, imagens e anexos? O livro vai para a lixeira do computador.`, confirmText: 'Excluir livro', danger: true })) await deleteBook(b.id); } },
+                      { label: 'Excluir', icon: <Trash2 size={14} />, danger: true, onClick: async () => { if (await confirmDialog({ title: 'Excluir livro', message: `Excluir “${b.title}” com todas as páginas, imagens e anexos? O livro vai para a Lixeira do COGITO (dá para restaurar em Arquivos → Lixeira).`, confirmText: 'Excluir livro', danger: true })) await deleteBook(b.id); } },
                     ]}
                   ><MoreHorizontal size={16} /></Menu>
                 </span>

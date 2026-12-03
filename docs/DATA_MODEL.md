@@ -19,7 +19,9 @@ Documentos/COGITO/
   Biblioteca/               PDFs de consulta + biblioteca.json (títulos)
   Fontes/                   fontes do usuário
   Bestiario/fundos/         imagens de fundo do Bestiário (sem uso desde a 1.0; fica intocada — ADR-015)
-  Lixeira/                  itens apagados (movidos, com data no nome)
+  Lixeira/                  itens excluídos: <id>-AAAAMMDD-HHMMSS/ (a pasta inteira) e, ao lado,
+                            <id>-AAAAMMDD-HHMMSS.json (ficha: tipo, nome, origem, data) — desde a 1.0-e
+  .cogito/                  indice.json (refeito a cada listagem) e estado.json (+ .bak: favoritos e aberturas) — 1.0-e
 <userData do Electron>/
   recuperacao/<livro-id>.json   cópia de emergência quando a gravação normal falha
   Dictionaries/                 dicionário pt-BR do corretor

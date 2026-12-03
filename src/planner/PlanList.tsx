@@ -1,6 +1,6 @@
 /* Área Planejador da tela inicial: as campanhas guardadas neste computador, cada uma com ícone, cor, nome, descrição e foto. */
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { FolderOpen, ImagePlus, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
+import { Copy, FolderOpen, ImagePlus, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { api, errorText } from '../api';
 import { Modal, confirmDialog, fmtDate } from '../components/ui';
 import { toast } from '../store';
@@ -43,7 +43,7 @@ function PlanDialog({ meta, onClose, onSaved }: { meta: PlanMeta | null; onClose
     } catch (e) { toast(errorText(e), 'error'); }
   };
   const cancel = async () => {
-    if (createdHere && current) await api.planDelete(current.id).catch(() => {});
+    if (createdHere && current) await api.planDelete(current.id, true).catch(() => {});
     onClose();
   };
   return (
@@ -125,8 +125,12 @@ export function PlanList() {
   const [selId, setSelId] = useState<string | null>(null);
   const refresh = () => api.planList().then(setItems, (e) => { setItems([]); toast(errorText(e), 'error'); });
   useEffect(() => { void refresh(); }, []);
+  const duplicate = async (m: PlanMeta) => {
+    try { const r = await api.objectsDuplicate('campanha', m.id); toast(`Cópia criada: ${r.title}.`, 'ok'); await refresh(); setSelId(r.id); void refreshObjects(); }
+    catch (e) { toast(`Não foi possível duplicar: ${errorText(e)}`, 'error'); }
+  };
   const remove = async (m: PlanMeta) => {
-    if (!(await confirmDialog({ title: 'Excluir campanha', message: `Excluir “${m.name}” com o quadro e as imagens? A pasta vai para a lixeira do computador.`, confirmText: 'Excluir', danger: true }))) return;
+    if (!(await confirmDialog({ title: 'Excluir campanha', message: `Excluir “${m.name}” com o quadro e as imagens? A pasta vai para a Lixeira do COGITO (dá para restaurar em Arquivos → Lixeira).`, confirmText: 'Excluir', danger: true }))) return;
     try { await api.planDelete(m.id); if (selId === m.id) setSelId(null); void refresh(); } catch (e) { toast(errorText(e), 'error'); }
   };
   const all = items ?? [];
@@ -248,6 +252,7 @@ export function PlanList() {
                 <span className="grow" />
                 <button className="pd-round" title="Editar capa" onClick={() => setDialog({ meta: sel })}><Pencil size={15} /></button>
                 <button className="pd-round" title="Abrir pasta" onClick={() => { void api.planOpenFolder(sel.id); }}><FolderOpen size={15} /></button>
+                <button className="pd-round" title="Duplicar" aria-label="Duplicar" onClick={() => { void duplicate(sel); }}><Copy size={15} /></button>
                 <button className="pd-round danger" title="Excluir" onClick={() => { void remove(sel); }}><Trash2 size={15} /></button>
                 <button className="pd-pill-btn lime" onClick={() => { void openPlan(sel.id); }}>Abrir quadro</button>
               </div>

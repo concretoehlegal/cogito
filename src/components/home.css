@@ -90,3 +90,6 @@
 .arq-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .arq-kind, .arq-when { color: var(--hub-ink2); font-size: 12.5px; white-space: nowrap; text-transform: uppercase; }
 .book-card .book-fav { position: absolute; top: 18px; left: 18px; background: rgba(0, 0, 0, .35); }
+.arq-static { cursor: default; }
+.arq-static:hover { border-color: transparent; }
+.arq-restore { flex: none; margin-right: 4px; }
