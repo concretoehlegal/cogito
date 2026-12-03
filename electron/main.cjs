@@ -13,6 +13,7 @@ const crypto = require('node:crypto');
 const { Readable } = require('node:stream');
 const { createPlanner } = require('./planner.cjs');
 const { createWorkspace } = require('./core/workspace.cjs');
+const { createBackup10 } = require('./core/backup10.cjs');
 
 const DEV_URL = process.env.COGITO_DEV_URL || '';
 const DIST = path.join(__dirname, '..', 'dist');
@@ -630,6 +631,9 @@ if (!app.requestSingleInstanceLock()) {
     registerIpc();
     planner.registerIpc(handle);
     workspace.register(handle);
+    // Cópia de segurança antes da primeira abertura da 1.0 (ADR-004): a interface pede ao abrir; só acontece uma vez.
+    const backup10 = createBackup10({ dataDir: DATA });
+    handle('backup:run10', async () => { const r = await backup10.run(); if (r.dest) approvedExportPaths.add(r.dest); return r; });
     createWindow();
   });
   app.on('window-all-closed', () => app.quit());

@@ -38,6 +38,9 @@ Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app
 - **Lixeira do COGITO**: excluir um livro ou campanha agora vai para Arquivos → Lixeira, de onde dá para restaurar;
   esvaziar manda para a lixeira do Windows. **Duplicar** livros e campanhas (com imagens e anexos).
 
+- **Cópia de segurança antes da 1.0**: na primeira abertura, o COGITO copia a pasta `Documentos\COGITO` inteira para
+  `COGITO-copia-antes-da-1.0-<data>`, confere e avisa onde ficou. Nada é movido.
+
 ### Visual
 - **Identidade nova em todo o app**: estilo terminal, com IBM Plex Mono na interface, cantos retos, sombras duras,
   preto, branco e suas variações (creme no tema claro) e o **verde-oliva** como único destaque. O verde-limão saiu do

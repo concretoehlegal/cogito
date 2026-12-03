@@ -67,6 +67,11 @@ export interface CogitoApi {
   trashList(): Promise<TrashItem[]>;
   trashRestore(entry: string): Promise<{ kind: 'livro' | 'campanha'; id: string; title: string }>;
   trashEmpty(): Promise<number>;
+  /**
+   * Cópia de segurança antes da primeira abertura da 1.0 (ADR-004). 'feita' (com `fresh` se acabou de ser feita),
+   * 'nada' (sem dados), 'sem-espaco' ou 'falhou' (tenta de novo na próxima abertura).
+   */
+  backupRun10(): Promise<{ state: 'feita' | 'nada' | 'sem-espaco' | 'falhou'; fresh: boolean; dest?: string; files?: number; bytes?: number; need?: number; free?: number; motivo?: string }>;
   planCreate(meta: { name: string; description?: string; icon?: string; color?: string }): Promise<PlanMeta>;
   planLoad(id: string): Promise<Plan>;
   planSave(plan: Plan): Promise<{ savedAt: number }>;

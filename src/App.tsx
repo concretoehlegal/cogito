@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { CheckCircle2, Info, Loader2, X, XCircle } from 'lucide-react';
-import { api } from './api';
+import { api, formatBytes } from './api';
 import { Home } from './components/Home';
 import { flushPlan, loadRpg, useRpgDoc } from './rpgBridge';
 
@@ -29,7 +29,7 @@ import './game/game.css';
 import { DialogHost, confirmDialog } from './components/ui';
 import { loadUserFonts } from './lib/fonts';
 import { playClick } from './lib/sound';
-import { dismissToast, saveNow, setPrefs, useApp } from './store';
+import { dismissToast, saveNow, setBusy, setPrefs, toast, useApp } from './store';
 
 function Toasts() {
   const toasts = useApp((s) => s.toasts);
@@ -93,6 +93,23 @@ export function App() {
     const onBlur = () => { void saveNow(); };
     window.addEventListener('blur', onBlur);
     return () => window.removeEventListener('blur', onBlur);
+  }, []);
+
+  // Cópia de segurança antes da 1.0 (ADR-004): na primeira abertura desta versão, copia a pasta de dados inteira. Se
+  // demorar, a tela fica ocupada para ninguém editar no meio da cópia.
+  useEffect(() => {
+    const wait = window.setTimeout(() => setBusy('Fazendo uma cópia de segurança dos seus arquivos antes da 1.0…'), 300);
+    api.backupRun10().then((r) => {
+      if (!r.fresh) return;
+      if (r.state === 'feita' && r.dest) {
+        const dest = r.dest;
+        toast(`Cópia de segurança antes da 1.0: ${r.files} arquivo(s), ${formatBytes(r.bytes ?? 0)}, em ${dest}. Pode apagá-la quando quiser.`, 'ok', { label: 'Mostrar na pasta', run: () => { void api.showInFolder(dest); } });
+      } else if (r.state === 'sem-espaco') {
+        toast(`Não há espaço para a cópia de segurança antes da 1.0 (precisa de ${formatBytes(r.need ?? 0)}, há ${formatBytes(r.free ?? 0)}). Libere espaço: o COGITO tenta de novo na próxima abertura.`, 'error');
+      } else if (r.state === 'falhou') {
+        toast(`A cópia de segurança antes da 1.0 não deu certo (${r.motivo}). O COGITO tenta de novo na próxima abertura.`, 'error');
+      }
+    }, () => {}).finally(() => { window.clearTimeout(wait); setBusy(null); });
   }, []);
 
   // Extensão RPG (ADR-016): na primeira abertura, liga se já houver campanhas; desligada, as abas de campanha fecham.

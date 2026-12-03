@@ -44,6 +44,7 @@ contextBridge.exposeInMainWorld('cogito', {
   objectsList: call('objects:list'),
   objectsFavorite: call('objects:favorite'),
   objectsTouch: call('objects:touch'),
+  backupRun10: call('backup:run10'),
   objectsDuplicate: call('objects:duplicate'),
   trashList: call('trash:list'),
   trashRestore: call('trash:restore'),

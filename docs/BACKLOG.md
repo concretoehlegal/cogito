@@ -35,7 +35,7 @@ passando) → **concluído** (testado, documentado e entregue). Atualize a cada 
 | Recentes e favoritos (livros e campanhas juntos) | testado | 1.0-e; seção "/ Arquivos" na Início e no trilho (`[@]`, `[+]`); estrela nos cartões de livro e nas linhas de campanha (`src/core/FavStar.tsx`); abrir registra o acesso; campanhas só com o RPG ligado; roteiro `arquivos` (11 verificações) |
 | Lixeira própria com restauração; duplicar livros e campanhas | testado | 1.0-e; excluir move para `Lixeira/<id>-<data>` com ficha ao lado; `[x] Lixeira` restaura (mesmo id) e esvazia para a lixeira do sistema; itens antigos da pasta reconhecidos; duplicar com id novo e "(cópia)", imagens apontando para a cópia, sem backups; 4 testes de unidade e roteiro `lixeira` (12 verificações) |
 | Referências `cogito://obj/<id>` | planejado | 1.1 (decidido em 2026-12-03: entra quando houver links entre documentos; o registro já abre por id) |
-| Cópia de segurança antes da primeira abertura da 1.0 | planejado | 1.0-e (ADR-004) |
+| Cópia de segurança antes da primeira abertura da 1.0 | testado | 1.0-e (ADR-004); `electron/core/backup10.cjs`: cópia completa para `COGITO-copia-antes-da-1.0-<data>` ao lado da pasta de dados, conferida (arquivos e bytes), uma vez só; sem espaço avisa e tenta de novo; `.cogito` fica de fora; 5 testes de unidade e roteiro `copia-1.0` (9 verificações) |
 | Configurações em arquivo (migradas do localStorage) | planejado | 1.0-f |
 | Interfaces locais de Conta e Planos (sem rede) | planejado | 1.0-f (ADR-012) |
 | Versão 1.0.0 publicada | planejado | 1.0-g |

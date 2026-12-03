@@ -11,6 +11,13 @@ Aplicativo para **Windows** com duas áreas que já funcionam, abertas a partir 
 
 Tudo fica neste computador: não há contas, internet nem servidor.
 
+## Cópia de segurança antes da 1.0
+
+Na primeira vez que esta versão abre, o COGITO copia a pasta `Documentos\COGITO` inteira para
+`Documentos\COGITO-copia-antes-da-1.0-<data>` e confere a cópia. Um aviso mostra onde ela ficou (com **Mostrar na
+pasta**). Ela é só sua: pode apagá-la quando quiser. Se faltar espaço no disco, o aviso diz quanto é preciso e o
+COGITO tenta de novo na próxima abertura.
+
 ## Extensões
 
 O **RPG** (campanhas do Planejador, sistema de regras, fichas e cartas; no Escritor, os blocos de RPG, a tabela de

@@ -36,6 +36,9 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
   continuam iguais; o registro de objetos aponta para as pastas atuais. Antes da primeira abertura da 1.0, cópia de
   segurança completa de `Documentos/COGITO` (cópia, nunca mover), com verificação. Ver `MIGRATION.md`.
 
+- **Atualização (2026-12-03):** confirmada a cópia **completa** (inclusive a Biblioteca de PDFs). Feita em
+  `electron/core/backup10.cjs`; a pasta `.cogito`, criada pela própria 1.0, fica de fora.
+
 ## ADR-005 — Testes de interface e linter no repositório
 - **Estado:** aprovada (2026-11-25), com ajuste no linter (ADR-005b).
 - **Decisão:** os roteiros de teste de interface (Playwright controlando o Electron) passam a viver em `tests/e2e` e a
