@@ -25,6 +25,13 @@ campanhas abertos por último neste computador; `[+] Favoritos`, os marcados com
 nas linhas de campanha. Um clique abre o documento na aba dele. Campanhas só aparecem com o RPG ligado. Favoritos e
 recentes ficam em `Documentos\COGITO\.cogito` e acompanham a pasta numa cópia de segurança.
 
+**Lixeira** (`[x]`): excluir um livro ou campanha move a pasta para `Documentos\COGITO\Lixeira`. Ali dá para
+**Restaurar** (volta igual, no mesmo lugar) ou **Esvaziar lixeira** (com confirmação; os itens vão para a lixeira do
+Windows). Nada sai da lixeira sozinho.
+
+**Duplicar**: no menu do livro (`…` no cartão) e nos botões da campanha. A cópia leva imagens, anexos e arquivos, e
+ganha "(cópia)" no nome.
+
 ## Tela Início
 
 O app sempre abre na **Início**: uma constelação com o **Cogito** — o mascote, um olho em pixel art com bracinhos e
@@ -102,7 +109,8 @@ Para copiar seus livros para outro computador ou fazer um backup externo, basta 
 - Backups automáticos: ao abrir o livro e a cada 5 minutos de trabalho (ficam os 40 mais recentes). Restaure em ⚙ › Backups.
 - Se o arquivo principal estiver ilegível, o COGITO abre a cópia mais recente e avisa.
 - Se não for possível gravar na pasta do livro, uma cópia de recuperação é guardada em `%APPDATA%\COGITO\recuperacao`.
-- Livros, anexos e PDFs excluídos vão para a Lixeira do Windows.
+- Livros e campanhas excluídos vão para a Lixeira do COGITO (Arquivos → Lixeira), de onde dá para restaurar; anexos e
+  PDFs da biblioteca excluídos vão para a Lixeira do Windows.
 
 ## Visual e fontes
 
