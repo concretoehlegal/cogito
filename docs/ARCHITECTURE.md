@@ -83,9 +83,9 @@ Um módulo desligado não é carregado.
   abrir, fechar, gravar).
 - O contrato real (`ModuleManifest` em `src/core/modules.ts`) tem id, nomes, tecla, pilar ou extensão, versão em que
   chega, o que oferece (`offers`: área, blocos de RPG, tabela de rolagem, dados) e permissões (`requires`). Ainda não
-  tem `load` nem `kinds`: o RPG carrega sob demanda pela ponte; a Escrita continua no pacote principal e nas pastas de
-  hoje (`src/components`, `src/editor`, `src/export`). Movê-la para `src/modules/writer` e carregá-la sob demanda está
-  no BACKLOG.
+  tem `load` nem `kinds`: o RPG carrega sob demanda pela ponte e a tela do Escritor por `React.lazy` no `App`. O código
+  da Escrita continua nas pastas de hoje (`src/components`, `src/editor`, `src/export`); movê-lo para
+  `src/modules/writer` está no BACKLOG.
 
 ### Referências entre objetos
 Cada objeto tem um id persistente (ex.: `livro-…`, `plano-…`). Referências internas usam `cogito://obj/<id>`, que não
@@ -93,7 +93,8 @@ quebram ao renomear ou mover. Os links `[[Título]]` do Planejador continuam fun
 
 ## 3. Desempenho (metas iniciais da 1.0)
 - JS inicial menor que o atual (~1,6 MB), com cada módulo carregado só ao abrir. Medido na 1.0-d: 1.551,5 kB →
-  1.411,2 kB com o RPG em pacote à parte; o resto é quase todo o Escritor.
-- Nenhum motor de edição carregado na inicialização (ainda não: o TipTap do Escritor está no pacote principal).
+  1.411,2 kB com o RPG à parte → **265,9 kB** com o Escritor à parte (pacotes sob demanda: Escritor 1.143,1 kB; RPG
+  54,6 + 77,6 + 12,2 kB).
+- Nenhum motor de edição carregado na inicialização: feito na 1.0-d (o TipTap só carrega ao abrir um livro).
 - Listas extensas virtualizadas (recentes, arquivos, quadros grandes) — a partir de quando passarem de algumas centenas de itens.
 Métricas finas (tempo de abertura, memória) serão definidas medindo o app no computador de referência.

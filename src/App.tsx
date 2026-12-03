@@ -1,9 +1,12 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { CheckCircle2, Info, Loader2, X, XCircle } from 'lucide-react';
 import { api } from './api';
-import { EditorScreen } from './components/EditorScreen';
 import { Home } from './components/Home';
 import { flushPlan, loadRpg, useRpgDoc } from './rpgBridge';
+
+// A tela do Escritor (pilar Escrita: editor TipTap, exportação PDF e DOCX) também fica num pacote à parte, carregado ao
+// abrir um livro (ADR-016, "Escrita como módulo").
+const EditorScreen = lazy(() => import('./components/EditorScreen').then((m) => ({ default: m.EditorScreen })));
 
 // O Planejador (extensão RPG) fica num pacote separado, carregado só ao abrir uma campanha (ADR-016).
 const PlanScreen = lazy(async () => { await loadRpg(); const m = await import('./planner/PlanScreen'); return { default: m.PlanScreen }; });
@@ -150,7 +153,7 @@ export function App() {
   return (
     <>
       <Shell tabs={tabs} info={info} rail={rail}>
-        {screen === 'home' ? <Home /> : screen === 'plano' ? <Suspense fallback={<div className="lazy-wait">Carregando o RPG…</div>}><PlanScreen /></Suspense> : <EditorScreen />}
+        {screen === 'home' ? <Home /> : screen === 'plano' ? <Suspense fallback={<div className="lazy-wait">Carregando o RPG…</div>}><PlanScreen /></Suspense> : <Suspense fallback={<div className="lazy-wait">Carregando a Escrita…</div>}><EditorScreen /></Suspense>}
       </Shell>
       {settings && <Settings onClose={() => setSettings(false)} />}
       <DialogHost />

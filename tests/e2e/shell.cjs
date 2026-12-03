@@ -17,12 +17,16 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   const region = await win.evaluate(() => [getComputedStyle(document.querySelector('.shell-top')).webkitAppRegion, getComputedStyle(document.querySelector('.shell-theme')).webkitAppRegion, parseFloat(getComputedStyle(document.querySelector('.shell-top')).paddingRight)]);
   ok('barra superior arrasta a janela; botões não; espaço para os botões do Windows', region[0] === 'drag' && region[1] === 'no-drag' && region[2] >= 140, JSON.stringify(region));
   ok('sem a faixa de título antiga', (await win.locator('.titlestrip').count()) === 0);
+  // pacotes JS na página (o Vite põe um <script> ou <link rel=modulepreload> para cada pacote que carrega)
+  const chunks = () => win.evaluate(() => [...document.querySelectorAll('script[src], link[rel=modulepreload]')].map((e) => (e.src || e.href).split('/').pop()));
+  ok('Escrita (editor e exportação) não carrega na Início', !(await chunks()).some((n) => n.startsWith('EditorScreen-')), (await chunks()).join(' '));
   ok('Início sem o trilho (ela tem a navegação completa)', (await win.locator('.shell-rail').count()) === 0);
 
   // livro: abre numa aba; o salvamento aparece na barra de status; a aba fecha gravando
   await openArea(win, 'Escrita');
   await win.click('text=Novo livro >> nth=0'); await win.fill('.modal input', 'Diário de Bordo'); await win.click('.modal >> text=Criar livro');
   await win.waitForSelector('.page-content');
+  ok('Escrita carrega ao abrir o livro', (await chunks()).some((n) => n.startsWith('EditorScreen-')));
   ok('livro abre numa aba ativa', (await tabs()).join('|') === '[~] Início|[#] Diário de Bordo' && (await active()) === '[#] Diário de Bordo');
   ok('salvamento na barra de status', /Salv/.test(await win.locator('.shell-info').textContent()));
   ok('Escritor sem o botão do logo no trilho', (await win.locator('.rail-logo').count()) === 0);

@@ -50,8 +50,8 @@ Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app
 - Testes de interface (Playwright controlando o Electron) agora no repositório: 12 roteiros cobrindo início, Escritor,
   Planejador, sistema de regras e enfeites (`npm run test:e2e`), e um job próprio no CI.
 - Linter (oxlint) sem nenhum aviso, também no CI; código sem uso removido.
-- O código do RPG (Planejador, sistema de regras, cartas) virou um pacote à parte, carregado só ao abrir as campanhas:
-  o app abre com 140 kB a menos de JavaScript.
+- O código do RPG (Planejador, sistema de regras, cartas) e o do Escritor (editor, exportação PDF e DOCX) viraram
+  pacotes à parte, carregados só ao abrir uma campanha ou um livro: o app abre com 266 kB de JavaScript em vez de 1,55 MB.
 - O teste de interface de fechar o app ficou estável: espera o campo do nome ganhar o foco antes de digitar.
 
 ## [0.17.0] — 2026-11-18 · Qualquer sistema
