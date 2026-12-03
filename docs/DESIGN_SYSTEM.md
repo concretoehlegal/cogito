@@ -21,6 +21,7 @@ Vale sobre tudo o que está abaixo, inclusive a identidade do ADR-017, fora do q
 - **8 bits e estilo terminal só no quadro da constelação** (IBM Plex Mono, planetas e Cogito em pixel, sombra dura
   `--shadow-hard`); o logo pequeno da barra superior continua sendo o Cogito em pixel.
 - **Moldura** (ADR-020): áreas num balão centralizado no alto; abas dos documentos numa coluna à esquerda.
+- **Barra de status**: frases comuns, de uma vez ("Abrindo Escrita"); dicas de uma tela (`hint`) somem ao sair dela.
 - Protótipo de referência: artefato "COGITO — visual novo (ADR-019)".
 
 ## Identidade (ADR-017, aprovada em 2026-12-02)
@@ -111,7 +112,7 @@ estado vazio, indicador de carregamento, seletor de ícones (`IconPicker`).
 Feito: barra superior (Cogito; balão centralizado com as áreas, Arquivos e Configurações; tema; área de arrastar com
 espaço para os botões do Windows), coluna das abas dos documentos à esquerda com a conta local embaixo, barra de status
 (sistema local, salvamento do documento, resposta da última ação, versão) — `src/core/Shell.tsx` —
-e painel direito recolhível com o mesmo botão (`[»]`/`[«]`) e atalho (`Ctrl+.`) — `src/core/PanelToggle.tsx`. Planejado abaixo; o que
+e painel direito recolhível com o mesmo botão ("Painel", com ícone) e atalho (`Ctrl+.`) — `src/core/PanelToggle.tsx`. Planejado abaixo; o que
 depende de etapas futuras fica oculto até existir.
 Barra superior (marca, abas abertas, navegação, busca universal, ações, controles da janela) · barra lateral esquerda
 (Início, Arquivos, Recentes, Favoritos, Lixeira; ferramentas; Configurações, Perfil, Plano, Ajuda) · área central ·

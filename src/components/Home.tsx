@@ -18,7 +18,7 @@ import { Arquivos } from './Arquivos';
 import { Lixeira } from './Lixeira';
 import { FavStar } from '../core/FavStar';
 import { refreshObjects } from '../core/objects';
-import { say } from '../core/status';
+import { clearHint, hint, say } from '../core/status';
 import { toggleTheme } from '../core/Shell';
 import { Settings } from './Settings';
 import { IconLibrary } from './icons';
@@ -60,7 +60,6 @@ const TITLE: Record<HomeTab, string> = {
 const ARQ: { tab: HomeTab; label: string }[] = [{ tab: 'recentes', label: 'Recentes' }, { tab: 'favoritos', label: 'Favoritos' }, { tab: 'lixeira', label: 'Lixeira' }];
 /** Área da tela inicial que cada pilar abre (os que ainda não existem não abrem nada). */
 const TAB_OF: Partial<Record<Pillar['id'], HomeTab>> = { escrita: 'livros', rpg: 'planejador' };
-const lower = (t: string) => t.toLowerCase();
 
 /** Lista de campanhas (extensão RPG): pacote separado, carregado só quando aberta (ADR-016). */
 const PlanList = lazy(async () => { await loadRpg(); const m = await import('../planner/PlanList'); return { default: m.PlanList }; });
@@ -75,6 +74,8 @@ export function Home() {
   const books = useApp((s) => s.books);
   const loaded = useApp((s) => s.booksLoaded);
   const tab = useApp((s) => s.homeTab);
+  // As dicas da constelação não ficam na barra de status depois de sair da Início.
+  useEffect(() => (tab === 'inicio' ? clearHint : undefined), [tab]);
   // Módulos visíveis como planetas: os pilares e as extensões ligadas (ADR-016).
   const ext = useExtensions();
   const PILLARS = useMemo(() => pillarsOf(visibleModules(ext)), [ext]);
@@ -104,7 +105,7 @@ export function Home() {
 
   const open = (p: Pillar) => {
     const to = TAB_OF[p.id];
-    if (to) { setHomeTab(to); say(`> abrindo ${lower(p.name)}`); } else say(`> erro: ${lower(p.name)} chega na versão ${p.plannedFor}`);
+    if (to) { setHomeTab(to); say(`Abrindo ${p.name}`); } else say(`${p.name} chega na versão ${p.plannedFor}`);
   };
   return (
     <div className={`home hub home-${tab}`}>
@@ -127,7 +128,7 @@ export function Home() {
               </nav>
             )}
           </div>
-          {tab === 'inicio' ? <Constellation pillars={PILLARS} onOpen={open} onSay={say} xmas={xmas} /> : (
+          {tab === 'inicio' ? <Constellation pillars={PILLARS} onOpen={open} onSay={hint} xmas={xmas} /> : (
           <div className="hub-page">
           <div className="home-inner">
           {tab === 'lixeira' ? <Lixeira /> : tab === 'recentes' || tab === 'favoritos' ? <Arquivos mode={tab} /> : tab === 'planejador' ? <Suspense fallback={<div className="lazy-wait">Carregando o RPG…</div>}><PlanList /></Suspense> : (<>
@@ -143,7 +144,7 @@ export function Home() {
             <div className="empty-state home-empty">
               <BookOpen size={40} strokeWidth={1.2} />
               <h3>Nenhum livro ainda</h3>
-              <p>Crie seu primeiro livro de RPG para começar a escrever.</p>
+              <p>Crie seu primeiro livro para começar a escrever.</p>
               <button className="btn primary" onClick={() => setCreating(true)}><Plus size={15} /> Novo livro</button>
             </div>
           )}

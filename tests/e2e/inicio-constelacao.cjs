@@ -11,7 +11,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await size(1600, 960);
   await win.waitForSelector('.hub-node'); await sleep(500);
   const crumb = () => win.locator('.hub-crumb').textContent();
-  const say = async () => { await sleep(900); return win.locator('.shell-say').textContent(); };
+  const say = async () => { await sleep(200); return win.locator('.shell-say').textContent(); };
   ok('abre na Início', (await crumb()) === 'Início');
   await waitPref(win, 'rpg');
   ok('pasta nova: RPG desligado, quatro planetas', (await win.locator('.hub-node').count()) === 4 && (await win.locator('.hub-node[data-pillar="rpg"]').count()) === 0);
@@ -45,18 +45,23 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await win.locator('.hub-node[data-pillar="financas"]').hover();
   ok('passar o mouse destaca a ligação', (await win.locator('.hub-links path.hot').count()) === 1);
   await win.locator('.hub-node[data-pillar="financas"]').click({ force: true });
-  ok('Finanças ainda não abre e diz quando chega', (await crumb()) === 'Início' && (await say()) === '> erro: finanças chega na versão 1.2');
+  ok('Finanças ainda não abre e diz quando chega', (await crumb()) === 'Início' && (await say()) === 'Finanças chega na versão 1.2');
   await shot(win, 'in02-indisponivel');
 
   // Escrita e RPG abrem as listas; dá para voltar
   await win.locator('.hub-node[data-pillar="escrita"]').click(); await win.waitForSelector('.home-head');
-  ok('planeta Escrita abre a lista de livros', (await crumb()) === 'Escrita' && (await win.locator('text=Novo livro').count()) >= 1);
+  ok('planeta Escrita abre a lista de livros', (await crumb()) === 'Escrita' && (await win.locator('text=Novo livro').count()) >= 1 && (await say()) === 'Abrindo Escrita');
   await win.click('.shell-nav-item[data-nav="inicio"]'); await win.waitForSelector('.hub-node');
   ok('Início no balão volta à constelação', (await crumb()) === 'Início');
   await win.locator('.hub-node[data-pillar="rpg"]').click(); await win.waitForSelector('.pd-head');
   ok('planeta RPG abre as campanhas, com o destaque do RPG', (await crumb()) === 'RPG' && (await win.evaluate(() => document.documentElement.dataset.module)) === 'rpg');
   await win.click('.shell-nav-item[data-nav="inicio"]'); await win.waitForSelector('.hub-node');
   ok('na Início o destaque do RPG sai', (await win.evaluate(() => document.documentElement.dataset.module)) === undefined);
+  await win.locator('.hub-node[data-pillar="escrita"]').hover();
+  ok('a dica do planeta aparece na barra de status', (await say()) === 'Abrir Escrita · Livros / Textos');
+  await win.click('.shell-nav-item[data-nav="escrita"]'); await win.waitForSelector('.home-head');
+  ok('ao sair da Início a dica some da barra de status', (await say()) === 'Pronto');
+  await win.click('.shell-nav-item[data-nav="inicio"]'); await win.waitForSelector('.hub-node');
 
   // [T] troca o tema e a troca é lembrada (preferência que já existia)
   await win.mouse.click(5, 300); await win.keyboard.press('t'); await sleep(300);

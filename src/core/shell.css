@@ -79,8 +79,9 @@
 @media (max-width: 1000px) { .shell-name, .shell-ver { display: none; } }
 
 /* ── painel direito recolhível (mesmo botão no Escritor e no Planejador) ── */
-.panel-toggle-r { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px; border: 1px solid var(--line-2); background: none; color: var(--text-1); font: 500 12.5px/1 var(--font-ui); text-transform: uppercase; white-space: nowrap; flex: none; }
-.panel-toggle-r:hover, .panel-toggle-r:focus-visible { border-color: var(--text-1); outline: none; }
+.panel-toggle-r { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid var(--line-1); border-radius: var(--radius-m); background: none; color: var(--text-2); font: 500 12.5px/1 var(--font-ui); white-space: nowrap; flex: none; }
+.panel-toggle-r:hover { background: var(--surface-3); color: var(--text-1); }
+.panel-toggle-r:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .lazy-wait { display: grid; place-items: center; height: 100%; min-height: 120px; color: var(--text-2); font: 500 13px/1 var(--font-ui); }
 
 /* ── favoritos e arquivos (1.0-e) ── */

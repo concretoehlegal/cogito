@@ -1,8 +1,9 @@
 /*
  * Painel direito recolhível (1.0-c, ADR-018): o mesmo botão e o mesmo atalho em todas as telas de documento.
- * [»] recolhe, [«] mostra; Ctrl+. alterna. Cada módulo guarda se o seu painel está aberto.
+ * O ícone de painel recolhe ou mostra; Ctrl+. alterna. Cada módulo guarda se o seu painel está aberto.
  */
 import { useEffect, useRef } from 'react';
+import { PanelRightClose, PanelRightOpen } from 'lucide-react';
 
 export const PANEL_SHORTCUT = 'Ctrl+.';
 
@@ -12,7 +13,7 @@ export function PanelToggle({ open, onToggle, label = 'Painel' }: { open: boolea
       type="button" className="panel-toggle-r" aria-expanded={open}
       title={`${open ? 'Recolher' : 'Mostrar'} o painel (${PANEL_SHORTCUT})`} onClick={onToggle}
     >
-      {open ? '[»]' : '[«]'} <span>{label}</span>
+      {open ? <PanelRightClose size={15} /> : <PanelRightOpen size={15} />}<span>{label}</span>
     </button>
   );
 }

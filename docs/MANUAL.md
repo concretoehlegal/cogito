@@ -68,8 +68,9 @@ não ficam guardadas ao fechar o app. Embaixo da coluna, o cartão **Uso local, 
 coluna mostra só os ícones.
 
 O **painel da direita** (Inserir, Dados… no Escritor; a ficha selecionada no Planejador) recolhe e volta com o botão
-`[»]`/`[«]` ou com `Ctrl+.`. No Escritor ele reabre na mesma aba; no Planejador, o app lembra se você o deixou recolhido. No canto direito do alto, o botão da **lua** (ou do **sol**) troca o tema claro e escuro em qualquer tela. Embaixo,
-a **barra de status** mostra se o documento está salvo, a resposta da última ação e a versão do app.
+**Painel** (no alto, à direita) ou com `Ctrl+.`. No Escritor ele reabre na mesma aba; no Planejador, o app lembra se você o deixou recolhido. No canto direito do alto, o botão da **lua** (ou do **sol**) troca o tema claro e escuro em qualquer tela. Embaixo,
+a **barra de status** mostra se o documento está salvo, a resposta da última ação (por exemplo, "Abrindo Escrita") e a
+versão do app. Na Início, ela também diz o que cada planeta abre quando você passa o mouse sobre ele.
 
 Acima da constelação, o título **Início** e o botão **Pasta dos dados** (abre `Documentos\COGITO` no Explorador). O
 quadro da constelação é o único lugar em estilo terminal e 8 bits; a barra de status responde como um terminal

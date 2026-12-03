@@ -25,7 +25,7 @@ Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app
 - **Nova moldura em todas as telas**: as áreas (Início, Escrita, RPG, Arquivos, Configurações e as que ainda vão
   chegar) num **balão centralizado no alto**; à esquerda, as **abas** dos livros e campanhas abertos, vários ao mesmo
   tempo; trocar de aba grava o documento atual; `×` fecha (grava antes); `Ctrl+Tab`, `Ctrl+Shift+Tab` e `Ctrl+W`; o
-  painel da direita recolhe com `[»]`
+  painel da direita recolhe com o botão **Painel**
   ou `Ctrl+.`, no Escritor e no Planejador; o tema troca de qualquer lugar; a barra de status mostra se está salvo. Saem o botão do logo no
   Escritor e o "← Campanhas" do Planejador, que as abas substituem.
 
@@ -59,6 +59,9 @@ Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app
 - **Início mais limpa**: título da área, a constelação (o único lugar em estilo terminal e 8 bits) e o botão **Pasta
   dos dados**; a navegação lateral saiu (o balão do alto faz esse papel). **Arquivos** tem Recentes, Favoritos e
   Lixeira num seletor em balão.
+- **Sem rótulos de terminal fora da constelação**: o painel da direita recolhe com o botão **Painel**; a barra de
+  status responde em frases comuns ("Abrindo Escrita", "Finanças chega na versão 1.2") e as dicas da Início somem ao
+  sair dela; campos, seletores e controles do RPG, dos dados e das Configurações com cantos arredondados.
 - **Design System**: cores, raios, tipografia e espaçamento vêm de um conjunto único de tokens, nos temas claro e escuro.
 - Botões com fundo liso; barra lateral do início sem degradês.
 - **Enfeites de Natal** com três modos: **na época** (de 15 de novembro a 6 de janeiro, o padrão), **sempre** ou

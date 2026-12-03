@@ -25,7 +25,7 @@ export interface Prefs {
   sound: boolean; volume: number; diceAnim: boolean; spell: boolean; uiScale: number; leftWidth: number; rightWidth: number; diceColor: string;
   /** Larguras das barras do Planejador. */
   planLeftWidth: number; planRightWidth: number;
-  /** Painel direito do Planejador aberto (Ctrl+. ou [»] recolhe). */
+  /** Painel direito do Planejador aberto (Ctrl+. ou o botão Painel recolhe). */
   planRightOpen: boolean;
   /**
    * Extensão RPG ligada (ADR-016). Ausente = ainda não decidido: na primeira abertura, liga se a pasta Planejador tiver

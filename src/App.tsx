@@ -169,7 +169,7 @@ export function App() {
     ...visibleModules(ext).map((p): NavItem => ({
       id: p.id, label: p.short, icon: icons[p.id], off: p.plannedFor,
       active: (p.id === 'escrita' && (screen === 'editor' || (onHome && homeTab === 'livros'))) || (p.id === 'rpg' && (screen === 'plano' || (onHome && homeTab === 'planejador'))),
-      onClick: () => { const to = area[p.id]; if (to) void goArea(to); else say(`> ${p.name.toLowerCase()}: em breve, na versão ${p.plannedFor}`); },
+      onClick: () => { const to = area[p.id]; if (to) void goArea(to); else say(`${p.name}: em breve, na versão ${p.plannedFor}`); },
     })),
     { id: 'arquivos', label: 'Arquivos', icon: <Folder size={16} />, sep: true, active: onHome && (homeTab === 'recentes' || homeTab === 'favoritos' || homeTab === 'lixeira'), onClick: () => { void goArea('recentes'); } },
     { id: 'configuracoes', label: 'Configurações', icon: <SlidersHorizontal size={16} />, iconOnly: true, active: settings, onClick: () => setSettings(true) },

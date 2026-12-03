@@ -1,20 +1,22 @@
 /*
- * Linha de status da shell (ADR-017, ADR-018): a resposta em forma de prompt (`> …`) que qualquer tela pode dar.
- * Aparece letra por letra, como num terminal (de uma vez com "reduzir movimento").
+ * Linha de status da shell (ADR-018, ADR-019): a resposta curta que qualquer tela pode dar ("Abrindo Escrita",
+ * "Finanças chega na versão 1.2"). Texto comum, de uma vez — o estilo de terminal fica só no quadro da constelação.
  */
 import { create } from 'zustand';
 
-export const useStatus = create<{ text: string }>(() => ({ text: '> pronto' }));
+export const useStatus = create<{ text: string }>(() => ({ text: 'Pronto' }));
 
-let timer = 0;
 export function say(text: string) {
-  window.clearInterval(timer);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { useStatus.setState({ text }); return; }
-  let i = 0;
-  useStatus.setState({ text: '' });
-  timer = window.setInterval(() => {
-    i++;
-    useStatus.setState({ text: text.slice(0, i) });
-    if (i >= text.length) window.clearInterval(timer);
-  }, 14);
+  useStatus.setState({ text });
+}
+
+/** Dica ligada a uma tela (ex.: o planeta sob o mouse na Início): some ao sair dela, sem apagar a resposta de uma ação. */
+let hinted = '';
+export function hint(text: string) {
+  hinted = text;
+  say(text);
+}
+export function clearHint() {
+  if (hinted && useStatus.getState().text === hinted) say('Pronto');
+  hinted = '';
 }

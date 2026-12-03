@@ -14,13 +14,12 @@ interface Props {
   pillars: Pillar[];
   /** Abrir um pilar que já existe (Escrita, RPG). */
   onOpen: (p: Pillar) => void;
-  /** Resposta para a barra de status (`> …`). */
+  /** Resposta para a barra de status. */
   onSay: (text: string) => void;
   /** Enfeites de Natal ligados: as luzinhas ficam só aqui dentro do quadro (ADR-019). */
   xmas?: boolean;
 }
 
-const lower = (t: string) => t.toLowerCase();
 
 export function Constellation({ pillars: PILLARS, onOpen, onSay, xmas }: Props) {
   const stage = useRef<HTMLDivElement>(null);
@@ -34,7 +33,7 @@ export function Constellation({ pillars: PILLARS, onOpen, onSay, xmas }: Props) 
   const [lay, setLay] = useState<Layout | null>(null);
   const [hot, setHot] = useState<Pillar | null>(null);
 
-  useEffect(() => { onSay('> pronto. passe o mouse sobre um planeta'); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { onSay('Pronto. Passe o mouse sobre um planeta'); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Tamanho do quadro e dos cartões (a fonte pode terminar de carregar depois e mudar a altura deles).
   useEffect(() => {
@@ -97,7 +96,7 @@ export function Constellation({ pillars: PILLARS, onOpen, onSay, xmas }: Props) 
   const centerOf = (i: number) => { const r = canvases.current[i]?.getBoundingClientRect(); return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; };
   const enter = (p: Pillar) => {
     setHot(p);
-    onSay(isOpen(p) ? `> abrir ${lower(p.name)} · ${lower(p.sub)}` : `> ${lower(p.name)}: em breve, na versão ${p.plannedFor}`);
+    onSay(isOpen(p) ? `Abrir ${p.name} · ${p.sub}` : `${p.name}: em breve, na versão ${p.plannedFor}`);
   };
   const leave = (p: Pillar) => setHot((h) => (h === p ? null : h));
   const press = (p: Pillar, i: number) => {
@@ -110,7 +109,7 @@ export function Constellation({ pillars: PILLARS, onOpen, onSay, xmas }: Props) 
     cogito.current?.doubt();
     const el = nodes.current[i];
     if (el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
-    onSay(`> erro: ${lower(p.name)} chega na versão ${p.plannedFor}`);
+    onSay(`${p.name} chega na versão ${p.plannedFor}`);
   };
 
   // A lista de planetas pode mudar (extensão ligada ou desligada): até o cálculo novo, as posições antigas não servem.
@@ -131,7 +130,7 @@ export function Constellation({ pillars: PILLARS, onOpen, onSay, xmas }: Props) 
           <Cogito
             ref={cogito} scale={m.M} follow sleepAfter={15000} point={point} puzzled={!!hot && !isOpen(hot)}
             glance={() => centerOf(Math.floor(Math.random() * PILLARS.length))}
-            onSleep={(asleep) => onSay(asleep ? '> cogito dormiu. mexa o mouse para acordar' : '> cogito acordou')}
+            onSleep={(asleep) => onSay(asleep ? 'O Cogito dormiu. Mexa o mouse para acordar' : 'O Cogito acordou')}
           />
           <span className="hub-cogito-name">COGITO</span>
         </div>

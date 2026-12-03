@@ -57,7 +57,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
 
   // áreas futuras no balão só avisam
   await win.click(nav('financas'), { force: true }); await sleep(900);
-  ok('área futura no balão só avisa', (await win.locator('.shell-say').textContent()) === '> finanças: em breve, na versão 1.2' && (await win.locator('.plan-screen').count()) === 1);
+  ok('área futura no balão só avisa', (await win.locator('.shell-say').textContent()) === 'Finanças: em breve, na versão 1.2' && (await win.locator('.plan-screen').count()) === 1);
   await shot(win, 'sh02-campanha');
   const inicio = nav('inicio');
   await win.click(inicio); await win.waitForSelector('.hub-node');

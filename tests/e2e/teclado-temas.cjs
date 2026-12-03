@@ -35,9 +35,9 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await win.click('text=Nova campanha >> nth=0'); await win.fill('.plan-dialog-form input >> nth=0', 'Teclado'); await win.click('.modal >> text=Criar campanha');
   await win.waitForSelector('.plan-screen'); await win.click('.plan-canvas', { position: { x: 200, y: 200 } });
   await win.keyboard.press('Control+.'); await sleep(200);
-  ok('Planejador: Ctrl+. recolhe o painel', (await win.locator('.plan-panel').count()) === 0 && (await win.locator('.panel-toggle-r').textContent()).startsWith('[«]'));
+  ok('Planejador: Ctrl+. recolhe o painel', (await win.locator('.plan-panel').count()) === 0 && (await win.locator('.panel-toggle-r').getAttribute('aria-expanded')) === 'false' && (await win.locator('.panel-toggle-r').textContent()) === 'Painel');
   await win.click('.panel-toggle-r'); await sleep(200);
-  ok('Planejador: [«] mostra o painel de novo', (await win.locator('.plan-panel').count()) === 1 && (await win.locator('.panel-toggle-r').textContent()).startsWith('[»]'));
+  ok('Planejador: o botão Painel mostra o painel de novo', (await win.locator('.plan-panel').count()) === 1 && (await win.locator('.panel-toggle-r').getAttribute('aria-expanded')) === 'true');
   await win.click('.shell-theme'); await sleep(200);
   const dark = await win.evaluate(() => [document.documentElement.dataset.theme, getComputedStyle(document.querySelector('.shell')).backgroundColor, getComputedStyle(document.querySelector('.shell-top')).backgroundColor]);
   await win.click('.shell-theme'); await sleep(200);
