@@ -38,6 +38,9 @@ Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app
 - **Lixeira do COGITO**: excluir um livro ou campanha agora vai para Arquivos → Lixeira, de onde dá para restaurar;
   esvaziar manda para a lixeira do Windows. **Duplicar** livros e campanhas (com imagens e anexos).
 
+- **Preferências na sua pasta**: tema, sons, tamanho da interface, larguras dos painéis e outras escolhas ficam agora
+  em `Documentos\COGITO\.cogito\configuracoes.json` e vão junto quando você copia a pasta. Na primeira abertura, o
+  COGITO traz as preferências que você já tinha.
 - **Cópia de segurança antes da 1.0**: na primeira abertura, o COGITO copia a pasta `Documentos\COGITO` inteira para
   `COGITO-copia-antes-da-1.0-<data>`, confere e avisa onde ficou. Nada é movido.
 

@@ -200,3 +200,23 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
 - **Alternativas:** uma aba de documento por vez (abas viram só navegação); várias abas mantendo tudo na memória,
   inclusive o desfazer (exige reorganizar o estado do Escritor e do Planejador — grande e arriscado agora).
 - **Volta atrás:** só interface; nenhum arquivo muda.
+
+## ADR-019 — Visual limpo e moderno; 8 bits só na constelação
+- **Estado:** direção aprovada (2026-12-03); os detalhes dependem de um protótipo visual, a aprovar antes de mudar o app.
+- **Contexto:** o dono do produto quer trocar a estética do ADR-017 por um visual "clean, moderno, de banco,
+  minimalista" (referências: painéis financeiros escuros com cartões grafite, fonte sem serifa, números grandes, cantos
+  arredondados, ícones de linha, uma cor de destaque).
+- **Decisões:**
+  1. Fora do quadro da constelação, sai o estilo terminal (IBM Plex Mono, cantos retos, sombra dura, rótulos `/ …` e
+     `[x]`, respostas `> …`): fonte sem serifa (Inter, já embutida), cantos arredondados, sombras suaves, ícones de linha.
+  2. **Destaque continua verde-oliva.** Tema escuro quase preto com cartões grafite; **tema claro em branco e cinza bem
+     claro** (sai o creme).
+  3. **8 bits só no quadro da constelação** (o Cogito em pixel e os planetas). O resto da Início (Arquivos, Recentes,
+     Favoritos) segue o visual novo; o logo pequeno da barra superior continua sendo o Cogito em pixel.
+  4. Continuam: as cores escolhidas pelo usuário e os seletores de cor; o vermelho de perigo.
+  5. Ordem: termina a 1.0-f; depois o protótipo; depois a troca, em passos pequenos com os testes de interface.
+- **Pendente:** o visual dos enfeites de Natal fora da constelação (proposta: mais discretos, no visual novo).
+- **Substitui (quando aplicado):** no ADR-017, os itens 4 (estilo terminal) e 5 (creme no tema claro) fora da
+  constelação. O mascote, a constelação e a paleta preto/branco/oliva continuam.
+- **Volta atrás:** só interface; nenhum arquivo do usuário muda.
+

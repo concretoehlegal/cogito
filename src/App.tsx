@@ -30,6 +30,7 @@ import { DialogHost, confirmDialog } from './components/ui';
 import { loadUserFonts } from './lib/fonts';
 import { playClick } from './lib/sound';
 import { dismissToast, saveNow, setBusy, setPrefs, toast, useApp } from './store';
+import { flushSettings } from './core/settings';
 
 function Toasts() {
   const toasts = useApp((s) => s.toasts);
@@ -84,6 +85,7 @@ export function App() {
     // Ao fechar a janela: grava o que estiver pendente antes de sair.
     api.onBeforeClose(async () => {
       await flushPlan().catch(() => {});
+      await flushSettings();
       const ok = await saveNow();
       if (ok || await confirmDialog({ title: 'O livro não pôde ser salvo', message: 'Há alterações que não foram gravadas. Fechar agora pode perder as últimas mudanças.', confirmText: 'Fechar sem salvar', danger: true })) {
         void api.readyToClose();

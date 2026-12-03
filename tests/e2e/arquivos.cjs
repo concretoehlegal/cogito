@@ -1,6 +1,6 @@
 // 1.0-e: Recentes e Favoritos — livros e campanhas juntos, do registro de objetos; estrela nos cartões e nas linhas;
 // abrir pela lista; campanhas só com o RPG ligado; favoritos continuam depois de reabrir o app.
-const { launch, shot, openArea, S } = require('./lib.cjs');
+const { launch, shot, openArea, setPrefs, S } = require('./lib.cjs');
 const fs = require('fs'); const path = require('path');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  ${n} ${x}`);
@@ -43,8 +43,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   ok('[@] no trilho vai a Recentes e a aba continua', (await win.locator('.shell-tab[data-kind="campanha"]').count()) === 1 && (await rows())[0] === 'Camp B');
 
   // RPG desligado: campanhas somem das listas
-  await win.evaluate(() => { const p = JSON.parse(localStorage.getItem('cogito.prefs') || '{}'); localStorage.setItem('cogito.prefs', JSON.stringify({ ...p, rpg: false })); });
-  await win.reload(); await win.waitForSelector('.hub-node'); await nav('Favoritos');
+  await setPrefs(win, { rpg: false }); await win.waitForSelector('.hub-node'); await nav('Favoritos');
   ok('RPG desligado: só o livro nos Favoritos', (await rows()).join('|') === 'Livro A');
 
   // reabrir o app: favoritos continuam (estado em .cogito/estado.json)

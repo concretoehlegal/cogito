@@ -14,6 +14,7 @@ import { SystemEditorHost } from './SystemEditor';
 import { ORDER, TYPES, freeSpot, isChar, matches, newNode, uid } from './model';
 import { DEFAULT_SYSTEM, kindLabel } from '../game/system';
 import { edit, redo, select, undo, usePlan } from './state';
+import { getSetting, setSetting } from '../core/settings';
 import './planner.css';
 
 export function PlanScreen() {
@@ -22,7 +23,7 @@ export function PlanScreen() {
   const canRedo = usePlan((s) => s.future.length > 0);
   const [search, setSearch] = useState('');
   const [hit, setHit] = useState(0);
-  const [textLinks, setTextLinks] = useState(() => localStorage.getItem('cogito.planTextLinks') !== '0');
+  const [textLinks, setTextLinks] = useState(() => getSetting<boolean>('planTextLinks', true) !== false);
   const searchRef = useRef<HTMLInputElement>(null);
   const [zoomPct, setZoomPct] = useState(100);
   const [sheetId, setSheetId] = useState<string | null>(null);
@@ -133,7 +134,7 @@ export function PlanScreen() {
           ))}
           <button className="plan-tool" title="Imagens do computador" onClick={() => { void addImages(); }}><ImagePlus size={19} /><span>Imagem</span></button>
           <span className="grow" />
-          <button className={`plan-tool small${textLinks ? ' on' : ''}`} title="Mostrar as ligações feitas com [[Nome]] no texto" onClick={() => { setTextLinks(!textLinks); localStorage.setItem('cogito.planTextLinks', textLinks ? '0' : '1'); }}><Link2 size={16} /><span>[[ ]]</span></button>
+          <button className={`plan-tool small${textLinks ? ' on' : ''}`} title="Mostrar as ligações feitas com [[Nome]] no texto" onClick={() => { setTextLinks(!textLinks); setSetting('planTextLinks', !textLinks); }}><Link2 size={16} /><span>[[ ]]</span></button>
           <button className="plan-tool small" title="Afastar" onClick={() => canvas.zoomBy(1 / 1.25)}><Minus size={16} /></button>
           <span className="plan-zoom">{zoomPct}%</span>
           <button className="plan-tool small" title="Aproximar" onClick={() => canvas.zoomBy(1.25)}><Plus size={16} /></button>

@@ -4,6 +4,7 @@
  */
 import type { LinkCap, LinkDash, LinkKind, LinkSide, PlanLink } from '../game/types';
 import type { Box } from './model';
+import { getSetting, setSetting } from '../core/settings.ts';
 
 export type Side = Exclude<LinkSide, 'auto'>;
 export interface Pt { x: number; y: number }
@@ -49,12 +50,13 @@ export const PRESETS: { id: string; label: string; style: LinkStyle }[] = [
   { id: 'rompido', label: 'Rompido', style: { kind: 'cotovelo', dash: 'tracejado', startCap: 'barra', endCap: 'barra', width: 3 } },
 ];
 
-/** Estilo das ligações novas (o último usado neste computador). */
+/** Estilo das ligações novas (o último usado; fica nas configurações). */
 export function newLinkStyle(): LinkStyle {
-  try { const v = JSON.parse(localStorage.getItem('cogito.planLinkStyle') || 'null'); if (v && v.kind) return styleOf(v); } catch { /* sem preferência */ }
+  const v = getSetting<Partial<LinkStyle> | null>('planLinkStyle', null);
+  if (v && typeof v === 'object' && v.kind) return styleOf(v as LinkStyle);
   return PRESETS[2].style;
 }
-export function rememberLinkStyle(s: LinkStyle) { try { localStorage.setItem('cogito.planLinkStyle', JSON.stringify(s)); } catch { /* ignora */ } }
+export function rememberLinkStyle(s: LinkStyle) { setSetting('planLinkStyle', s); }
 
 export const dashArray = (dash: LinkDash, w: number) => (dash === 'tracejado' ? `${w * 4} ${w * 3}` : dash === 'pontilhado' ? `0 ${w * 2.6}` : undefined);
 

@@ -1,5 +1,5 @@
 // Luzinhas: programa clássico (opacidade das camadas muda no compasso), troca de modo nas Configurações.
-const { launch, shot, S } = require('./lib.cjs');
+const { launch, shot, waitPref, setPrefs, S } = require('./lib.cjs');
 const fs = require('fs');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  ${n} ${x}`);
@@ -9,8 +9,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1600, 960));
   await win.waitForSelector('.home h1');
   // Independe da data: força os enfeites ligados ("Sempre").
-  await win.evaluate(() => { const p = JSON.parse(localStorage.getItem('cogito.prefs') || '{}'); localStorage.setItem('cogito.prefs', JSON.stringify({ ...p, xmas: 'on' })); });
-  await win.reload(); await win.waitForSelector('.home h1'); await sleep(500);
+  await waitPref(win, 'rpg'); await setPrefs(win, { xmas: 'on' }); await win.waitForSelector('.home h1'); await sleep(500);
   const read = () => win.evaluate(() => [...document.querySelectorAll('.xmas-lights')].map((s) => [...s.querySelectorAll('.xl-glow')].map((e) => e.style.opacity).join(',')));
   const samples = [];
   for (let i = 0; i < 25; i++) { samples.push((await read())[0]); await sleep(170); }

@@ -1,7 +1,7 @@
 // 1.0-d (ADR-016): o RPG é uma extensão que liga e desliga nas Configurações. Pasta nova: desligado e nada dele à
 // vista (nem no Escritor); ligar mostra tudo; desligar com campanha aberta fecha a aba sem apagar nada; quem já tem
 // campanhas fica com ele ligado sozinho.
-const { launch, shot, openArea, S } = require('./lib.cjs');
+const { launch, shot, openArea, prefs, waitPref, setPrefs, S } = require('./lib.cjs');
 const fs = require('fs'); const path = require('path');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  ${n} ${x}`);
@@ -10,8 +10,8 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   const { app, win, logs, data } = await launch('datarpg');
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1440, 900));
   await win.waitForSelector('.hub-node');
-  const pref = () => win.evaluate(() => JSON.parse(localStorage.getItem('cogito.prefs') || '{}').rpg);
-  await win.waitForFunction(() => JSON.parse(localStorage.getItem('cogito.prefs') || '{}').rpg !== undefined);
+  const pref = async () => prefs(win).rpg;
+  await waitPref(win, 'rpg');
   ok('pasta nova (sem campanhas): RPG desligado', (await pref()) === false);
   // pacotes JS na página (o Vite põe um <script> ou <link rel=modulepreload> para cada pacote que carrega)
   const rpgChunks = () => win.evaluate(() => [...document.querySelectorAll('script[src], link[rel=modulepreload]')].map((e) => (e.src || e.href).split('/').pop()).filter((n) => /^(PlanScreen|PlanList|state)-.*\.js$/.test(n)));
@@ -54,9 +54,8 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   ok('religar: a campanha continua lá', (await win.locator('.pd-row').allTextContents()).join('|').includes('Guardada'));
 
   // quem já tem campanhas: sem escolha guardada, o app liga sozinho
-  await win.evaluate(() => { const p = JSON.parse(localStorage.getItem('cogito.prefs') || '{}'); delete p.rpg; localStorage.setItem('cogito.prefs', JSON.stringify(p)); });
-  await win.reload(); await win.waitForSelector('.hub-node');
-  await win.waitForFunction(() => JSON.parse(localStorage.getItem('cogito.prefs') || '{}').rpg !== undefined);
+  await setPrefs(win, { rpg: undefined }); await win.waitForSelector('.hub-node');
+  await waitPref(win, 'rpg');
   await sleep(300);
   ok('já tem campanhas: RPG ligado sozinho na primeira abertura', (await pref()) === true && (await win.locator('.hub-node[data-pillar="rpg"]').count()) === 1);
 

@@ -104,10 +104,12 @@ Documentos\COGITO
 │   └─ backups\          cópias automáticas com data e hora
 ├─ Planejador\           campanhas do Planejador (quadro, imagens e cópias automáticas)
 ├─ Biblioteca\           PDFs de consulta, independentes dos livros (NÃO entram na exportação)
-└─ Fontes\               fontes suas (ex.: Bree Serif Bold para os capítulos)
+├─ Fontes\               fontes suas (ex.: Bree Serif Bold para os capítulos)
+└─ .cogito\              arquivos do próprio app: suas preferências (configuracoes.json), favoritos e recentes
 ```
 
 Para copiar seus livros para outro computador ou fazer um backup externo, basta copiar a pasta `Documentos\COGITO`.
+As preferências (tema, sons, tamanho da interface, larguras dos painéis…) vão junto, na pasta `.cogito`.
 
 ### Salvamento e proteção contra perda
 

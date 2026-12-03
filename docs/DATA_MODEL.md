@@ -22,14 +22,16 @@ Documentos/COGITO/
   Lixeira/                  itens excluídos: <id>-AAAAMMDD-HHMMSS/ (a pasta inteira) e, ao lado,
                             <id>-AAAAMMDD-HHMMSS.json (ficha: tipo, nome, origem, data) — desde a 1.0-e
   .cogito/                  indice.json (refeito a cada listagem) e estado.json (+ .bak: favoritos e aberturas) — 1.0-e;
-                            copia-1.0.json (a cópia de segurança antes da 1.0 já foi feita: onde, quantos arquivos e bytes)
+                            copia-1.0.json (a cópia de segurança antes da 1.0 já foi feita: onde, quantos arquivos e bytes);
+                            configuracoes.json (+ .bak): preferências do app — { version, values: { prefs, theme, viewMode,
+                            zoom, rightTab, planLinkStyle, planTextLinks }, migrated? } — 1.0-f
 <pasta acima dos dados>/
   COGITO-copia-antes-da-1.0-AAAAMMDD-HHMMSS/   cópia completa feita na primeira abertura da 1.0 (sem a .cogito); do usuário
 <userData do Electron>/
   recuperacao/<livro-id>.json   cópia de emergência quando a gravação normal falha
   Dictionaries/                 dicionário pt-BR do corretor
-localStorage (interface)       preferências: cogito.prefs, cogito.theme, cogito.homeTab, cogito.viewMode,
-                               cogito.zoom, cogito.rightTab, cogito.dados, cogito.planLinkStyle, cogito.planTextLinks
+localStorage (interface)       estado de uso: cogito.dados (histórico de rolagens), cogito.pdfpos.* (página de cada PDF);
+                               até a 0.17, também as preferências (lidas uma vez na migração da 1.0-f e não apagadas)
 ```
 
 ## 2. Formatos atuais

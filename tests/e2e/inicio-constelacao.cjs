@@ -1,6 +1,6 @@
 // 1.0-b2 (ADR-017): o app abre na Início em constelação; o Cogito segue o mouse; planetas abrem Escrita e RPG;
 // pilares futuros não abrem nada; [T] troca o tema; quadro estreito vira lista; nada se sobrepõe.
-const { launch, shot, enableRpg, S } = require('./lib.cjs');
+const { launch, shot, enableRpg, waitPref, S } = require('./lib.cjs');
 const fs = require('fs');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  ${n} ${x}`);
@@ -13,7 +13,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   const crumb = () => win.locator('.hub-crumb').textContent();
   const say = async () => { await sleep(900); return win.locator('.shell-say').textContent(); };
   ok('abre na Início', (await crumb()) === 'Início / Constelação');
-  await win.waitForFunction(() => JSON.parse(localStorage.getItem('cogito.prefs') || '{}').rpg !== undefined);
+  await waitPref(win, 'rpg');
   ok('pasta nova: RPG desligado, quatro planetas', (await win.locator('.hub-node').count()) === 4 && (await win.locator('.hub-node[data-pillar="rpg"]').count()) === 0);
   await enableRpg(win); await win.waitForSelector('.hub-node'); await sleep(500);
   ok('cinco planetas, três ainda indisponíveis', (await win.locator('.hub-node').count()) === 5 && (await win.locator('.hub-node.off').count()) === 3);

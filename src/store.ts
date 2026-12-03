@@ -5,6 +5,7 @@ import { produce } from 'immer';
 import type { Editor } from '@tiptap/core';
 import { api, errorText } from './api';
 import { soundSettings } from './lib/sound';
+import { getSetting, setSetting } from './core/settings';
 import {
   type Book, type BookMeta, type DocNode, type Page, type PageFormat, type TocCustom, type TocOverride,
   findPageContainer, findSection, flatPages, newBook, newChapter, newPage, newSection, nodeText, normalizeBook, pagesOf, uid,
@@ -64,18 +65,16 @@ interface AppState {
   prefs: Prefs;
 }
 
-const stored = <T,>(key: string, fallback: T): T => {
-  try { const v = localStorage.getItem(key); return v ? (JSON.parse(v) as T) : fallback; } catch { return fallback; }
-};
+/** Estado de uso que fica no localStorage (histórico de rolagens, página de cada PDF); preferências vão para o arquivo de configurações (`core/settings`). */
 export const remember = (key: string, value: unknown) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* sem espaço */ } };
 
 export const useApp = create<AppState>(() => ({
   moveTool: false, screen: 'home', homeTab: 'inicio', books: [], booksLoaded: false, book: null, sel: { kind: 'toc' },
-  viewMode: stored('cogito.viewMode', 'single'), zoom: stored('cogito.zoom', 'fit'),
+  viewMode: getSetting('viewMode', 'single'), zoom: getSetting('zoom', 'fit'),
   save: { state: 'saved' }, contentRev: {}, epoch: 0, activeEditor: null, toasts: [], viewer: null,
-  theme: stored('cogito.theme', 'dark'), leftOpen: true, rightTab: stored('cogito.rightTab', 'inserir'),
+  theme: getSetting('theme', 'dark'), leftOpen: true, rightTab: getSetting<RightTab | false>('rightTab', 'inserir') || null,
   renaming: null, busy: null,
-  prefs: { sound: true, volume: 0.6, diceAnim: true, spell: true, uiScale: 1, leftWidth: 286, rightWidth: 300, diceColor: '#f2f2f2', planLeftWidth: 84, planRightWidth: 340, planRightOpen: true, xmas: 'auto', xmasAnim: 'classica', ...stored<Partial<Prefs>>('cogito.prefs', {}) },
+  prefs: { sound: true, volume: 0.6, diceAnim: true, spell: true, uiScale: 1, leftWidth: 286, rightWidth: 300, diceColor: '#f2f2f2', planLeftWidth: 84, planRightWidth: 340, planRightOpen: true, xmas: 'auto', xmasAnim: 'classica', ...getSetting<Partial<Prefs>>('prefs', {}) },
 }));
 
 // Preferência antiga dos enfeites (liga/desliga) → modo novo.
@@ -92,7 +91,7 @@ const applySound = (p: Prefs) => { soundSettings.enabled = p.sound; soundSetting
 applySound(get().prefs);
 export function setPrefs(patch: Partial<Prefs>) {
   const prefs = { ...get().prefs, ...patch };
-  set({ prefs }); remember('cogito.prefs', prefs); applySound(prefs);
+  set({ prefs }); setSetting('prefs', prefs); applySound(prefs);
   if (patch.spell !== undefined) void api.setSpellcheck(prefs.spell);
   if (patch.uiScale !== undefined) void api.setUiScale(prefs.uiScale);
 }
@@ -517,11 +516,11 @@ export const removeTocCustom = (id: string) => mutate((b) => { b.toc.custom = b.
 
 /* ───────────── interface ───────────── */
 
-export function setViewMode(viewMode: 'single' | 'spread') { set({ viewMode }); remember('cogito.viewMode', viewMode); }
-export function setZoom(zoom: number | 'fit') { set({ zoom }); remember('cogito.zoom', zoom); }
-export function setRightTab(rightTab: RightTab | null) { set({ rightTab }); remember('cogito.rightTab', rightTab); }
+export function setViewMode(viewMode: 'single' | 'spread') { set({ viewMode }); setSetting('viewMode', viewMode); }
+export function setZoom(zoom: number | 'fit') { set({ zoom }); setSetting('zoom', zoom); }
+export function setRightTab(rightTab: RightTab | null) { set({ rightTab }); setSetting('rightTab', rightTab ?? false); }
 export function setTheme(theme: 'dark' | 'light') {
-  set({ theme }); remember('cogito.theme', theme);
+  set({ theme }); setSetting('theme', theme);
   document.documentElement.dataset.theme = theme;
   void api.setTheme(theme);
 }

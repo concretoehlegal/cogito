@@ -18,6 +18,9 @@ fs.cpSync(path.join(__dirname, 'fixtures'), path.join(S, 'fixtures'), { recursiv
 /** Caminho do executável do Electron instalado no projeto (require('electron') devolve o caminho fora do Electron). */
 const ELECTRON = require('electron');
 
+/** Pasta de dados de cada janela aberta (para ler as configurações gravadas). */
+const dataOf = new WeakMap();
+
 async function launch(dataName = 'data', opts = {}) {
   const data = path.join(S, dataName);
   const app = await _electron.launch({
@@ -26,6 +29,7 @@ async function launch(dataName = 'data', opts = {}) {
     env: { ...process.env, COGITO_DATA_DIR: path.join(data, 'docs'), COGITO_USER_DATA: path.join(data, 'user') },
   });
   const win = await app.firstWindow();
+  dataOf.set(win, path.join(data, 'docs'));
   const logs = [];
   win.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') logs.push(`[${m.type()}] ${m.text()}`); });
   win.on('pageerror', (e) => logs.push(`[pageerror] ${e.message}`));
@@ -49,9 +53,30 @@ async function openArea(win, area) {
  * desligada (não há campanhas); espera essa decisão antes de gravar, para não ser sobrescrita, e recarrega.
  */
 async function enableRpg(win) {
-  await win.waitForFunction(() => JSON.parse(localStorage.getItem('cogito.prefs') || '{}').rpg !== undefined);
-  if (await win.evaluate(() => JSON.parse(localStorage.getItem('cogito.prefs') || '{}').rpg === true)) return;
-  await win.evaluate(() => { const p = JSON.parse(localStorage.getItem('cogito.prefs') || '{}'); localStorage.setItem('cogito.prefs', JSON.stringify({ ...p, rpg: true })); });
+  await waitPref(win, 'rpg');
+  if (prefs(win).rpg === true) return;
+  await setPrefs(win, { rpg: true });
+}
+
+/* Preferências (1.0-f): ficam em <dados>/.cogito/configuracoes.json, gravadas pelo app logo depois de mudarem. */
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/** O arquivo de configurações como está no disco (ou null). */
+function settingsFile(win) {
+  try { return JSON.parse(fs.readFileSync(path.join(dataOf.get(win), '.cogito', 'configuracoes.json'), 'utf8')); } catch { return null; }
+}
+/** As preferências gravadas no disco. */
+const prefs = (win) => (settingsFile(win)?.values?.prefs) || {};
+/** Espera a preferência `key` aparecer no disco (até 10 s). */
+async function waitPref(win, key) {
+  for (let i = 0; i < 100 && prefs(win)[key] === undefined; i++) await sleep(100);
+  if (prefs(win)[key] === undefined) throw new Error(`preferência ${key} não foi gravada`);
+}
+/** Muda preferências pelo app (como as Configurações fariam no próximo carregamento) e recarrega a página. */
+async function setPrefs(win, patch) {
+  await sleep(400); // deixa o app terminar de gravar o que estava esperando
+  const next = { ...prefs(win), ...patch };
+  for (const k of Object.keys(patch)) if (patch[k] === undefined) delete next[k];
+  await win.evaluate((p) => window.cogito.settingsSet({ prefs: p }), next);
   await win.reload(); await win.waitForSelector('.shell-top');
 }
-module.exports = { launch, shot, openArea, enableRpg, S, APP };
+module.exports = { launch, shot, openArea, enableRpg, prefs, waitPref, setPrefs, settingsFile, S, APP };

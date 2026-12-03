@@ -64,3 +64,13 @@ test('normalização tolerante: chaves estranhas saem, desconhecidas ficam; recu
   await assert.rejects(s.set({ grande: 'x'.repeat(1024 * 1024 + 1) }));
   await assert.rejects(s.set([1] as unknown as object));
 });
+
+test('interface: lê só as preferências antigas do localStorage, tolerante', async () => {
+  const { legacyValues } = await import('../src/core/settings.ts');
+  const ls: Record<string, string> = {
+    'cogito.prefs': '{"sound":false}', 'cogito.theme': '"light"', 'cogito.zoom': '1.25', 'cogito.rightTab': 'null',
+    'cogito.planTextLinks': '0', 'cogito.planLinkStyle': '{ quebrado', 'cogito.dados': '[1,2]', 'cogito.homeTab': '"livros"',
+  };
+  assert.deepEqual(legacyValues((k) => ls[k] ?? null), { prefs: { sound: false }, theme: 'light', zoom: 1.25, rightTab: false, planTextLinks: false });
+  assert.deepEqual(legacyValues(() => { throw new Error('sem acesso'); }), {});
+});

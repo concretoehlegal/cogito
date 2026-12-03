@@ -21,7 +21,7 @@ especializada; ele registra como o app trata dados e o que falta.
 | `minimatch` (DoS) via electron-builder | baixa; só na ferramenta de empacotamento | atualizar quando o electron-builder corrigir |
 | SVG de livros servido na mesma origem do app | baixa (só imagens do próprio usuário; navegação direta não ocorre pela interface) | servir SVG com CSP própria ou convertido; bloquear navegação para `__img`/`__ref` |
 | Anexos de "todos os arquivos" abertos pelo programa padrão | baixa (ação do usuário) | aviso antes de abrir executáveis e scripts |
-| Preferências em `localStorage` | baixa | arquivo de configurações (1.0-f) |
+| Preferências em `localStorage` | resolvido na 1.0-f | arquivo `.cogito/configuracoes.json` (atômico, com `.bak`, até 1 MB, nomes de chave validados) |
 
 ## Regras para o que vem
 - **Credenciais (1.4):** tokens só no armazenamento seguro do sistema (`safeStorage` do Electron: DPAPI no Windows);
