@@ -15,7 +15,7 @@ O estado detalhado de cada item fica em `BACKLOG.md`.
 | depois | Expansão | Teams, colaboração em tempo real, administração, IA avançada, extensões, macOS/Linux, mobile |
 
 ## 1.0 — Foundation (em andamento)
-Entregas pequenas e verificáveis, nesta ordem. Feitas até 2026-12-03: 1.0-a, 1.0-b, 1.0-b2, 1.0-c, 1.0-d e 1.0-e.
+Entregas pequenas e verificáveis, nesta ordem. Feitas até 2026-12-03: 1.0-a, 1.0-b, 1.0-b2, 1.0-c, 1.0-d, 1.0-e e 1.0-f.
 
 | Etapa | Entrega |
 | --- | --- |

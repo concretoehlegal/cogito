@@ -103,6 +103,8 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
 - **Estado:** pendente de decisão (prazo: antes da 1.4).
 - **Decisão até lá:** nenhuma tela de login simulada. Na 1.0 entram só as interfaces locais `AccountService` e
   `Entitlements` (plano Free definido em configuração, sem rede).
+- **Feito (1.0-f, 2026-12-03):** `src/core/account.ts`, `entitlements.ts` e `plans.ts`; nas Configurações, só o estado
+  real ("Uso local, sem conta"). Sem perfil local: nada no app usaria o nome.
 
 ## ADR-014 — COGITO generalista, com quatro pilares
 - **Estado:** aprovada (2026-11-26), exceto o item marcado como proposta.

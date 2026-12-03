@@ -51,6 +51,14 @@ const waitFile = async (win, test) => { for (let i = 0; i < 50; i++) { const f =
   ok('reabrir: tema do arquivo', (await win.evaluate(() => document.documentElement.dataset.theme)) === 'dark');
   ok('reabrir: não migra de novo', settingsFile(win)?.migrated?.at === at && settingsFile(win)?.values?.theme === 'dark');
 
+  // 5) Conta e plano (ADR-012): o estado real, sem botões.
+  await win.click('.hub-nav:has-text("Configurações")'); await win.waitForSelector('.set-account');
+  const acc = await win.locator('.set-account').textContent();
+  ok('Configurações mostram a conta local e o plano Free', acc.includes('Uso local, sem conta.') && acc.includes('Plano Free') && acc.includes('versão 1.4'), acc);
+  ok('nenhum botão de conta ou login', (await win.locator('.set-account button, .set-account a, .set-account input').count()) === 0);
+  await shot(win, 'cf02-conta');
+  await win.click('.modal >> text=Concluir');
+
   ok('sem erros no console', !logs.some((l) => l.startsWith('[pageerror]') || l.startsWith('[error]')), logs.join(' | '));
   res.forEach((x) => console.log(x)); console.log('LOGS', JSON.stringify(logs));
   await app.close();

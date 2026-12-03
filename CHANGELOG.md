@@ -38,6 +38,8 @@ Memórias**, **Finanças** e **Editor de imagens**. O COGITO deixa de ser um app
 - **Lixeira do COGITO**: excluir um livro ou campanha agora vai para Arquivos → Lixeira, de onde dá para restaurar;
   esvaziar manda para a lixeira do Windows. **Duplicar** livros e campanhas (com imagens e anexos).
 
+- **Conta e plano nas Configurações**: mostram o que é real hoje — uso local, sem conta, plano Free sem limite de
+  livros, campanhas ou arquivos. Login e nuvem chegam na 1.4.
 - **Preferências na sua pasta**: tema, sons, tamanho da interface, larguras dos painéis e outras escolhas ficam agora
   em `Documentos\COGITO\.cogito\configuracoes.json` e vão junto quando você copia a pasta. Na primeira abertura, o
   COGITO traz as preferências que você já tinha.

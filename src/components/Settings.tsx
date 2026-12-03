@@ -8,6 +8,22 @@ import { playClick } from '../lib/sound';
 import { FORMATS, type PageFormat, type PageStyle } from '../model';
 import { restoreBackup, saveNow, setBookProps, setPrefs, setTheme, toast, useApp } from '../store';
 import { Modal, confirmDialog, fmtDate } from './ui';
+import { accountService } from '../core/account';
+import { PLANS, REMOTE_FEATURES } from '../core/plans';
+
+/** Conta e plano (ADR-012): o estado real, sem botões — na 1.0 não há conta nem nada remoto. */
+function Account() {
+  const plan = PLANS[accountService.entitlements().plan];
+  const remote = REMOTE_FEATURES.map((f) => f.name);
+  const list = remote.length > 1 ? `${remote.slice(0, -1).join(', ')} e ${remote[remote.length - 1]}` : remote[0];
+  return (
+    <div className="set-account">
+      <h3>Conta</h3>
+      <p><b>Uso local, sem conta.</b> Plano {plan.name}: tudo que roda neste computador, sem limite de livros, campanhas ou arquivos.</p>
+      <p className="muted small set-note">Login, {list} chegam na versão {REMOTE_FEATURES[0].since}, com o plano PRO. Até lá, nada sai deste computador.</p>
+    </div>
+  );
+}
 
 function Preferences() {
   const prefs = useApp((s) => s.prefs);
@@ -17,6 +33,7 @@ function Preferences() {
   const [scale, setScale] = useState(prefs.uiScale);
   return (
     <section>
+      <Account />
       <h3>Extensões</h3>
       <label className="check rpg-switch" title="Campanhas do Planejador, sistema de regras, fichas e cartas; no Escritor, os blocos de RPG, a tabela de rolagem e os dados">
         <input type="checkbox" checked={prefs.rpg === true} onChange={(e) => setPrefs({ rpg: e.target.checked })} /> RPG — campanhas, fichas, blocos de RPG e dados

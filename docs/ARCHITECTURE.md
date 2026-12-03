@@ -74,7 +74,7 @@ interface ModuleDef {
 Regras: módulos não importam uns aos outros; usam o Core (registro de objetos, eventos, configurações, arquivos).
 Um módulo desligado não é carregado.
 
-### Estado depois da 1.0-e (o que já existe)
+### Estado depois da 1.0-f (o que já existe)
 - `src/core/`: `Shell.tsx` (barra superior com abas, trilho lateral, barra de status), `shell.css`, `status.ts` (resposta
   `> …`), `PanelToggle.tsx` (painel direito recolhível, `Ctrl+.`), `modules.ts` (registro de módulos) e
   `useExtensions.ts` (extensões ligadas, das preferências). O Core não importa módulos.
@@ -90,6 +90,9 @@ Um módulo desligado não é carregado.
   duplicar; pedidos `objects:*` e `trash:*`) e `electron/core/backup10.cjs` (cópia de segurança antes da 1.0). Na
   interface, `src/core/objects.ts` (lista compartilhada, favoritar, registrar aberturas) e `src/core/FavStar.tsx`; as
   telas "/ Arquivos" e Lixeira (`src/components/Arquivos.tsx`, `Lixeira.tsx`) são compostas pelo `App`.
+- Configurações (1.0-f): `electron/core/settings.cjs` (`.cogito/configuracoes.json`; a ponte entrega o arquivo lido na
+  carga da página) e `src/core/settings.ts` (`getSetting`, `setSetting`, migração do localStorage). Conta e planos,
+  só locais: `src/core/plans.ts`, `entitlements.ts`, `account.ts`.
 
 ### Referências entre objetos
 Cada objeto tem um id persistente (ex.: `livro-…`, `plano-…`). Referências internas usam `cogito://obj/<id>`, que não
@@ -101,6 +104,7 @@ quebram ao renomear ou mover. Os links `[[Título]]` do Planejador continuam fun
   54,6 + 77,6 + 12,2 kB).
   Na 1.0-e: pacote inicial 279,9 kB (+14 kB: Arquivos, Lixeira, favoritos e o aviso da cópia de segurança); Escritor
   1.170,5 kB (+27 kB, com a estrela e o duplicar da lista de livros).
+  Na 1.0-f: pacote inicial 282,3 kB (+2,4 kB: configurações, conta e planos).
 - Nenhum motor de edição carregado na inicialização: feito na 1.0-d (o TipTap só carrega ao abrir um livro).
 - Listas extensas virtualizadas (recentes, arquivos, quadros grandes) — a partir de quando passarem de algumas centenas de itens.
 Métricas finas (tempo de abertura, memória) serão definidas medindo o app no computador de referência.

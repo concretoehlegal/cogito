@@ -32,5 +32,7 @@ can(feature: string): boolean; remaining(limit: string): number;
 - Documentos que usam recurso PRO continuam abrindo; só a parte remota (ex.: sincronização) fica indisponível.
 
 ## Estado
-1.0: só a interface `Entitlements` local, com o plano Free definido em configuração e nenhuma chamada de rede.
+1.0 (feito na 1.0-f): `src/core/plans.ts` (planos e recursos remotos em configuração), `src/core/entitlements.ts`
+(`can`, `remaining`) e `src/core/account.ts` (conta local, sem login), com o plano Free e nenhuma chamada de rede. As
+Configurações mostram "Uso local, sem conta" e o que chega na 1.4, sem preços nem botões.
 1.4 (Connect): conta, pagamentos, nuvem e validação no servidor (provedores a decidir — ADR-012).

@@ -18,6 +18,12 @@ Na primeira vez que esta versão abre, o COGITO copia a pasta `Documentos\COGITO
 pasta**). Ela é só sua: pode apagá-la quando quiser. Se faltar espaço no disco, o aviso diz quanto é preciso e o
 COGITO tenta de novo na próxima abertura.
 
+## Conta e plano
+
+O COGITO funciona inteiro sem conta e sem internet. Em **Configurações → Conta** aparece "Uso local, sem conta" e o
+plano Free: tudo que roda no seu computador, sem limite de livros, campanhas ou arquivos. Login, sincronização e cópias
+na nuvem chegam na versão 1.4, com o plano PRO.
+
 ## Extensões
 
 O **RPG** (campanhas do Planejador, sistema de regras, fichas e cartas; no Escritor, os blocos de RPG, a tabela de
