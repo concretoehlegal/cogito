@@ -14,6 +14,7 @@ const { Readable } = require('node:stream');
 const { createPlanner } = require('./planner.cjs');
 const { createWorkspace } = require('./core/workspace.cjs');
 const { createBackup10 } = require('./core/backup10.cjs');
+const { createSettings } = require('./core/settings.cjs');
 
 const DEV_URL = process.env.COGITO_DEV_URL || '';
 const DIST = path.join(__dirname, '..', 'dist');
@@ -28,6 +29,7 @@ protocol.registerSchemesAsPrivileged([
 let DATA, BOOKS, LIB, TRASH, RECOVERY, FONTS;
 let planner = null;
 let workspace = null;
+let settings = null;
 let win = null;
 let allowClose = false;
 const approvedExportPaths = new Set();
@@ -413,7 +415,7 @@ function registerIpc() {
   handle('app:info', () => ({ dataDir: DATA, version: app.getVersion(), platform: process.platform }));
   handle('app:openDataFolder', async () => { await shell.openPath(DATA); });
   handle('app:showInFolder', (p) => { if (typeof p === 'string' && approvedExportPaths.has(p)) shell.showItemInFolder(p); });
-  handle('app:readyToClose', async () => { if (planner) await planner.flush().catch(() => {}); allowClose = true; if (win) win.close(); });
+  handle('app:readyToClose', async () => { if (planner) await planner.flush().catch(() => {}); if (settings) await settings.flush().catch(() => {}); allowClose = true; if (win) win.close(); });
   handle('app:setTheme', (theme) => {
     const t = theme === 'light' ? 'light' : 'dark';
     nativeTheme.themeSource = t;
@@ -631,6 +633,9 @@ if (!app.requestSingleInstanceLock()) {
     registerIpc();
     planner.registerIpc(handle);
     workspace.register(handle);
+    // Configurações em arquivo (1.0-f): <dados>/.cogito/configuracoes.json; a interface lê ao abrir, antes de desenhar.
+    settings = createSettings({ dataDir: DATA });
+    settings.register(handle, ipcMain);
     // Cópia de segurança antes da primeira abertura da 1.0 (ADR-004): a interface pede ao abrir; só acontece uma vez.
     const backup10 = createBackup10({ dataDir: DATA });
     handle('backup:run10', async () => { const r = await backup10.run(); if (r.dest) approvedExportPaths.add(r.dest); return r; });

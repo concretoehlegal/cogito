@@ -8,6 +8,10 @@ contextBridge.exposeInMainWorld('cogito', {
   openDataFolder: call('app:openDataFolder'),
   showInFolder: call('app:showInFolder'),
   readyToClose: call('app:readyToClose'),
+  // Configurações (1.0-f): lidas uma vez, de forma síncrona, quando a página carrega.
+  settingsInitial: (() => { try { return ipcRenderer.sendSync('settings:loadSync'); } catch { return { exists: false, values: {} }; } })(),
+  settingsSet: call('settings:set'),
+  settingsMigrate: call('settings:migrate'),
   setTheme: call('app:setTheme'),
   setSpellcheck: call('app:setSpellcheck'),
   setUiScale: call('app:setUiScale'),

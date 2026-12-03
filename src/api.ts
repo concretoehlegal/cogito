@@ -71,6 +71,10 @@ export interface CogitoApi {
    * Cópia de segurança antes da primeira abertura da 1.0 (ADR-004). 'feita' (com `fresh` se acabou de ser feita),
    * 'nada' (sem dados), 'sem-espaco' ou 'falhou' (tenta de novo na próxima abertura).
    */
+  /** Configurações em arquivo (1.0-f): lidas na carga da página; `exists` falso = ainda não migradas do localStorage. */
+  settingsInitial: { exists: boolean; values: Record<string, unknown>; migrated?: { from: string; at: number; keys: number } };
+  settingsSet(patch: Record<string, unknown>): Promise<boolean>;
+  settingsMigrate(values: Record<string, unknown>): Promise<{ migrated: boolean; values: Record<string, unknown> }>;
   backupRun10(): Promise<{ state: 'feita' | 'nada' | 'sem-espaco' | 'falhou'; fresh: boolean; dest?: string; files?: number; bytes?: number; need?: number; free?: number; motivo?: string }>;
   planCreate(meta: { name: string; description?: string; icon?: string; color?: string }): Promise<PlanMeta>;
   planLoad(id: string): Promise<Plan>;

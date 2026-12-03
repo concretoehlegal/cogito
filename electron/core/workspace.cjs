@@ -241,4 +241,4 @@ function createWorkspace(env) {
   return { list, scan, setFavorite, touch, trashObject, trashList, trashRestore, trashEmpty, duplicate, register, paths: { META, INDEX, STATE, TRASH } };
 }
 
-module.exports = { createWorkspace, normalizeState };
+module.exports = { createWorkspace, normalizeState, writeJsonAtomic };
