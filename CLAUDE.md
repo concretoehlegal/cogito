@@ -65,6 +65,11 @@ Antes de entregar qualquer mudança: `npm run typecheck && npm run lint && npm t
 - `src/store.ts` — estado do Escritor e preferências · `src/model.ts` — formato do livro.
 - `src/components`, `src/editor`, `src/export` — Escritor (futuro módulo Writer).
 - `src/planner`, `src/game` — Planejador de campanhas e sistema de regras (futura extensão RPG; o quadro vira a base de Quadro e Memórias).
+- `src/core` — Core da interface: shell (abas, trilho, barra de status), registro de módulos (`modules.ts`), extensões
+  ligadas, painel direito recolhível. Não importa módulos.
+- `src/docTabs.ts` (abas de documento) e `src/rpgBridge.ts` (ponte para o RPG, carregado sob demanda) — composição do App.
+- `src/components/Home.tsx`, `Constellation.tsx`, `Cogito.tsx` + `src/lib/constellation.ts`, `src/lib/cogito.ts` — tela
+  Início e o mascote (ADR-017).
 - `tests/*.test.ts` — unidade · `tests/e2e/*.cjs` — interface (Playwright + Electron).
 
 ## Convenções

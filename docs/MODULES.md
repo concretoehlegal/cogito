@@ -1,7 +1,8 @@
 # Módulos
 
 O COGITO é uma ferramenta **generalista** (ADR-014). Quatro pilares formam o app; o RPG vira uma **extensão à parte**
-(ADR-016). Estado: **existente** (já no app), **planejado** (com versão prevista). Nada planejado aparece como botão
+(ADR-016). Cada um tem um manifesto no **registro de módulos** (`src/core/modules.ts`), de onde a Início, a navegação
+e o trilho tiram o que mostrar. Estado: **existente** (já no app), **planejado** (com versão prevista). Nada planejado aparece como botão
 ativo no app. Na tela Início, cada pilar e cada extensão é um planeta da constelação em volta do Cogito (ADR-017);
 os que ainda não existem aparecem apagados, com a versão prevista.
 
@@ -16,7 +17,7 @@ os que ainda não existem aparecem apagados, com a versão prevista.
 ## Extensões
 | Extensão | Estado | Versão | Base no código atual |
 | --- | --- | --- | --- |
-| RPG (Planejador de campanhas) | existente | 1.0-d vira extensão desligável | `src/planner`, `src/game`, `electron/planner.cjs` |
+| RPG (Planejador de campanhas) | existente; extensão desligável (1.0-d) | liga e desliga nas Configurações; carregado sob demanda | `src/planner`, `src/game`, `src/dice`, `electron/planner.cjs`; ponte `src/rpgBridge.ts` |
 
 O **Bestiário** (combate em turnos) foi removido na 1.0 (ADR-015).
 

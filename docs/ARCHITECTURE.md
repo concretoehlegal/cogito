@@ -74,12 +74,26 @@ interface ModuleDef {
 Regras: módulos não importam uns aos outros; usam o Core (registro de objetos, eventos, configurações, arquivos).
 Um módulo desligado não é carregado.
 
+### Estado depois da 1.0-d (o que já existe)
+- `src/core/`: `Shell.tsx` (barra superior com abas, trilho lateral, barra de status), `shell.css`, `status.ts` (resposta
+  `> …`), `PanelToggle.tsx` (painel direito recolhível, `Ctrl+.`), `modules.ts` (registro de módulos) e
+  `useExtensions.ts` (extensões ligadas, das preferências). O Core não importa módulos.
+- Composição no `App` (conhece os módulos; o Core recebe tudo pronto): `src/docTabs.ts` (abas de documento: só a ativa
+  carregada, trocar grava e reabre) e `src/rpgBridge.ts` (tudo do RPG que fica no pacote principal: campanha aberta,
+  abrir, fechar, gravar).
+- O contrato real (`ModuleManifest` em `src/core/modules.ts`) tem id, nomes, tecla, pilar ou extensão, versão em que
+  chega, o que oferece (`offers`: área, blocos de RPG, tabela de rolagem, dados) e permissões (`requires`). Ainda não
+  tem `load` nem `kinds`: o RPG carrega sob demanda pela ponte; a Escrita continua no pacote principal e nas pastas de
+  hoje (`src/components`, `src/editor`, `src/export`). Movê-la para `src/modules/writer` e carregá-la sob demanda está
+  no BACKLOG.
+
 ### Referências entre objetos
 Cada objeto tem um id persistente (ex.: `livro-…`, `plano-…`). Referências internas usam `cogito://obj/<id>`, que não
 quebram ao renomear ou mover. Os links `[[Título]]` do Planejador continuam funcionando e podem ser resolvidos para ids.
 
 ## 3. Desempenho (metas iniciais da 1.0)
-- JS inicial menor que o atual (~1,6 MB), com cada módulo carregado só ao abrir.
-- Nenhum motor de edição carregado na inicialização.
+- JS inicial menor que o atual (~1,6 MB), com cada módulo carregado só ao abrir. Medido na 1.0-d: 1.551,5 kB →
+  1.411,2 kB com o RPG em pacote à parte; o resto é quase todo o Escritor.
+- Nenhum motor de edição carregado na inicialização (ainda não: o TipTap do Escritor está no pacote principal).
 - Listas extensas virtualizadas (recentes, arquivos, quadros grandes) — a partir de quando passarem de algumas centenas de itens.
 Métricas finas (tempo de abertura, memória) serão definidas medindo o app no computador de referência.
