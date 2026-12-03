@@ -12,6 +12,7 @@ const fsp = fs.promises;
 const crypto = require('node:crypto');
 const { Readable } = require('node:stream');
 const { createPlanner } = require('./planner.cjs');
+const { createWorkspace } = require('./core/workspace.cjs');
 
 const DEV_URL = process.env.COGITO_DEV_URL || '';
 const DIST = path.join(__dirname, '..', 'dist');
@@ -625,6 +626,8 @@ if (!app.requestSingleInstanceLock()) {
     registerProtocol();
     registerIpc();
     planner.registerIpc(handle);
+    // Registro de objetos (1.0-e): índice e estado em <dados>/.cogito, apontando para Livros/ e Planejador/.
+    createWorkspace({ dataDir: DATA }).register(handle);
     createWindow();
   });
   app.on('window-all-closed', () => app.quit());

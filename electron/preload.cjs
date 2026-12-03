@@ -41,6 +41,9 @@ contextBridge.exposeInMainWorld('cogito', {
   removeLibraryItem: call('library:remove'),
 
   planList: call('plan:list'),
+  objectsList: call('objects:list'),
+  objectsFavorite: call('objects:favorite'),
+  objectsTouch: call('objects:touch'),
   planCreate: call('plan:create'),
   planLoad: call('plan:load'),
   planSave: call('plan:save'),

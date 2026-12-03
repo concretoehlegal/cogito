@@ -2,6 +2,17 @@
 import type { Book, BookMeta } from './model';
 import type { Plan, PlanMeta } from './game/types';
 
+/** Um livro ou campanha no registro de objetos (electron/core/workspace.cjs). */
+export interface ObjectEntry {
+  id: string; kind: 'livro' | 'campanha'; module: 'writer' | 'rpg'; title: string;
+  /** Caminho relativo à pasta de dados (ex.: 'Livros/livro-…/livro.json'). */
+  path: string;
+  createdAt: number; updatedAt: number; formatVersion: number;
+  favorite: boolean;
+  /** Última vez que foi aberto neste computador (0 = nunca, desde a 1.0). */
+  openedAt: number;
+}
+
 export interface BackupInfo { file: string; at: number; size: number }
 export interface LibraryItem { id: string; title: string; file: string; size: number; addedAt: number; url: string }
 export interface RefFile { name: string; size: number; addedAt: number; url: string }
@@ -45,6 +56,10 @@ export interface CogitoApi {
   removeLibraryItem(id: string): Promise<LibraryItem[]>;
 
   planList(): Promise<PlanMeta[]>;
+  /** Registro de objetos (1.0-e): livros e campanhas, com favorito e última abertura. */
+  objectsList(): Promise<ObjectEntry[]>;
+  objectsFavorite(id: string, on: boolean): Promise<boolean>;
+  objectsTouch(id: string): Promise<void>;
   planCreate(meta: { name: string; description?: string; icon?: string; color?: string }): Promise<PlanMeta>;
   planLoad(id: string): Promise<Plan>;
   planSave(plan: Plan): Promise<{ savedAt: number }>;
