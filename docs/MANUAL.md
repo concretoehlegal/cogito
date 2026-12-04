@@ -192,6 +192,9 @@ Sons de clique e de dados são gerados pelo próprio app (sem arquivos de áudio
 - **Dados**: d4, d6, d8, d10, d12, d20, d100 e fórmulas como `2d6+3`, com animação e som de rolagem;
   histórico com as 6 últimas rolagens.
 - **Biblioteca**: PDFs de consulta abertos dentro do app, ao lado do editor, com busca no texto.
+- **Anexos**: arquivos de consulta do livro, abertos pelo programa padrão do Windows. Anexos que rodam um programa
+  (`.exe`, `.bat`, `.ps1`, `.js`, atalhos, planilhas com macro, imagens de disco…) pedem confirmação antes; abra só se
+  confiar na origem do arquivo.
 - **Exportação**: PDF (idêntico ao que aparece na tela, com sumário clicável) e DOCX (títulos, tabelas, imagens e
   sumário; ao abrir no Word, aceite "atualizar campos" para preencher os números de página).
 

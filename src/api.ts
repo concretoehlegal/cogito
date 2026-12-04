@@ -50,7 +50,8 @@ export interface CogitoApi {
   listRefs(bookId: string): Promise<RefFile[]>;
   addRefs(bookId: string): Promise<RefFile[]>;
   removeRef(bookId: string, name: string): Promise<RefFile[]>;
-  openRefExternal(bookId: string, name: string): Promise<void>;
+  /** Abre o anexo no programa padrão; executáveis e scripts pedem confirmação antes (false = não abriu). */
+  openRefExternal(bookId: string, name: string): Promise<boolean>;
 
   listLibrary(): Promise<LibraryItem[]>;
   addToLibrary(): Promise<LibraryItem[]>;

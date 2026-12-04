@@ -27,7 +27,8 @@ tests/e2e/            testes de interface (Playwright + Electron) — desde a 1.
 
 **Fluxo de dados:** a interface (sandbox, sem Node) chama `window.cogito.*` → `ipcMain.handle` no processo principal →
 arquivos JSON em `Documentos/COGITO`. Imagens e arquivos são servidos pelo protocolo `cogito://app/...` com caminhos
-validados. Gravação atômica (temporário + rename + `.bak`), fila por documento, backups e cópia de recuperação.
+validados; desde a 1.1-a, com CSP própria (`sandbox`, sem scripts) e `nosniff`, e a janela não navega para eles.
+Gravação atômica (temporário + rename + `.bak`), fila por documento, backups e cópia de recuperação.
 
 **Pontos fortes:** isolamento de contexto, sandbox, CSP restritiva, rede bloqueada, permissões negadas, validação de ids
 e nomes, exportação só para caminhos aprovados, gravação à prova de queda.
