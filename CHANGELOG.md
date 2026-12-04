@@ -3,6 +3,12 @@
 Todas as mudanças de cada versão. A mais nova fica no topo.
 Para baixar, use a página de [Releases](../../releases).
 
+## [1.1.0] — em desenvolvimento · Knowledge
+
+### Por dentro
+- **Editor atualizado** (TipTap 3): corrige um aviso de segurança do editor antigo e prepara a importação de
+  documentos. Os livros abrem e são gravados exatamente como antes.
+
 ## [1.0.0] — 2026-12-03 · Foundation (projeto Genesis)
 
 Primeira etapa da transformação do COGITO numa ferramenta geral, com quatro pilares: **Escrita**, **Quadro e

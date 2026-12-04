@@ -21,7 +21,7 @@ tornar uma ferramenta generalista (projeto **Genesis**) com quatro pilares: **Es
 | `CHANGELOG.md` (raiz) | Novidades por versão — o fluxo de publicação lê este arquivo |
 
 ## Pilha (ADR-001: manter)
-Electron 45 · React 18 · TypeScript 7 (estrito, `tsc` nativo, sem API JS) · Vite 8 · zustand + immer · TipTap 2 ·
+Electron 45 · React 18 · TypeScript 7 (estrito, `tsc` nativo, sem API JS) · Vite 8 · zustand + immer · TipTap 3 ·
 `docx` · pdf.js · lucide-react · electron-builder. Processo principal em CommonJS (`electron/*.cjs`).
 
 ## Comandos

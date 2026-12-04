@@ -17,7 +17,7 @@ especializada; ele registra como o app trata dados e o que falta.
 ## Riscos conhecidos (auditoria 2026-11-25)
 | Risco | Gravidade | Plano |
 | --- | --- | --- |
-| `@tiptap/core` ≤ 3.30.3 (`mergeAttributes` e `__proto__`) | moderada; relevante ao importar documentos de terceiros | TipTap 3 na 1.1, antes de importar DOCX/Markdown (ADR-006) |
+| `@tiptap/core` ≤ 3.30.3 (`mergeAttributes` e `__proto__`) | moderada; relevante ao importar documentos de terceiros | resolvido na 1.1-a: TipTap 3.35 (ADR-006); `npm audit` sem avisos nas dependências do app |
 | `minimatch` (DoS) via electron-builder | baixa; só na ferramenta de empacotamento | atualizar quando o electron-builder corrigir |
 | SVG de livros servido na mesma origem do app | baixa (só imagens do próprio usuário; navegação direta não ocorre pela interface) | servir SVG com CSP própria ou convertido; bloquear navegação para `__img`/`__ref` |
 | Anexos de "todos os arquivos" abertos pelo programa padrão | baixa (ação do usuário) | aviso antes de abrir executáveis e scripts |

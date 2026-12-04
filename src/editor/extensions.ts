@@ -1,14 +1,10 @@
 /* Extensões do editor: texto, títulos, tabelas, imagens e blocos de RPG. */
 import { Node, mergeAttributes, type Extensions } from '@tiptap/core';
 import StarterKit from '@tiptap/starter-kit';
-import Underline from '@tiptap/extension-underline';
 import TextAlign from '@tiptap/extension-text-align';
-import Table from '@tiptap/extension-table';
-import TableRow from '@tiptap/extension-table-row';
-import TableHeader from '@tiptap/extension-table-header';
-import TableCell from '@tiptap/extension-table-cell';
+import { Table, TableCell, TableHeader, TableRow } from '@tiptap/extension-table';
 import Image from '@tiptap/extension-image';
-import Placeholder from '@tiptap/extension-placeholder';
+import { Placeholder } from '@tiptap/extension-placeholder';
 import { Extension } from '@tiptap/core';
 import { Plugin, PluginKey, Selection } from '@tiptap/pm/state';
 import { Decoration, DecorationSet } from '@tiptap/pm/view';
@@ -152,8 +148,9 @@ export const TableFormulas = Extension.create({
 
 /** Extensões que definem o formato do documento (usadas no editor e na exportação). */
 export const contentExtensions: Extensions = [
-  StarterKit.configure({ heading: { levels: [1, 2, 3] }, dropcursor: { color: '#161616', width: 2 } }),
-  Underline,
+  // TipTap 3 (ADR-006): o StarterKit já traz o sublinhado. Links e o parágrafo final automático ficam desligados para
+  // o documento continuar igual ao da 1.0 (o parágrafo extra mudaria a paginação dos livros).
+  StarterKit.configure({ heading: { levels: [1, 2, 3] }, dropcursor: { color: '#161616', width: 2 }, link: false, trailingNode: false }),
   TextAlign.configure({ types: ['heading', 'paragraph'] }),
   Table.configure({ resizable: true, cellMinWidth: 40, HTMLAttributes: { class: 'book-table' } }),
   TableRow,

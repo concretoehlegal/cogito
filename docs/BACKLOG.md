@@ -43,7 +43,7 @@ passando) → **concluído** (testado, documentado e entregue). Atualize a cada 
 ## 1.1 — Knowledge (aprovada em 2026-12-04, ADR-021; etapas em `ROADMAP.md`)
 | Item | Estado | Observações |
 | --- | --- | --- |
-| 1.1-a: TipTap 2 → 3 sem mudar o `livro.json` | em andamento | ADR-006; antes de importar Markdown ou DOCX |
+| 1.1-a: TipTap 2 → 3 sem mudar o `livro.json` | testado | ADR-006; TipTap 3.35; roteiro novo `escritor-livro-1.0`: um livro gravado pela 1.0 (títulos, marcas, listas, citação, tabelas com fórmula, bloco de RPG, imagens, formas) abre, é editado em todas as páginas e volta ao disco idêntico (6 verificações; conferido que o roteiro falha se uma marca se perde); regressão completa passando |
 | 1.1-a: SVG dos livros com política própria; aviso antes de abrir executáveis | planejado | riscos da auditoria (`SECURITY.md`) |
 | 1.1-b: motor de quadro no Core, usado pelo Planejador | planejado | sem mudança para o usuário; ADR-016, item 3 |
 | 1.1-c: Memórias (notas `.md`, links `[[…]]`, citado por, etiquetas) | planejado | `Memorias\<título>.md` com cabeçalho YAML (ADR-021) |
@@ -57,7 +57,7 @@ passando) → **concluído** (testado, documentado e entregue). Atualize a cada 
 ## Dívidas técnicas conhecidas
 | Item | Estado | Quando |
 | --- | --- | --- |
-| TipTap 2 → 3 (aviso de segurança) | planejado | 1.1 (ADR-006) |
+| TipTap 2 → 3 (aviso de segurança) | testado | 1.1-a (ADR-006) |
 | `store.ts` concentra o estado do Escritor | planejado | 1.0-d/1.1 (dividir ao virar módulo Writer) |
 | Links `[[Título]]` dependem do título | planejado | 1.0-e/1.1 (resolver para id) |
 | SVG servido na origem do app | planejado | 1.1 |

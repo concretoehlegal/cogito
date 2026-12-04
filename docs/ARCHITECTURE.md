@@ -105,6 +105,7 @@ quebram ao renomear ou mover. Os links `[[Título]]` do Planejador continuam fun
   Na 1.0-e: pacote inicial 279,9 kB (+14 kB: Arquivos, Lixeira, favoritos e o aviso da cópia de segurança); Escritor
   1.170,5 kB (+27 kB, com a estrela e o duplicar da lista de livros).
   Na 1.0-f: pacote inicial 282,3 kB (+2,4 kB: configurações, conta e planos).
+  Na 1.1-a (TipTap 3): pacote inicial 284,1 kB (igual ao da 1.0.0); Escritor 1.286,7 kB.
 - Nenhum motor de edição carregado na inicialização: feito na 1.0-d (o TipTap só carrega ao abrir um livro).
 - Listas extensas virtualizadas (recentes, arquivos, quadros grandes) — a partir de quando passarem de algumas centenas de itens.
 Métricas finas (tempo de abertura, memória) serão definidas medindo o app no computador de referência.

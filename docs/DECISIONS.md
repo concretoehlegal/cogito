@@ -56,7 +56,10 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
   também viável; o oxlint mantém os nomes e comentários de regra do ESLint já usados no código).
 
 ## ADR-006 — TipTap 2 → 3 antes de importar documentos de terceiros
-- **Estado:** aprovada (2026-11-25), agendada para a 1.1 (Knowledge).
+- **Estado:** aprovada (2026-11-25); **aplicada em 2026-12-04** (1.1-a): TipTap 3.35 (MIT). Saem os pacotes
+  `@tiptap/extension-underline` e `extension-table-row/header/cell` (o sublinhado vem no StarterKit e as partes da
+  tabela no `@tiptap/extension-table`). Links e parágrafo final automático do StarterKit 3 ficam desligados para o
+  `livro.json` continuar igual.
 - **Contexto:** `npm audit` aponta aviso moderado no `@tiptap/core` ≤ 3.30.3 (`mergeAttributes` e `__proto__`). Pouco
   relevante enquanto só se editam documentos próprios; passa a importar com importação de DOCX/Markdown.
 - **Decisão:** migrar para o TipTap 3 na 1.1, antes de qualquer importação de documentos de terceiros.
