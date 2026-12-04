@@ -40,13 +40,13 @@ passando) → **concluído** (testado, documentado e entregue). Atualize a cada 
 | Moldura nova (ADR-020): abas à esquerda, áreas num balão no topo | concluído | passo 2 do visual novo: `src/core/Shell.tsx` com o balão das áreas (Início, módulos visíveis com os futuros apagados, Arquivos, Configurações em ícone), coluna "Abertos" só com os documentos e o cartão da conta local, tema em ícone; sai o trilho fino; a Início do balão vai direto à constelação; em janelas estreitas, balão e coluna só com ícones. Corrigido de passagem: no zoom "Ajustado", as páginas tremiam quando a barra de rolagem aparecia e sumia (agora o espaço dela fica reservado). Roteiro `shell` reescrito (30 verificações); `arquivos`, `lixeira`, `rpg-extensao`, `teclado-temas`, `inicio-constelacao`, `escritor-selecao` e `planejador-ferramentas` ajustados à moldura nova |
 | Versão 1.0.0 publicada | concluído | 1.0-g: publicada em 2026-12-03 (Release `v1.0.0`, instalador e .zip compilados no Windows pelo GitHub Actions); página do repositório refeita no visual novo (`docs/readme/`, capturas em `docs/screenshots/`); falta só a conferência à mão no Windows (critério da 1.0, com o dono do produto) |
 
-## 1.1 — Knowledge (proposta; etapas em `ROADMAP.md`, aguardando aprovação)
+## 1.1 — Knowledge (aprovada em 2026-12-04, ADR-021; etapas em `ROADMAP.md`)
 | Item | Estado | Observações |
 | --- | --- | --- |
-| 1.1-a: TipTap 2 → 3 sem mudar o `livro.json` | planejado | ADR-006; antes de importar Markdown ou DOCX |
+| 1.1-a: TipTap 2 → 3 sem mudar o `livro.json` | em andamento | ADR-006; antes de importar Markdown ou DOCX |
 | 1.1-a: SVG dos livros com política própria; aviso antes de abrir executáveis | planejado | riscos da auditoria (`SECURITY.md`) |
 | 1.1-b: motor de quadro no Core, usado pelo Planejador | planejado | sem mudança para o usuário; ADR-016, item 3 |
-| 1.1-c: Memórias (notas `.md`, links `[[…]]`, citado por, etiquetas) | planejado | formato e pasta a aprovar |
+| 1.1-c: Memórias (notas `.md`, links `[[…]]`, citado por, etiquetas) | planejado | `Memorias\<título>.md` com cabeçalho YAML (ADR-021) |
 | 1.1-d: Quadros livres; nota vira cartão; planeta Quadro e Memórias aceso | planejado | |
 | 1.1-e: referências por id e busca universal (`Ctrl+K`) | planejado | |
 | 1.1-f: documento corrido, buscar e substituir, contagem de palavras, notas de rodapé, Markdown | planejado | |

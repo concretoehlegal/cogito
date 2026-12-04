@@ -241,3 +241,24 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
   5. As Configurações continuam numa janela por cima da tela.
 - **Substitui:** no ADR-018, a posição das abas (item 1) e o trilho lateral (item 3).
 - **Volta atrás:** só interface; nenhum arquivo do usuário muda.
+
+## ADR-021 — Plano da 1.1 (Knowledge)
+- **Estado:** aprovada (2026-12-04). Etapas em `ROADMAP.md` (1.1-a a 1.1-g).
+- **Contexto:** a 1.0 foi publicada em 2026-12-03. A 1.1 traz o pilar Quadro e Memórias, a Escrita como editor
+  geral, referências entre itens e busca universal, além das dívidas de segurança marcadas para ela.
+- **Decisões:**
+  1. **Ordem:** segurança e TipTap 3 (1.1-a); motor de quadro no Core (1.1-b); Memórias (1.1-c); Quadros (1.1-d);
+     referências e busca universal (1.1-e); Escrita como editor geral (1.1-f); regressão e versão (1.1-g).
+  2. **Arquivos novos em pastas novas** (nada existente muda de lugar, ADR-004): notas em
+     `Documentos\COGITO\Memorias\<título>.md`, com id e etiquetas num cabeçalho YAML curto no topo; quadros em
+     `Documentos\COGITO\Quadros\quadro-<id>\quadro.json`, com as imagens ao lado.
+  3. **Quadros e campanhas continuam separados:** campanhas seguem em `Planejador\` e na extensão RPG; só o código do
+     quadro passa a ser o mesmo.
+  4. **Renomear uma nota atualiza os links:** os `[[Título antigo]]` das outras notas viram `[[Título novo]]`, com
+     gravação atômica e `.bak`. O texto das notas continua legível fora do app (sem id dentro do link).
+  5. **Escrita na 1.1:** documento de texto corrido, buscar e substituir, contagem de palavras, notas de rodapé e
+     Markdown ida e volta. Ficam para depois: cabeçalho e rodapé, modelos, histórico de versões, EPUB e importar DOCX.
+  6. **Finanças continuam na 1.2** (ADR-014).
+- **Alternativas:** guardar o id no link (`[[Título|id]]`), que não reescreve arquivos mas deixa as notas menos
+  legíveis; trazer Finanças para antes (muda a ordem do ADR-014).
+- **Volta atrás:** cada etapa é um passo próprio; formatos novos só em pastas novas.

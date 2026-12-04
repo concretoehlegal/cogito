@@ -44,7 +44,7 @@ Entregas pequenas e verificáveis, nesta ordem. Todas feitas até 2026-12-03, in
   à mão no Windows é feita pelo dono do produto com o instalador publicado.)
 - Nenhuma função indisponível aparece como botão ativo.
 
-## 1.1 — Knowledge (proposta, aguardando aprovação)
+## 1.1 — Knowledge (aprovada em 2026-12-04, ADR-021; em andamento)
 Objetivo: o COGITO passa a servir para pensar e organizar qualquer assunto, não só livros e campanhas. Entregas pequenas
 e verificáveis, nesta ordem; cada etapa termina com typecheck, lint, testes de unidade, build e todos os testes de
 interface passando, e com `BACKLOG.md`, `CHANGELOG.md` e o manual em dia.
@@ -59,7 +59,7 @@ interface passando, e com `BACKLOG.md`, `CHANGELOG.md` e o manual em dia.
 | 1.1-f | **Escrita como editor geral**: **documento** de texto corrido (além do livro paginado); buscar e substituir; contagem de palavras; notas de rodapé; Markdown ida e volta (importação sanitizada); código da Escrita em `src/modules/writer` | Usa o TipTap 3 (1.1-a) e as referências (1.1-e) |
 | 1.1-g | Regressão completa, documentação e versão 1.1.0 | — |
 
-### Decisões a aprovar antes de começar
+### Decisões (aprovadas em 2026-12-04, ADR-021)
 1. **Ordem das etapas** acima (segurança primeiro; Quadro e Memórias antes da Escrita geral).
 2. **Onde ficam os arquivos novos** (pastas novas, nada existente muda de lugar — ADR-004):
    notas em `Documentos\COGITO\Memorias\<título>.md`, com o id e as etiquetas num cabeçalho YAML curto no topo do

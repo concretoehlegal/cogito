@@ -8,7 +8,7 @@ tornar uma ferramenta generalista (projeto **Genesis**) com quatro pilares: **Es
 | --- | --- |
 | `docs/PRODUCT_VISION.md` | Filosofia, princípios e planos (Free, PRO, Teams) |
 | `docs/ARCHITECTURE.md` | Arquitetura atual (auditoria) e arquitetura-alvo (Core, módulos, motores) |
-| `docs/ROADMAP.md` | Versões e o que entra em cada uma |
+| `docs/ROADMAP.md` | Versões e o que entra em cada uma (1.0 publicada; 1.1 em andamento, ADR-021) |
 | `docs/DECISIONS.md` | Decisões aprovadas (ADRs) — não reverter sem nova aprovação; se duas conflitam, vale a mais recente |
 | `docs/BACKLOG.md` | O que está planejado, em andamento, implementado, testado e concluído |
 | `docs/DATA_MODEL.md` | Formatos dos arquivos no disco e o registro de objetos |
