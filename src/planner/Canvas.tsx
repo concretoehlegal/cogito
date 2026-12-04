@@ -106,7 +106,7 @@ function InlineText({ n, onDone }: { n: PlanNode; onDone: () => void }) {
   }, []);
   const f = n.font ?? {};
   const finish = () => {
-    const p = usePlan.getState().plan; const m = p?.nodes.find((x) => x.id === n.id);
+    const p = usePlan.getState().doc; const m = p?.nodes.find((x) => x.id === n.id);
     if (m && m.type === 'texto' && !m.body.trim()) { edit((d) => { d.nodes = d.nodes.filter((x) => x.id !== n.id); d.links = d.links.filter((l) => l.from !== n.id && l.to !== n.id); }); select([]); }
     onDone();
   };
@@ -143,7 +143,7 @@ export function Canvas({ plan, search, textLinks, tool = 'mover', onToolDone }: 
   // A visão vai para o arquivo sem entrar no desfazer.
   useEffect(() => {
     const t = window.setTimeout(() => {
-      const v = viewRef.current; const p = usePlan.getState().plan;
+      const v = viewRef.current; const p = usePlan.getState().doc;
       if (p && (p.view.x !== v.x || p.view.y !== v.y || p.view.zoom !== v.zoom)) edit((d) => { d.view = { x: Math.round(v.x), y: Math.round(v.y), zoom: Math.round(v.zoom * 1000) / 1000 }; }, { history: false });
     }, 500);
     return () => window.clearTimeout(t);
@@ -164,10 +164,10 @@ export function Canvas({ plan, search, textLinks, tool = 'mover', onToolDone }: 
   useEffect(() => {
     canvas.zoom = () => viewRef.current.zoom;
     canvas.zoomBy = (f) => { const r = host.current?.getBoundingClientRect(); if (r) zoomAt(r.left + r.width / 2, r.top + r.height / 2, f); };
-    canvas.fit = () => { const r = host.current?.getBoundingClientRect(); const p = usePlan.getState().plan; if (r && p) setView(fitView(p.nodes, r.width, r.height)); };
+    canvas.fit = () => { const r = host.current?.getBoundingClientRect(); const p = usePlan.getState().doc; if (r && p) setView(fitView(p.nodes, r.width, r.height)); };
     canvas.centerWorld = () => { const r = host.current?.getBoundingClientRect(); const v = viewRef.current; return r ? { x: (r.width / 2 - v.x) / v.zoom, y: (r.height / 2 - v.y) / v.zoom } : { x: 0, y: 0 }; };
     canvas.focus = (id) => {
-      const p = usePlan.getState().plan; const n = p?.nodes.find((x) => x.id === id); const r = host.current?.getBoundingClientRect();
+      const p = usePlan.getState().doc; const n = p?.nodes.find((x) => x.id === id); const r = host.current?.getBoundingClientRect();
       if (!n || !r) return;
       const zoom = Math.max(viewRef.current.zoom, 0.8);
       setView({ zoom, x: r.width / 2 - (n.x + n.w / 2) * zoom, y: r.height / 2 - (n.y + n.h / 2) * zoom });
