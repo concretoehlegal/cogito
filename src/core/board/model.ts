@@ -11,6 +11,8 @@ export interface NodeFont { size?: number; align?: 'left' | 'center' | 'right'; 
 export interface BoardNode {
   id: string; type: string; x: number; y: number; w: number; h: number;
   title: string; body: string; font?: NodeFont;
+  /** Cor de destaque (`--nc` no quadro) e imagem (nome do arquivo guardado pelo quadro). */
+  color?: string; image?: string | null;
 }
 
 export type LinkSide = 'auto' | 'top' | 'right' | 'bottom' | 'left';

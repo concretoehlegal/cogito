@@ -14,7 +14,8 @@ const board = createBoardStore<Plan>({
   snapshot: (p) => ({ nodes: p.nodes, links: p.links, name: p.name, description: p.description, icon: p.icon, color: p.color }),
   onSaveError: (e) => toast(`Não foi possível salvar o quadro: ${errorText(e)}`, 'error'),
 });
-/** Estado da campanha aberta (o documento fica em `doc`). */
+/** Quadro da campanha aberta (para o motor de quadro) e o seu estado (o documento fica em `doc`). */
+export const planBoard = board;
 export const usePlan = board.use;
 export const { edit, undo, redo, select } = board;
 /** Grava o que estiver pendente (ao sair do quadro ou fechar o app). */

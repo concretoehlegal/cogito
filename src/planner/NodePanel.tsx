@@ -159,7 +159,7 @@ function TextEditor({ n }: { n: PlanNode }) {
         </div>
       </div>
       <div className="pp-actions">
-        <button className="btn small" onClick={() => window.dispatchEvent(new CustomEvent('plan:edit-text', { detail: n.id }))}>Escrever no quadro</button>
+        <button className="btn small" onClick={() => canvas.editText(n.id)}>Escrever no quadro</button>
         <button className="btn small danger-ghost" onClick={remove}><Trash2 size={13} /> Excluir</button>
       </div>
     </div>
