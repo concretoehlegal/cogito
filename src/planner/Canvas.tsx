@@ -13,10 +13,11 @@ import { GameIcon } from '../game/icons';
 import type { Plan, PlanNode } from '../game/types';
 import { api, errorText } from '../api';
 import { toast } from '../store';
-import { TYPES, ratioOf, center, edgePoint, findByTitle, fitView, inside, isChar, isText, linksIn, matches, newNode, segments, uid, type Box } from './model';
+import { TYPES, ratioOf, isChar, isText, newNode } from './model';
+import { center, edgePoint, findByTitle, fitView, inside, linksIn, matches, segments, uid, type Box } from '../core/board/model';
 import { edit, planFileUrl, select, usePlan } from './state';
 import { snapGuides, type Guide } from '../lib/guides';
-import { SIDES, capPath, dashArray, linkGeom, nearestSide, newLinkStyle, styleOf, type Side } from './links';
+import { SIDES, capPath, dashArray, linkGeom, nearestSide, newLinkStyle, styleOf, type Side } from '../core/board/links';
 
 /* Controle do quadro usado pela barra de ferramentas e pelo painel (centralizar, enquadrar, criar no centro). */
 export const canvas = {

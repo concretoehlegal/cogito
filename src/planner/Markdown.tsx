@@ -4,7 +4,7 @@
  */
 import type { ReactNode } from 'react';
 import type { PlanNode } from '../game/types';
-import { findByTitle } from './model';
+import { findByTitle } from '../core/board/model';
 
 type Block = { k: 'h1' | 'h2' | 'h3' | 'p' | 'quote'; text: string } | { k: 'ul' | 'ol'; items: string[] } | { k: 'hr' };
 

@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { backlinks, edgePoint, findByTitle, fitView, linksIn, matches, newNode, nodeActor, segments } from '../src/planner/model.ts';
+import { newNode, nodeActor } from '../src/planner/model.ts';
+import { backlinks, edgePoint, findByTitle, fitView, linksIn, matches, segments } from '../src/core/board/model.ts';
 
 const { createPlanner } = createRequire(import.meta.url)('../electron/planner.cjs');
 

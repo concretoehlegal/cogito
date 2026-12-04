@@ -1,5 +1,8 @@
 /* Tipos das peças de jogo (cartas e fichas) e do Planejador de campanhas. Tudo fica neste computador. */
 import type { ListValue, RuleSystem, StatKind, StatRole } from './system.ts';
+import type { BoardLink, NodeFont } from '../core/board/model.ts';
+
+export type { LinkCap, LinkDash, LinkKind, LinkSide, NodeFont } from '../core/board/model.ts';
 
 export interface CombatAction { name: string; hit: string; dmg: string }
 
@@ -39,8 +42,6 @@ export const initials = (name: string) => name.trim().split(/\s+/).slice(0, 2).m
 /* ───────────── Planejador de campanhas ───────────── */
 
 export type NodeType = 'personagem' | 'npc' | 'inimigo' | 'local' | 'item' | 'faccao' | 'sessao' | 'nota' | 'imagem' | 'moldura' | 'texto' | 'caixa';
-/** Aparência do texto (fichas Texto e Caixa de texto). */
-export interface NodeFont { size?: number; align?: 'left' | 'center' | 'right'; bold?: boolean; italic?: boolean }
 export const CHAR_TYPES: NodeType[] = ['personagem', 'npc', 'inimigo'];
 
 /** Ficha de jogo de um personagem, NPC ou inimigo do quadro. Os campos vêm do sistema de regras da campanha. */
@@ -57,17 +58,8 @@ export interface PlanNode {
   title: string; subtitle: string; color: string; icon: string; image: string | null;
   body: string; tags: string[]; sheet?: Sheet; font?: NodeFont;
 }
-export type LinkSide = 'auto' | 'top' | 'right' | 'bottom' | 'left';
-export type LinkKind = 'reta' | 'curva' | 'cotovelo';
-export type LinkDash = 'solido' | 'tracejado' | 'pontilhado';
-export type LinkCap = 'nenhuma' | 'seta' | 'triangulo' | 'circulo' | 'losango' | 'barra';
-export interface PlanLink {
-  id: string; from: string; to: string; label: string; color: string;
-  /** Lado de saída e de chegada (auto: o lado virado para a outra ficha). */
-  fromSide?: LinkSide; toSide?: LinkSide;
-  /** Formato da linha, traço, pontas e espessura. Ausentes: reta contínua com seta no fim (ligações antigas). */
-  kind?: LinkKind; dash?: LinkDash; startCap?: LinkCap; endCap?: LinkCap; width?: number;
-}
+/** Ligações do quadro: o formato é o do motor de quadro (src/core/board). */
+export type PlanLink = BoardLink;
 
 export interface Plan {
   version: 1; id: string; name: string; description: string; icon: string; color: string; cover: string | null;

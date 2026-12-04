@@ -9,9 +9,10 @@ import type { Card, CombatAction, LinkCap, LinkDash, LinkKind, LinkSide, NodeTyp
 import { DEFAULT_SYSTEM, ROLES, kindLabel, listOf, listsFor, statsFor, valOf, type ListDef, type ListValue } from '../game/system';
 import { statIcon } from './statIcons';
 import { openSystemEditor } from './SystemEditor';
-import { PRESETS, capPath, dashArray, rememberLinkStyle, styleOf, type LinkStyle } from './links';
+import { PRESETS, capPath, dashArray, rememberLinkStyle, styleOf, type LinkStyle } from '../core/board/links';
 import { canvas } from './Canvas';
-import { ORDER, fitCard, fitCardRoom, TYPES, backlinks, defaultSheet, findByTitle, isChar, isText, linksIn, newNode, norm, uid } from './model';
+import { ORDER, fitCard, fitCardRoom, TYPES, defaultSheet, isChar, isText, newNode } from './model';
+import { backlinks, findByTitle, linksIn, norm, uid } from '../core/board/model';
 import { PLAN_COLORS } from './PlanList';
 import { edit, planFileUrl, select, usePlan } from './state';
 
