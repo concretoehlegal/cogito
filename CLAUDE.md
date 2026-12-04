@@ -8,7 +8,7 @@ tornar uma ferramenta generalista (projeto **Genesis**) com quatro pilares: **Es
 | --- | --- |
 | `docs/PRODUCT_VISION.md` | Filosofia, princípios e planos (Free, PRO, Teams) |
 | `docs/ARCHITECTURE.md` | Arquitetura atual (auditoria) e arquitetura-alvo (Core, módulos, motores) |
-| `docs/ROADMAP.md` | Versões e o que entra em cada uma |
+| `docs/ROADMAP.md` | Versões e o que entra em cada uma (1.0 publicada; 1.1 em andamento, ADR-021) |
 | `docs/DECISIONS.md` | Decisões aprovadas (ADRs) — não reverter sem nova aprovação; se duas conflitam, vale a mais recente |
 | `docs/BACKLOG.md` | O que está planejado, em andamento, implementado, testado e concluído |
 | `docs/DATA_MODEL.md` | Formatos dos arquivos no disco e o registro de objetos |
@@ -21,7 +21,7 @@ tornar uma ferramenta generalista (projeto **Genesis**) com quatro pilares: **Es
 | `CHANGELOG.md` (raiz) | Novidades por versão — o fluxo de publicação lê este arquivo |
 
 ## Pilha (ADR-001: manter)
-Electron 45 · React 18 · TypeScript 7 (estrito, `tsc` nativo, sem API JS) · Vite 8 · zustand + immer · TipTap 2 ·
+Electron 45 · React 18 · TypeScript 7 (estrito, `tsc` nativo, sem API JS) · Vite 8 · zustand + immer · TipTap 3 ·
 `docx` · pdf.js · lucide-react · electron-builder. Processo principal em CommonJS (`electron/*.cjs`).
 
 ## Comandos
@@ -64,7 +64,8 @@ Antes de entregar qualquer mudança: `npm run typecheck && npm run lint && npm t
 - `electron/main.cjs` — janela, protocolo `cogito://`, livros, backups, biblioteca, exportação, IPC.
 - `electron/planner.cjs` — campanhas do Planejador (RPG).
 - `electron/core/workspace.cjs` — registro de objetos, favoritos, recentes, lixeira própria, duplicar;
-  `electron/core/backup10.cjs` — cópia de segurança antes da 1.0; `electron/core/settings.cjs` — configurações em arquivo.
+  `electron/core/backup10.cjs` — cópia de segurança antes da 1.0; `electron/core/settings.cjs` — configurações em arquivo;
+  `electron/core/risky.cjs` — anexos que pedem confirmação antes de abrir.
 - `electron/preload.cjs` — a única ponte para a interface (`window.cogito`).
 - `src/store.ts` — estado do Escritor e preferências · `src/model.ts` — formato do livro.
 - `src/components`, `src/editor`, `src/export` — Escritor (futuro módulo Writer).

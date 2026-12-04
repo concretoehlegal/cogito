@@ -27,7 +27,8 @@ tests/e2e/            testes de interface (Playwright + Electron) — desde a 1.
 
 **Fluxo de dados:** a interface (sandbox, sem Node) chama `window.cogito.*` → `ipcMain.handle` no processo principal →
 arquivos JSON em `Documentos/COGITO`. Imagens e arquivos são servidos pelo protocolo `cogito://app/...` com caminhos
-validados. Gravação atômica (temporário + rename + `.bak`), fila por documento, backups e cópia de recuperação.
+validados; desde a 1.1-a, com CSP própria (`sandbox`, sem scripts) e `nosniff`, e a janela não navega para eles.
+Gravação atômica (temporário + rename + `.bak`), fila por documento, backups e cópia de recuperação.
 
 **Pontos fortes:** isolamento de contexto, sandbox, CSP restritiva, rede bloqueada, permissões negadas, validação de ids
 e nomes, exportação só para caminhos aprovados, gravação à prova de queda.
@@ -105,6 +106,7 @@ quebram ao renomear ou mover. Os links `[[Título]]` do Planejador continuam fun
   Na 1.0-e: pacote inicial 279,9 kB (+14 kB: Arquivos, Lixeira, favoritos e o aviso da cópia de segurança); Escritor
   1.170,5 kB (+27 kB, com a estrela e o duplicar da lista de livros).
   Na 1.0-f: pacote inicial 282,3 kB (+2,4 kB: configurações, conta e planos).
+  Na 1.1-a (TipTap 3): pacote inicial 284,1 kB (igual ao da 1.0.0); Escritor 1.286,7 kB.
 - Nenhum motor de edição carregado na inicialização: feito na 1.0-d (o TipTap só carrega ao abrir um livro).
 - Listas extensas virtualizadas (recentes, arquivos, quadros grandes) — a partir de quando passarem de algumas centenas de itens.
 Métricas finas (tempo de abertura, memória) serão definidas medindo o app no computador de referência.

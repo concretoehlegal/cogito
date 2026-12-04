@@ -28,7 +28,8 @@ Volta atrás: como os formatos não mudam, a 0.17 continua abrindo os mesmos liv
 (`.cogito/`) são ignorados por ela.
 
 ## Mudanças futuras previstas
-- **1.1:** TipTap 2 → 3 (ADR-006). O JSON dos documentos é ProseMirror nos dois; validar com testes de ida e volta
-  sobre livros reais antes de liberar.
+- **1.1 (feito na 1.1-a):** TipTap 2 → 3 (ADR-006). Sem migração: o `livro.json` não muda. Validado com o roteiro
+  `escritor-livro-1.0`, que abre um livro gravado pela 1.0, edita todas as páginas e confere que cada uma volta ao
+  disco idêntica (atributos vazios, `null`, contam como ausentes, como já era na 1.0).
 - **1.1+:** documentos do Writer fora do formato "livro" (documento simples) — novo tipo, sem converter os livros.
 - **Mudança de pasta** (espaço de trabalho): só com ferramenta própria, cópia de segurança e aprovação.
