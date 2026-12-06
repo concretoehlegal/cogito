@@ -16,8 +16,8 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   await waitPref(win, 'rpg');
   ok('pasta nova: RPG desligado, quatro planetas', (await win.locator('.hub-node').count()) === 4 && (await win.locator('.hub-node[data-pillar="rpg"]').count()) === 0);
   await enableRpg(win); await win.waitForSelector('.hub-node'); await sleep(500);
-  ok('cinco planetas, três ainda indisponíveis', (await win.locator('.hub-node').count()) === 5 && (await win.locator('.hub-node.off').count()) === 3);
-  ok('indisponíveis com a versão prevista', (await win.locator('.hub-node.off .hub-card em').allTextContents()).join('|') === 'Em breve / v1.1|Em breve / v1.2|Em breve / v1.3');
+  ok('cinco planetas, dois ainda indisponíveis', (await win.locator('.hub-node').count()) === 5 && (await win.locator('.hub-node.off').count()) === 2);
+  ok('indisponíveis com a versão prevista', (await win.locator('.hub-node.off .hub-card em').allTextContents()).join('|') === 'Em breve / v1.2|Em breve / v1.3');
   ok('Cogito no centro e como logo', (await win.locator('.hub-cogito canvas').count()) === 1 && (await win.locator('.shell-logo canvas').count()) === 1);
 
   // nada se sobrepõe na tela de verdade

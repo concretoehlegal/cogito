@@ -18,9 +18,14 @@ const fail = setTimeout(() => { console.log(res.join('\n')); console.error('temp
   const has = (name) => fs.existsSync(path.join(dir, name + '.md'));
   const settle = async () => { await win.evaluate(() => window.__flushNote?.()); await sleep(1300); };
 
-  // A área acende: balão do alto e planeta.
+  // A área acende: planeta da Início e balão do alto.
+  await win.waitForSelector('.hub-node[data-pillar="quadro"]');
+  ok('planeta Quadro e Memórias aceso', !(await win.locator('.hub-node[data-pillar="quadro"].off').count()));
+  await win.locator('.hub-node[data-pillar="quadro"]').click({ force: true }); await win.waitForSelector('.notes', { timeout: 5000 });
+  ok('planeta abre a lista de notas', await win.locator('.note-row').count() === 1);
+  await win.click('.shell-nav-item[data-nav="inicio"]'); await win.waitForSelector('.hub-node');
   await win.click('.shell-nav-item[data-nav="quadro"]'); await win.waitForSelector('.notes');
-  ok('área Quadro e Memórias abre na lista de notas', await win.locator('.note-row').count() === 1);
+  ok('balão Quadro abre a lista de notas', await win.locator('.note-row').count() === 1);
   ok('Quadros aparece desligado com a versão', await win.locator('.hub-seg button[data-tab="quadros"]').isDisabled() && (await win.locator('.hub-seg button[data-tab="quadros"]').textContent()).includes('1.1'));
   ok('nota de fora aparece com trecho', (await win.locator('.note-row .note-excerpt').textContent()).includes('Escrita fora do app'));
 
