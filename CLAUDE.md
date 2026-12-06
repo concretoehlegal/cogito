@@ -65,7 +65,8 @@ Antes de entregar qualquer mudança: `npm run typecheck && npm run lint && npm t
 - `electron/planner.cjs` — campanhas do Planejador (RPG).
 - `electron/core/workspace.cjs` — registro de objetos, favoritos, recentes, lixeira própria, duplicar;
   `electron/core/backup10.cjs` — cópia de segurança antes da 1.0; `electron/core/settings.cjs` — configurações em arquivo;
-  `electron/core/risky.cjs` — anexos que pedem confirmação antes de abrir.
+  `electron/core/risky.cjs` — anexos que pedem confirmação antes de abrir; `electron/core/notes.cjs` — notas das Memórias
+  (`Memorias\<título>.md`, cabeçalho YAML, renomear atualiza `[[links]]`).
 - `src/core/board/` — motor de quadro (quadro infinito, ligações, `[[links]]`, estado com desfazer), usado pelo Planejador.
 - `electron/preload.cjs` — a única ponte para a interface (`window.cogito`).
 - `src/store.ts` — estado do Escritor e preferências · `src/model.ts` — formato do livro.
@@ -74,7 +75,9 @@ Antes de entregar qualquer mudança: `npm run typecheck && npm run lint && npm t
 - `src/core` — Core da interface: shell (balão das áreas, coluna das abas, barra de status), registro de módulos (`modules.ts`), extensões
   ligadas, painel direito recolhível, configurações (`settings.ts`), conta e planos locais (`account.ts`,
   `entitlements.ts`, `plans.ts`). Não importa módulos.
-- `src/docTabs.ts` (abas de documento) e `src/rpgBridge.ts` (ponte para o RPG, carregado sob demanda) — composição do App.
+- `src/memorias/` — Memórias (lista, nota com Escrever/Ver, `[[` com sugestões, citado por), carregadas sob demanda.
+- `src/docTabs.ts` (abas de documento), `src/rpgBridge.ts` e `src/notesBridge.ts` (pontes para o RPG e as Memórias,
+  carregados sob demanda) — composição do App.
 - `src/components/Home.tsx`, `Constellation.tsx`, `Cogito.tsx` + `src/lib/constellation.ts`, `src/lib/cogito.ts` — tela
   Início e o mascote (ADR-017; visual do ADR-019).
 - `tests/*.test.ts` — unidade · `tests/e2e/*.cjs` — interface (Playwright + Electron).

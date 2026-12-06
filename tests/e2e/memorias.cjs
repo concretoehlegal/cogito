@@ -102,7 +102,17 @@ const fail = setTimeout(() => { console.log(res.join('\n')); console.error('temp
   ok('restaurar devolve o arquivo', has('Nova ligada'));
 
   ok('sem erros no console', !logs.some((l) => l.startsWith('[pageerror]') || l.startsWith('[error]')), logs.join(' | '));
+
+  // Fechar o app logo depois de digitar grava a nota (sem esperar a gravação automática).
+  await win.click('.shell-nav-item[data-nav="quadro"]'); await win.waitForSelector('.notes .note-row');
+  await win.click('.note-row:has(.arq-title:text-is("Nova ligada")) .note-open'); await win.waitForSelector('.note-screen');
+  if (!(await win.locator('.note-text').count())) await win.keyboard.press('Control+e');
+  await win.click('.note-text'); await win.keyboard.type('ULTIMA FRASE');
+  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].close());
+  let saved = false;
+  for (let t = 0; t < 100 && !(saved = has('Nova ligada') && read('Nova ligada').includes('ULTIMA FRASE')); t++) await sleep(100);
+  ok('fechar o app grava a nota pendente', saved);
   clearTimeout(fail);
   res.forEach((x) => console.log(x)); console.log('LOGS', JSON.stringify(logs));
-  await app.close();
+  await app.close().catch(() => {});
 })().catch((e) => { res.forEach((x) => console.log(x)); console.error(e); process.exit(1); });

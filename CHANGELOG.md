@@ -5,6 +5,13 @@ Para baixar, use a página de [Releases](../../releases).
 
 ## [1.1.0] — em desenvolvimento · Knowledge
 
+### Novo
+- **Memórias**: o planeta e a área **Quadro e Memórias** acenderam. Notas em Markdown, cada uma um arquivo `.md` na
+  pasta `Documentos\COGITO\Memorias`, que também abre no Bloco de Notas. Escreva e veja formatado (`Ctrl+E`), ligue
+  notas com `[[` (o app sugere os nomes), veja quem cita a nota no painel **Ligações**, use etiquetas e busque sem se
+  preocupar com acentos. Renomear uma nota atualiza os links nas outras. As notas entram em Recentes, Favoritos,
+  Lixeira e nas abas de documento. Os **Quadros** livres chegam na próxima etapa.
+
 ### Por dentro
 - **Motor de quadro**: o quadro infinito do Planejador virou uma peça comum do app, que os Quadros do pilar
   **Quadro e Memórias** vão usar. Nada muda nas campanhas.

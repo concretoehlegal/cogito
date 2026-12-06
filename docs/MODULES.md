@@ -10,7 +10,7 @@ os que ainda não existem aparecem apagados, com a versão prevista.
 | Pilar | Nome no código | Estado | Versão | Base no código atual |
 | --- | --- | --- | --- | --- |
 | Escrita | `writer` | existente (Escritor) | 1.0 como módulo; evolui na 1.1 | `src/components`, `src/editor`, `src/export`, `store.ts`, `model.ts` |
-| Quadro e Memórias | `board` | planejado | 1.1 | motor de quadro no Core desde a 1.1-b (`src/core/board/`: quadro infinito, ligações, links `[[…]]` e "citado por", estado com desfazer), já usado pelo Planejador |
+| Quadro e Memórias | `board` (id `quadro` no registro) | Memórias desde a 1.1-c; Quadros na 1.1-d | 1.1 | Memórias em `src/memorias/` + `electron/core/notes.cjs`; motor de quadro no Core desde a 1.1-b (`src/core/board/`), já usado pelo Planejador |
 | Finanças | `finance` | planejado | 1.2, após especificação própria | — |
 | Editor de imagens e criação | `studio` | planejado | 1.3, após especificação própria | — |
 
@@ -33,6 +33,11 @@ Um só pilar com duas vistas sobre a mesma base: o **quadro negro** (quadro infi
 textos e imagens, no espírito do Miro) e o **banco de memórias** (notas em Markdown com links `[[…]]`, "citado por",
 etiquetas e busca, no espírito do Obsidian). Uma nota pode virar cartão no quadro, e o que está no quadro é nota com
 links. Cada nota é um arquivo legível na pasta do usuário. Base: o quadro do Planejador, generalizado (sem fichas de RPG).
+
+**Feito na 1.1-c (Memórias):** notas `Memorias\<título>.md` com cabeçalho YAML (id e etiquetas) só depois de editar no
+app; lista com busca sem acento e filtro por etiqueta; Escrever/Ver em Markdown; `[[` com sugestões; painel Ligações
+(citado por, links desta nota; link para nota que não existe cria a nota); renomear atualiza os links; Recentes,
+Favoritos, Lixeira, Duplicar e abas de documento. Os Quadros livres (e a nota como cartão) vêm na 1.1-d.
 
 ## Finanças
 Controle de finanças pessoais: contas, lançamentos, categorias, orçamento e relatórios, tudo local. Dados privados,

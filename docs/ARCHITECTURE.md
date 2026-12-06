@@ -102,6 +102,11 @@ Um módulo desligado não é carregado.
   imagens. O Planejador (`src/planner/Canvas.tsx`) já usa o motor; os Quadros do pilar (1.1-d) vão usar o mesmo. O
   motor não importa módulos (teste `tests/board.test.ts`). Os nomes das classes CSS (`plan-canvas`, `pc-*`, `pn-*`) vêm
   do Planejador e foram mantidos.
+- Memórias (1.1-c; ADR-021): `electron/core/notes.cjs` (pasta `Memorias`, cabeçalho YAML, conflito, renomear com
+  atualização de links; pedidos `notes:*`), registrado no `workspace.cjs` como tipo `nota`. Na interface,
+  `src/memorias/` (`state.ts`: nota aberta e gravação; `links.ts`: funções puras de links, "citado por", busca e
+  etiquetas; `NotesList.tsx`, `NoteScreen.tsx`, `memorias.css`), carregado sob demanda pela ponte `src/notesBridge.ts`
+  (como o RPG). O Markdown leve (`src/core/markdown.ts` + `Markdown.tsx`) saiu do Planejador para o Core e serve aos dois.
 
 ### Referências entre objetos
 Cada objeto tem um id persistente (ex.: `livro-…`, `plano-…`). Referências internas usam `cogito://obj/<id>`, que não
