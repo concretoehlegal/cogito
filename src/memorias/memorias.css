@@ -1,0 +1,87 @@
+/*
+ * Memórias (1.1-c): lista de notas, tela da nota (Escrever / Ver), sugestões de [[links]] e painel de ligações.
+ * Só tokens do Design System (ADR-019): cinzas, verde-oliva no destaque e vermelho só para link sem nota.
+ */
+
+/* ---------- lista ---------- */
+.notes-actions { display: flex; gap: 8px; align-items: center; }
+.notes-filter { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.notes-search { display: flex; align-items: center; gap: 8px; max-width: 420px; height: 36px; padding: 0 6px 0 12px; border: 1px solid var(--line-1); border-radius: var(--radius-pill); background: var(--surface-field); color: var(--text-3); }
+.notes-search:focus-within { border-color: var(--accent); }
+.notes-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text-1); font: 400 13px var(--font-ui); }
+.notes-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.note-tag { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px; border: 1px solid var(--line-1); border-radius: var(--radius-pill); background: var(--surface-2); color: var(--text-2); font: 500 12px/1 var(--font-ui); white-space: nowrap; }
+button.note-tag:hover { border-color: var(--line-2); color: var(--text-1); }
+.note-tag.on { border-color: var(--accent); background: var(--accent-soft); color: var(--text-1); }
+.note-tag small { color: var(--text-3); font-size: 11px; }
+.note-tag.small { height: 20px; padding: 0 8px; font-size: 11px; }
+.note-tag button { display: grid; place-items: center; width: 16px; height: 16px; margin-right: -4px; padding: 0; border: 0; border-radius: var(--radius-pill); background: none; color: var(--text-3); }
+.note-tag button:hover { background: var(--surface-hover); color: var(--text-1); }
+
+.notes-list { margin-top: 4px; }
+.note-open { flex: 1; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 10px 12px; border: 0; border-radius: var(--radius-l); background: none; color: var(--text-1); font: inherit; text-align: left; }
+.note-open:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.note-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.note-excerpt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-3); font-size: 12.5px; }
+.note-row-tags { display: flex; gap: 4px; }
+
+/* ---------- tela da nota ---------- */
+.note-screen { --hub-ink: var(--text-1); --hub-ink2: var(--text-2); display: grid; grid-template-columns: minmax(0, 1fr); background: var(--surface-0); color: var(--text-1); }
+.note-screen.with-panel { grid-template-columns: minmax(0, 1fr) 280px; }
+.note-main-col { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.note-head { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 820px; margin: 0 auto; padding: 22px 32px 12px; }
+.note-head-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.note-title { width: 100%; padding: 2px 0; border: 0; border-bottom: 1px solid transparent; outline: 0; background: none; color: var(--text-1); font: 650 26px/1.2 var(--font-ui); letter-spacing: -.02em; }
+.note-title:hover { border-bottom-color: var(--line-1); }
+.note-title:focus { border-bottom-color: var(--accent); }
+.note-mode button { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; }
+.note-tags-edit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; max-width: 820px; margin: 0 auto; padding: 0 32px 14px; }
+.note-tags-edit input { width: 200px; height: 24px; padding: 0 10px; border: 1px dashed var(--line-2); border-radius: var(--radius-pill); outline: 0; background: none; color: var(--text-1); font: 400 12px var(--font-ui); }
+.note-tags-edit input:focus { border-style: solid; border-color: var(--accent); }
+
+.note-editor { position: relative; flex: 1; min-height: 0; display: flex; width: 100%; max-width: 820px; margin: 0 auto; padding: 0 32px 24px; }
+.note-text { flex: 1; min-height: 0; resize: none; padding: 16px 18px; border: 1px solid var(--line-1); border-radius: var(--radius-l); outline: 0; background: var(--surface-1); color: var(--text-1); font: 400 14px/1.65 var(--font-mono); tab-size: 2; }
+.note-text:focus { border-color: var(--line-2); }
+.note-text::placeholder { color: var(--text-3); }
+
+.note-suggest { position: absolute; z-index: 20; width: 260px; max-height: 260px; overflow: auto; display: flex; flex-direction: column; padding: 4px; border: 1px solid var(--line-2); border-radius: var(--radius-m); background: var(--surface-2); box-shadow: var(--shadow-2); }
+.note-suggest button { display: flex; align-items: center; gap: 7px; flex: none; width: 100%; padding: 6px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 0; border-radius: var(--radius-s); background: none; color: var(--text-1); font: 400 13px var(--font-ui); text-align: left; }
+.note-suggest button:hover { background: var(--surface-hover); }
+.note-suggest button svg { flex: none; color: var(--text-3); }
+.note-suggest button.on { background: var(--accent-soft); }
+.note-suggest-none { padding: 8px 10px; color: var(--text-2); font-size: 12.5px; line-height: 1.4; }
+.note-suggest-hint { display: flex; align-items: center; gap: 4px; padding: 6px 10px 4px; border-top: 1px solid var(--line-1); margin-top: 4px; color: var(--text-3); font-size: 11px; }
+
+.note-view { flex: 1; min-height: 0; overflow: auto; width: 100%; max-width: 820px; margin: 0 auto; padding: 8px 32px 40px; }
+.note-md { color: var(--text-1); font: 400 15px/1.7 var(--font-ui); }
+.note-md > * { margin: 0 0 12px; }
+.note-md h1 { margin-top: 12px; font: 650 24px/1.25 var(--font-ui); letter-spacing: -.02em; }
+.note-md h2 { margin-top: 10px; font: 650 19px/1.3 var(--font-ui); letter-spacing: -.01em; }
+.note-md h3 { margin-top: 8px; font: 600 16px/1.35 var(--font-ui); }
+.note-md ul, .note-md ol { padding-left: 22px; }
+.note-md li { margin: 3px 0; }
+.note-md li::marker { color: var(--text-3); }
+.note-md .md-tasks { padding-left: 0; list-style: none; }
+.note-md .md-tasks li.done { color: var(--text-3); text-decoration: line-through; }
+.note-md .md-check { color: var(--accent); }
+.note-md strong { font-weight: 650; }
+.note-md em { color: var(--text-1); }
+.note-md code { padding: 1px 5px; border-radius: var(--radius-s); background: var(--surface-3); font: 500 13px var(--font-mono); }
+.note-md pre { overflow: auto; padding: 12px 14px; border: 1px solid var(--line-1); border-radius: var(--radius-m); background: var(--surface-1); }
+.note-md pre code { padding: 0; background: none; white-space: pre; }
+.note-md blockquote { padding: 2px 0 2px 14px; border-left: 3px solid var(--line-2); color: var(--text-2); white-space: pre-wrap; }
+.note-md hr { border: 0; border-top: 1px solid var(--line-1); margin: 18px 0; }
+.note-link { display: inline; padding: 0; margin: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent-soft); text-underline-offset: 3px; cursor: pointer; }
+.note-link:hover { text-decoration-color: var(--accent); }
+.note-link.missing { color: var(--danger); text-decoration-style: dotted; text-decoration-color: var(--danger); }
+
+/* ---------- painel de ligações ---------- */
+.note-panel { min-height: 0; overflow: auto; padding: 22px 16px; border-left: 1px solid var(--line-1); background: var(--surface-1); color: var(--text-2); font-size: 12.5px; }
+.note-panel h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; color: var(--text-1); font: 600 12px/1 var(--font-ui); text-transform: uppercase; letter-spacing: .04em; }
+.note-panel h4 small { color: var(--text-3); font-weight: 500; }
+.note-panel h4:not(:first-child) { margin-top: 22px; }
+.note-panel ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.note-ref { display: flex; align-items: center; gap: 7px; width: 100%; padding: 6px 8px; overflow: hidden; border: 0; border-radius: var(--radius-s); background: none; color: var(--text-1); font: 400 13px var(--font-ui); text-align: left; white-space: nowrap; text-overflow: ellipsis; }
+.note-ref:hover { background: var(--surface-hover); }
+.note-ref svg { flex: none; color: var(--text-3); }
+.note-ref.missing { color: var(--danger); }

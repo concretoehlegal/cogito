@@ -39,7 +39,8 @@ test('notas: criar, listar, abrir e gravar; o cabeçalho de nota de fora só ent
   const ns = createNotes({ dataDir: dir });
   const c = await ns.create(); assert.equal(c.title, 'Nova nota'); assert.match(c.id, /^nota-[0-9a-f]{12}$/);
   assert.equal((await ns.create()).title, 'Nova nota 2');
-  const all = await ns.list(); assert.equal(all.length, 3);
+  assert.equal((await ns.create({ sender: {} } as unknown as string)).title, 'Nova nota 3', 'o evento do IPC no lugar do nome vira "Nova nota"');
+  const all = await ns.list(); assert.equal(all.length, 4);
   const fora = all.find((n: { title: string }) => n.title === 'De fora');
   assert.equal(fora.id, derivedId('De fora.md')); assert.equal(fora.hasHeader, false); assert.equal(fora.body, 'Escrita no Bloco de Notas\ncom [[Outra]]');
   await ns.load(fora.id);
@@ -48,7 +49,7 @@ test('notas: criar, listar, abrir e gravar; o cabeçalho de nota de fora só ent
   assert.equal(read(dir, 'De fora.md'), `---\r\nid: ${fora.id}\r\ntags: [casa]\r\n---\r\nEscrita no Bloco de Notas\r\ncom [[Outra]]!`);
   assert.equal((await ns.load(fora.id)).id, fora.id, 'o id não muda depois do cabeçalho');
   assert.ok(fs.existsSync(path.join(ns.paths.BAK, 'De fora.md')), 'versão anterior guardada fora da pasta das notas');
-  assert.deepEqual(fs.readdirSync(path.join(dir, 'Memorias')).sort(), ['De fora.md', 'Nova nota 2.md', 'Nova nota.md']);
+  assert.deepEqual(fs.readdirSync(path.join(dir, 'Memorias')).sort(), ['De fora.md', 'Nova nota 2.md', 'Nova nota 3.md', 'Nova nota.md']);
 });
 
 test('notas: mudou fora do app depois de aberta → o texto do app vai para uma nota de conflito', async () => {

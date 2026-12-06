@@ -204,9 +204,9 @@ function createNotes(env) {
     return { savedAt: now() };
   });
 
-  /** Nota nova (vazia) com um nome livre. */
+  /** Nota nova (vazia) com um nome livre. Sem nome (ou com algo que não é texto, como o evento do IPC), "Nova nota". */
   const create = (title) => serial(async () => {
-    const t = await freeTitle(checkTitle(title || 'Nova nota'));
+    const t = await freeTitle(checkTitle(typeof title === 'string' && title.trim() ? title : 'Nova nota'));
     const id = newId();
     await fsp.mkdir(DIR, { recursive: true });
     const text = serializeNote({ id, body: '' });

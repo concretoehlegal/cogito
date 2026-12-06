@@ -1,9 +1,10 @@
 /*
- * Lixeira do COGITO (1.0-e): livros e campanhas excluídos. Restaurar devolve ao lugar com o mesmo id; esvaziar manda
+ * Lixeira do COGITO (1.0-e): livros, notas e campanhas excluídos. Restaurar devolve ao lugar com o mesmo id; esvaziar manda
  * tudo para a lixeira do sistema (com confirmação). Nada sai daqui sozinho.
  */
 import { useCallback, useEffect, useState } from 'react';
-import { BookOpen, Dices, RotateCcw, Trash2 } from 'lucide-react';
+import { RotateCcw, Trash2 } from 'lucide-react';
+import { KIND_ICON, KIND_LABEL } from './Arquivos';
 import { api, errorText, type TrashItem } from '../api';
 import { refreshObjects } from '../core/objects';
 import { say } from '../core/status';
@@ -18,7 +19,7 @@ export function Lixeira() {
   const restore = async (it: TrashItem) => {
     try {
       const r = await api.trashRestore(it.entry);
-      toast(`${r.kind === 'livro' ? 'Livro' : 'Campanha'} restaurado: ${r.title}.`, 'ok');
+      toast(`${KIND_LABEL[r.kind]} ${r.kind === 'livro' ? 'restaurado' : 'restaurada'}: ${r.title}.`, 'ok');
       say(`Restaurado: ${r.title}`);
       await Promise.all([load(), refreshBooks(), refreshObjects()]);
     } catch (e) { toast(errorText(e), 'error'); }
@@ -39,7 +40,7 @@ export function Lixeira() {
   return (
     <div className="arq arq-lixeira">
       <div className="home-head">
-        <div><h2>Lixeira</h2><p className="muted">Livros e campanhas excluídos. Ficam aqui até você restaurar ou esvaziar.</p></div>
+        <div><h2>Lixeira</h2><p className="muted">Livros, notas e campanhas excluídos. Ficam aqui até você restaurar ou esvaziar.</p></div>
         {!!items?.length && <button type="button" className="btn danger" onClick={() => { void empty(); }}><Trash2 size={15} /> Esvaziar lixeira</button>}
       </div>
       {items && !items.length && <p className="arq-empty">A lixeira está vazia.</p>}
@@ -47,9 +48,9 @@ export function Lixeira() {
         {(items ?? []).map((it) => (
           <li key={it.entry} className="arq-row" data-kind={it.kind}>
             <div className="arq-open arq-static">
-              <span className="arq-key" aria-hidden="true">{it.kind === 'livro' ? <BookOpen size={16} /> : <Dices size={16} />}</span>
+              <span className="arq-key" aria-hidden="true">{KIND_ICON[it.kind]}</span>
               <span className="arq-title">{it.title}</span>
-              <span className="arq-kind">{it.kind === 'livro' ? 'Livro' : 'Campanha'}</span>
+              <span className="arq-kind">{KIND_LABEL[it.kind]}</span>
               <span className="arq-when">excluído em {fmtDate(it.trashedAt)}</span>
             </div>
             <button type="button" className="btn small arq-restore" onClick={() => { void restore(it); }}><RotateCcw size={14} /> Restaurar</button>

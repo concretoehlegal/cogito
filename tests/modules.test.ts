@@ -11,7 +11,7 @@ test('registro: quatro pilares e a extensão RPG, com manifestos completos', () 
     assert.deepEqual(m.requires, [], `${m.id}: nada pago na 1.0 (ADR-012)`);
     if (!isAvailable(m)) assert.deepEqual(m.offers, [], `${m.id}: o que não existe não oferece nada`);
   }
-  assert.deepEqual(MODULES.filter((m) => !isAvailable(m)).map((m) => m.plannedFor), ['1.1', '1.2', '1.3'], 'versões do ROADMAP');
+  assert.deepEqual(MODULES.filter((m) => !isAvailable(m)).map((m) => m.plannedFor), ['1.2', '1.3'], 'versões do ROADMAP');
 });
 
 test('extensões só aparecem ligadas; pilares sempre', () => {

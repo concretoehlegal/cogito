@@ -5,10 +5,10 @@ import { visibleModules } from '../src/core/modules.ts';
 
 const SEM_RPG = pillarsOf(visibleModules({}));
 
-test('pilares: Escrita e a extensão RPG abrem; os outros mostram a versão prevista', () => {
+test('pilares: Escrita, Quadro e Memórias e a extensão RPG abrem; os outros mostram a versão prevista', () => {
   assert.deepEqual(PILLARS.map((p) => p.id), ['escrita', 'quadro', 'financas', 'imagens', 'rpg']);
-  assert.deepEqual(PILLARS.filter(isOpen).map((p) => p.id), ['escrita', 'rpg']);
-  assert.deepEqual(PILLARS.filter((p) => !isOpen(p)).map((p) => p.plannedFor), ['1.1', '1.2', '1.3'], 'versões do ROADMAP');
+  assert.deepEqual(PILLARS.filter(isOpen).map((p) => p.id), ['escrita', 'quadro', 'rpg']);
+  assert.deepEqual(PILLARS.filter((p) => !isOpen(p)).map((p) => p.plannedFor), ['1.2', '1.3'], 'versões do ROADMAP');
   assert.deepEqual(PILLARS.filter((p) => p.kind === 'extensao').map((p) => p.id), ['rpg']);
   assert.equal(new Set(PILLARS.map((p) => p.key)).size, PILLARS.length, 'teclas diferentes');
   assert.equal(new Set(PILLARS.map((p) => p.spot)).size, PILLARS.length, 'um lugar para cada planeta');

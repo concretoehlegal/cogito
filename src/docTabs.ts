@@ -1,16 +1,17 @@
 /*
- * Abas de documento da shell (ADR-018): vários livros e campanhas abertos ao mesmo tempo. Só o da aba ativa fica
+ * Abas de documento da shell (ADR-018): vários livros, notas e campanhas abertos ao mesmo tempo. Só o da aba ativa fica
  * carregado na memória; os outros ficam gravados no disco. Trocar de aba grava o atual e reabre o outro do disco (o
  * desfazer não sobrevive à troca); ir à Início grava e deixa a aba aberta; fechar a aba grava e tira a aba.
- * Fica fora do Core porque conhece os módulos (Escrita e RPG): é a composição do App; a shell só recebe a lista.
+ * Fica fora do Core porque conhece os módulos (Escrita, Memórias e RPG): é a composição do App; a shell só recebe a lista.
  */
 import { create } from 'zustand';
 import { confirmDialog } from './components/ui';
 import { closeBook, openBook, setHomeTab, useApp, type HomeTab } from './store';
 import type { BookMeta } from './model';
 import { closePlan, openPlan, useRpgDoc } from './rpgBridge';
+import { closeNote, openNote, useNoteDoc } from './notesBridge';
 
-export type DocKind = 'livro' | 'campanha';
+export type DocKind = 'livro' | 'campanha' | 'nota';
 export interface DocRef { kind: DocKind; id: string }
 export interface DocTab extends DocRef { title: string }
 
@@ -23,6 +24,8 @@ export function activeDoc(): DocRef | null {
   if (s.screen === 'editor' && s.book) return { kind: 'livro', id: s.book.id };
   const plan = useRpgDoc.getState().id;
   if (s.screen === 'plano' && plan) return { kind: 'campanha', id: plan };
+  const note = useNoteDoc.getState().id;
+  if (s.screen === 'nota' && note) return { kind: 'nota', id: note };
   return null;
 }
 
@@ -49,11 +52,23 @@ export function syncBooks(books: BookMeta[]) {
   });
 }
 
+/** Notas do registro mudaram: abas de notas excluídas saem; renomeadas ganham o nome novo. */
+export function syncNotes(notes: { id: string; title: string }[]) {
+  useDocTabs.setState((st) => {
+    const tabs = st.tabs.flatMap((t) => {
+      if (t.kind !== 'nota') return [t];
+      const n = notes.find((x) => x.id === t.id);
+      return !n ? [] : n.title === t.title ? [t] : [{ ...t, title: n.title }];
+    });
+    return tabs.length === st.tabs.length && tabs.every((t, i) => t === st.tabs[i]) ? st : { tabs };
+  });
+}
+
 const drop = (doc: DocRef) => useDocTabs.setState((st) => ({ tabs: st.tabs.filter((t) => !same(t, doc)) }));
 
 /**
- * Grava e descarrega o documento ativo (a aba continua); a Início fica na lista daquele tipo de documento (livros ou
- * campanhas). Falso se o livro não gravou e o usuário preferiu ficar.
+ * Grava e descarrega o documento ativo (a aba continua); a Início fica na lista daquele tipo de documento (livros, notas
+ * ou campanhas). Falso se o livro não gravou e o usuário preferiu ficar.
  */
 async function parkActive(): Promise<boolean> {
   const screen = useApp.getState().screen;
@@ -66,6 +81,7 @@ async function parkActive(): Promise<boolean> {
     return true;
   }
   if (screen === 'plano') await closePlan();
+  if (screen === 'nota') await closeNote();
   return true;
 }
 
@@ -93,7 +109,7 @@ export const activate = (doc: DocRef) => guarded(async () => {
   const cur = activeDoc();
   if (cur && same(cur, doc)) return;
   if (!(await parkActive())) return;
-  if (doc.kind === 'livro') await openBook(doc.id); else await openPlan(doc.id);
+  if (doc.kind === 'livro') await openBook(doc.id); else if (doc.kind === 'nota') await openNote(doc.id); else await openPlan(doc.id);
   const now = activeDoc();
   if (!now || !same(now, doc)) drop(doc);
 });

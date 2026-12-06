@@ -8,7 +8,7 @@ export type ObjectKind = 'livro' | 'campanha' | 'nota';
 export interface TrashItem { entry: string; id: string; kind: ObjectKind; title: string; trashedAt: number; legacy: boolean }
 
 export interface ObjectEntry {
-  id: string; kind: 'livro' | 'campanha'; module: 'writer' | 'rpg'; title: string;
+  id: string; kind: ObjectKind; module: 'writer' | 'rpg' | 'quadro'; title: string;
   /** Caminho relativo à pasta de dados (ex.: 'Livros/livro-…/livro.json'). */
   path: string;
   createdAt: number; updatedAt: number; formatVersion: number;

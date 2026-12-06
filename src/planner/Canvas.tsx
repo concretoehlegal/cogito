@@ -2,7 +2,8 @@
  * Quadro do Planejador: o quadro infinito é o do motor de quadro (src/core/board/Board.tsx); aqui ficam só as fichas de
  * campanha — cartas de personagem, molduras com ícone, imagens, cartões de texto — e o que os dois cliques abrem.
  */
-import { Markdown } from './Markdown';
+import { Markdown } from '../core/Markdown';
+import { findByTitle } from '../core/board/model';
 import { BoardCard } from './BoardCard';
 import { DEFAULT_SYSTEM, type RuleSystem } from '../game/system';
 import { GameIcon } from '../game/icons';
@@ -52,7 +53,7 @@ function NodeView({ n, nodes, planId, sys, selected, dim, onLink }: { n: PlanNod
             {!n.image && n.subtitle && <em>{n.subtitle}</em>}
           </div>
         )}
-        {n.body ? <Markdown body={n.body} nodes={nodes} onLink={onLink} /> : !(selected || dim) && <p className="pn-empty">Vazio — escreva no painel à direita.</p>}
+        {n.body ? <Markdown body={n.body} exists={(t) => !!findByTitle(nodes, t)} onLink={onLink} /> : !(selected || dim) && <p className="pn-empty">Vazio — escreva no painel à direita.</p>}
         {n.tags.length > 0 && <div className="pn-tags">{n.tags.map((g) => <span key={g}>#{g}</span>)}</div>}
       </div>
     </div>

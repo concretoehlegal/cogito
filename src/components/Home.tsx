@@ -13,6 +13,7 @@ import { pillarsOf, type Pillar } from '../lib/constellation';
 import { visibleModules } from '../core/modules';
 import { useExtensions } from '../core/useExtensions';
 import { loadRpg } from '../rpgBridge';
+import { loadNotes } from '../notesBridge';
 import { Constellation } from './Constellation';
 import { Arquivos } from './Arquivos';
 import { Lixeira } from './Lixeira';
@@ -54,15 +55,17 @@ function NewBookDialog({ onClose }: { onClose: () => void }) {
 
 /** Título da área aberta (o mesmo nome do balão do alto). */
 const TITLE: Record<HomeTab, string> = {
-  inicio: 'Início', livros: 'Escrita', planejador: 'RPG', recentes: 'Arquivos', favoritos: 'Arquivos', lixeira: 'Arquivos',
+  inicio: 'Início', livros: 'Escrita', memorias: 'Quadro e Memórias', planejador: 'RPG', recentes: 'Arquivos', favoritos: 'Arquivos', lixeira: 'Arquivos',
 };
 /** Seções de Arquivos, no seletor em balão. */
 const ARQ: { tab: HomeTab; label: string }[] = [{ tab: 'recentes', label: 'Recentes' }, { tab: 'favoritos', label: 'Favoritos' }, { tab: 'lixeira', label: 'Lixeira' }];
 /** Área da tela inicial que cada pilar abre (os que ainda não existem não abrem nada). */
-const TAB_OF: Partial<Record<Pillar['id'], HomeTab>> = { escrita: 'livros', rpg: 'planejador' };
+const TAB_OF: Partial<Record<Pillar['id'], HomeTab>> = { escrita: 'livros', quadro: 'memorias', rpg: 'planejador' };
 
 /** Lista de campanhas (extensão RPG): pacote separado, carregado só quando aberta (ADR-016). */
 const PlanList = lazy(async () => { await loadRpg(); const m = await import('../planner/PlanList'); return { default: m.PlanList }; });
+/** Lista de notas (Memórias, 1.1-c): também num pacote separado. */
+const NotesList = lazy(async () => { await loadNotes(); const m = await import('../memorias/NotesList'); return { default: m.NotesList }; });
 
 /** Duplica um livro (com imagens e anexos; sem os backups) e mostra a cópia na lista. */
 async function duplicateBook(id: string) {
@@ -122,6 +125,12 @@ export function Home() {
               )}
             </div>
             {tab === 'inicio' && <button type="button" className="btn" title={dataDir} onClick={() => { void api.openDataFolder(); }}><FolderOpen size={15} /> Pasta dos dados</button>}
+            {tab === 'memorias' && (
+              <nav className="hub-seg" aria-label="Seções de Quadro e Memórias">
+                <button type="button" data-tab="memorias" className="on" aria-current="page">Memórias</button>
+                <button type="button" data-tab="quadros" disabled title="Quadros livres chegam na próxima etapa da versão 1.1">Quadros <small className="hub-soon">1.1</small></button>
+              </nav>
+            )}
             {(tab === 'recentes' || tab === 'favoritos' || tab === 'lixeira') && (
               <nav className="hub-seg" aria-label="Seções de Arquivos">
                 {ARQ.map((x) => <button key={x.tab} type="button" data-tab={x.tab} className={tab === x.tab ? 'on' : undefined} aria-current={tab === x.tab ? 'page' : undefined} onClick={() => setHomeTab(x.tab)}>{x.label}</button>)}
@@ -131,7 +140,7 @@ export function Home() {
           {tab === 'inicio' ? <Constellation pillars={PILLARS} onOpen={open} onSay={hint} xmas={xmas} /> : (
           <div className="hub-page">
           <div className="home-inner">
-          {tab === 'lixeira' ? <Lixeira /> : tab === 'recentes' || tab === 'favoritos' ? <Arquivos mode={tab} /> : tab === 'planejador' ? <Suspense fallback={<div className="lazy-wait">Carregando o RPG…</div>}><PlanList /></Suspense> : (<>
+          {tab === 'lixeira' ? <Lixeira /> : tab === 'recentes' || tab === 'favoritos' ? <Arquivos mode={tab} /> : tab === 'memorias' ? <Suspense fallback={<div className="lazy-wait">Carregando as Memórias…</div>}><NotesList /></Suspense> : tab === 'planejador' ? <Suspense fallback={<div className="lazy-wait">Carregando o RPG…</div>}><PlanList /></Suspense> : (<>
           <div className="home-head">
             <div>
               <h2>Meus livros</h2>
