@@ -266,4 +266,11 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
   6. **Finanças continuam na 1.2** (ADR-014).
 - **Alternativas:** guardar o id no link (`[[Título|id]]`), que não reescreve arquivos mas deixa as notas menos
   legíveis; trazer Finanças para antes (muda a ordem do ADR-014).
+- **Detalhes da 1.1-c, Memórias (aprovados em 2026-12-06):**
+  1. O planeta e a área **Quadro e Memórias** acendem já na 1.1-c, só com as Memórias; os Quadros aparecem apagados,
+     com "1.1", até a 1.1-d.
+  2. A nota é escrita em **Markdown com pré-visualização** (texto com os símbolos e uma vista formatada, como o modo
+     fonte do Obsidian): o `.md` fica exatamente como foi digitado. O editor visual depende do Markdown ida e volta (1.1-f).
+  3. Nota criada fora do app (sem cabeçalho): o app a lê como está e só escreve o cabeçalho curto com o id quando ela é
+     editada e gravada dentro do app.
 - **Volta atrás:** cada etapa é um passo próprio; formatos novos só em pastas novas.

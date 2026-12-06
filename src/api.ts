@@ -20,6 +20,13 @@ export interface LibraryItem { id: string; title: string; file: string; size: nu
 export interface RefFile { name: string; size: number; addedAt: number; url: string }
 export interface ImageRef { url: string; name: string }
 
+/** Nota das Memórias (arquivo <dados>/Memorias/<título>.md). */
+export interface NoteEntry {
+  id: string; title: string; file: string; path: string; tags: string[]; body: string;
+  /** Falso: nota criada fora do app, ainda sem o cabeçalho com o id. */
+  hasHeader: boolean; tooBig: boolean; createdAt: number; updatedAt: number;
+}
+
 export interface CogitoApi {
   info(): Promise<{ dataDir: string; version: string; platform: string }>;
   openDataFolder(): Promise<void>;
@@ -77,6 +84,15 @@ export interface CogitoApi {
   settingsSet(patch: Record<string, unknown>): Promise<boolean>;
   settingsMigrate(values: Record<string, unknown>): Promise<{ migrated: boolean; values: Record<string, unknown> }>;
   backupRun10(): Promise<{ state: 'feita' | 'nada' | 'sem-espaco' | 'falhou'; fresh: boolean; dest?: string; files?: number; bytes?: number; need?: number; free?: number; motivo?: string }>;
+  /** Memórias (1.1-c): todas as notas, com o texto (busca, etiquetas, "citado por"). */
+  notesList(): Promise<NoteEntry[]>;
+  notesLoad(id: string): Promise<NoteEntry>;
+  /** Grava texto e etiquetas; se a nota mudou fora do app, o texto vai para uma nota de conflito (`conflict`). */
+  notesSave(id: string, patch: { body?: string; tags?: string[] }): Promise<{ savedAt: number; conflict?: { id: string; title: string } }>;
+  notesCreate(title?: string): Promise<{ id: string; title: string }>;
+  /** Renomeia e atualiza os [[links]] das outras notas; `updated` = quantas mudaram. */
+  notesRename(id: string, title: string): Promise<{ id: string; title: string; updated: number }>;
+  notesOpenFolder(): Promise<void>;
   planCreate(meta: { name: string; description?: string; icon?: string; color?: string }): Promise<PlanMeta>;
   planLoad(id: string): Promise<Plan>;
   planSave(plan: Plan): Promise<{ savedAt: number }>;

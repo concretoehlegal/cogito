@@ -96,6 +96,8 @@ test('lixeira: reconhece itens antigos, não toca no resto, esvazia pela lixeira
   put(dir, 'Lixeira/plano-eeee5555-20251201-101010/plano.json', { name: 'Antiga', nodes: [], links: [] });
   put(dir, 'Lixeira/anexo.pdf-20251201-101010', 'pdf');
   put(dir, 'Lixeira/qualquer/coisa.txt', 'x');
+  // O item antigo tem a data da pasta: bem antes de agora, para a ordem não depender do relógio.
+  const old = new Date(2025, 11, 1, 10, 10, 10); fs.utimesSync(path.join(dir, 'Lixeira/plano-eeee5555-20251201-101010'), old, old);
   const sent: string[] = [];
   const ws = createWorkspace({ dataDir: dir, osTrash: async (p: string) => { sent.push(path.basename(p)); fs.rmSync(p, { recursive: true }); } });
   await ws.trashObject('campanha', 'plano-cccc3333');

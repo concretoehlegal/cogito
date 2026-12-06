@@ -13,6 +13,7 @@ const crypto = require('node:crypto');
 const { Readable } = require('node:stream');
 const { createPlanner } = require('./planner.cjs');
 const { createWorkspace } = require('./core/workspace.cjs');
+const { createNotes } = require('./core/notes.cjs');
 const { createBackup10 } = require('./core/backup10.cjs');
 const { createSettings } = require('./core/settings.cjs');
 const { isRiskyFile } = require('./core/risky.cjs');
@@ -656,6 +657,10 @@ if (!app.requestSingleInstanceLock()) {
     registerIpc();
     planner.registerIpc(handle);
     workspace.register(handle);
+    // Memórias (1.1-c): notas em <dados>/Memorias/<título>.md.
+    const notes = createNotes({ dataDir: DATA });
+    notes.register(handle);
+    handle('notes:openFolder', async () => { await fs.promises.mkdir(notes.paths.DIR, { recursive: true }); await shell.openPath(notes.paths.DIR); });
     // Configurações em arquivo (1.0-f): <dados>/.cogito/configuracoes.json; a interface lê ao abrir, antes de desenhar.
     settings = createSettings({ dataDir: DATA });
     settings.register(handle, ipcMain);
