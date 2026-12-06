@@ -15,6 +15,7 @@ import { snapGuides, type Guide } from '../../lib/guides';
 import { center, edgePoint, findByTitle, fitView, inside, linksIn, matches, uid, type BoardDoc, type BoardNode, type Box } from './model';
 import { SIDES, capPath, dashArray, linkGeom, nearestSide, newLinkStyle, styleOf, type Side } from './links';
 import type { BoardStore } from './store';
+import './board.css';
 
 export type Tool = 'mover' | 'texto' | 'caixa';
 /** Peças que o próprio motor cria: com as ferramentas, com dois cliques no fundo e ao soltar imagens. */

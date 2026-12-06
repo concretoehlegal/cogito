@@ -66,10 +66,11 @@ Antes de entregar qualquer mudança: `npm run typecheck && npm run lint && npm t
 - `electron/core/workspace.cjs` — registro de objetos, favoritos, recentes, lixeira própria, duplicar;
   `electron/core/backup10.cjs` — cópia de segurança antes da 1.0; `electron/core/settings.cjs` — configurações em arquivo;
   `electron/core/risky.cjs` — anexos que pedem confirmação antes de abrir.
+- `src/core/board/` — motor de quadro (quadro infinito, ligações, `[[links]]`, estado com desfazer), usado pelo Planejador.
 - `electron/preload.cjs` — a única ponte para a interface (`window.cogito`).
 - `src/store.ts` — estado do Escritor e preferências · `src/model.ts` — formato do livro.
 - `src/components`, `src/editor`, `src/export` — Escritor (futuro módulo Writer).
-- `src/planner`, `src/game` — Planejador de campanhas e sistema de regras (futura extensão RPG; o quadro vira a base de Quadro e Memórias).
+- `src/planner`, `src/game` — Planejador de campanhas e sistema de regras (futura extensão RPG; o quadro vem do motor do Core).
 - `src/core` — Core da interface: shell (balão das áreas, coluna das abas, barra de status), registro de módulos (`modules.ts`), extensões
   ligadas, painel direito recolhível, configurações (`settings.ts`), conta e planos locais (`account.ts`,
   `entitlements.ts`, `plans.ts`). Não importa módulos.

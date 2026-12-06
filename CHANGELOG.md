@@ -6,6 +6,8 @@ Para baixar, use a página de [Releases](../../releases).
 ## [1.1.0] — em desenvolvimento · Knowledge
 
 ### Por dentro
+- **Motor de quadro**: o quadro infinito do Planejador virou uma peça comum do app, que os Quadros do pilar
+  **Quadro e Memórias** vão usar. Nada muda nas campanhas.
 - **Editor atualizado** (TipTap 3): corrige um aviso de segurança do editor antigo e prepara a importação de
   documentos. Os livros abrem e são gravados exatamente como antes.
 - **Anexos mais seguros**: abrir um anexo que roda um programa (`.exe`, `.bat`, scripts, atalhos, planilhas com macro…)

@@ -10,7 +10,7 @@ os que ainda não existem aparecem apagados, com a versão prevista.
 | Pilar | Nome no código | Estado | Versão | Base no código atual |
 | --- | --- | --- | --- | --- |
 | Escrita | `writer` | existente (Escritor) | 1.0 como módulo; evolui na 1.1 | `src/components`, `src/editor`, `src/export`, `store.ts`, `model.ts` |
-| Quadro e Memórias | `board` | planejado | 1.1 | quadro infinito do Planejador (`src/planner/Canvas.tsx`, `links.ts`, `lib/guides.ts`), links `[[…]]` e "citado por" |
+| Quadro e Memórias | `board` | planejado | 1.1 | motor de quadro no Core desde a 1.1-b (`src/core/board/`: quadro infinito, ligações, links `[[…]]` e "citado por", estado com desfazer), já usado pelo Planejador |
 | Finanças | `finance` | planejado | 1.2, após especificação própria | — |
 | Editor de imagens e criação | `studio` | planejado | 1.3, após especificação própria | — |
 

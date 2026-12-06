@@ -94,6 +94,14 @@ Um módulo desligado não é carregado.
 - Configurações (1.0-f): `electron/core/settings.cjs` (`.cogito/configuracoes.json`; a ponte entrega o arquivo lido na
   carga da página) e `src/core/settings.ts` (`getSetting`, `setSetting`, migração do localStorage). Conta e planos,
   só locais: `src/core/plans.ts`, `entitlements.ts`, `account.ts`.
+- Motor de quadro (1.1-b; ADR-016, item 3): `src/core/board/` — `model.ts` (peças, ligações, visão, geometria e links
+  `[[…]]`), `links.ts` (formato e pontas das ligações), `store.ts` (`createBoardStore`: desfazer/refazer, seleção,
+  gravação uma de cada vez), `Board.tsx` (o quadro infinito: zoom, laço, arrastar com guias, molduras, tamanho,
+  ligações, Texto e Caixa de texto, imagens) e `board.css`. Conhece só as peças básicas (`texto`, `caixa`, `moldura`,
+  `nota`, `imagem`); quem usa diz em `BoardSpec` como cada peça aparece, o que abrem os dois cliques e onde ficam as
+  imagens. O Planejador (`src/planner/Canvas.tsx`) já usa o motor; os Quadros do pilar (1.1-d) vão usar o mesmo. O
+  motor não importa módulos (teste `tests/board.test.ts`). Os nomes das classes CSS (`plan-canvas`, `pc-*`, `pn-*`) vêm
+  do Planejador e foram mantidos.
 
 ### Referências entre objetos
 Cada objeto tem um id persistente (ex.: `livro-…`, `plano-…`). Referências internas usam `cogito://obj/<id>`, que não

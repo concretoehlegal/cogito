@@ -151,6 +151,8 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
   - "Quem já tem campanhas": na primeira abertura desta versão, o app olha a pasta `Planejador` e guarda a escolha
     (`rpg` nas preferências). Desligar só esconde; religar mostra tudo de novo.
   - O item 3 (o RPG usar o quadro do pilar Quadro e Memórias) fica para a 1.1, quando o pilar existir.
+  - **Item 3 aplicado em 2026-12-06 (1.1-b):** o quadro saiu de `src/planner` para o motor de quadro do Core
+    (`src/core/board/`); o Planejador já usa o motor, sem mudança para o usuário nem no `plano.json`.
 - **Alternativas:** manter o RPG como módulo embutido (contraria o foco generalista); separar num app próprio (dois
   produtos para manter).
 
