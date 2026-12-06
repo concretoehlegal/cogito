@@ -59,6 +59,7 @@ contextBridge.exposeInMainWorld('cogito', {
   notesCreate: call('notes:create'),
   notesRename: call('notes:rename'),
   notesOpenFolder: call('notes:openFolder'),
+  notesDelete: call('notes:delete'),
   planCreate: call('plan:create'),
   planLoad: call('plan:load'),
   planSave: call('plan:save'),

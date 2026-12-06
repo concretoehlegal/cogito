@@ -3,7 +3,9 @@ import type { Book, BookMeta } from './model';
 import type { Plan, PlanMeta } from './game/types';
 
 /** Um livro ou campanha no registro de objetos (electron/core/workspace.cjs). */
-export interface TrashItem { entry: string; id: string; kind: 'livro' | 'campanha'; title: string; trashedAt: number; legacy: boolean }
+/** Tipos de objeto do registro: livros (Escrita), campanhas (RPG) e notas (Memórias, 1.1-c). */
+export type ObjectKind = 'livro' | 'campanha' | 'nota';
+export interface TrashItem { entry: string; id: string; kind: ObjectKind; title: string; trashedAt: number; legacy: boolean }
 
 export interface ObjectEntry {
   id: string; kind: 'livro' | 'campanha'; module: 'writer' | 'rpg'; title: string;
@@ -70,10 +72,10 @@ export interface CogitoApi {
   objectsList(): Promise<ObjectEntry[]>;
   objectsFavorite(id: string, on: boolean): Promise<boolean>;
   objectsTouch(id: string): Promise<void>;
-  objectsDuplicate(kind: 'livro' | 'campanha', id: string): Promise<{ kind: 'livro' | 'campanha'; id: string; title: string }>;
+  objectsDuplicate(kind: ObjectKind, id: string): Promise<{ kind: ObjectKind; id: string; title: string }>;
   /** Lixeira do COGITO (1.0-e): itens excluídos, restaurar, esvaziar (manda para a lixeira do sistema). */
   trashList(): Promise<TrashItem[]>;
-  trashRestore(entry: string): Promise<{ kind: 'livro' | 'campanha'; id: string; title: string }>;
+  trashRestore(entry: string): Promise<{ kind: ObjectKind; id: string; title: string }>;
   trashEmpty(): Promise<number>;
   /**
    * Cópia de segurança antes da primeira abertura da 1.0 (ADR-004). 'feita' (com `fresh` se acabou de ser feita),
@@ -93,6 +95,8 @@ export interface CogitoApi {
   /** Renomeia e atualiza os [[links]] das outras notas; `updated` = quantas mudaram. */
   notesRename(id: string, title: string): Promise<{ id: string; title: string; updated: number }>;
   notesOpenFolder(): Promise<void>;
+  /** Exclui a nota (vai para a Lixeira do COGITO). */
+  notesDelete(id: string): Promise<string>;
   planCreate(meta: { name: string; description?: string; icon?: string; color?: string }): Promise<PlanMeta>;
   planLoad(id: string): Promise<Plan>;
   planSave(plan: Plan): Promise<{ savedAt: number }>;

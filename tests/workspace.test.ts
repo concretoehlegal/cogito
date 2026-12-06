@@ -135,3 +135,38 @@ test('duplicar: id novo, "(cópia)", imagens apontando para a cópia, sem backup
   const titles = (await ws.list()).map((e: { title: string }) => e.title);
   assert.ok(titles.includes('Com foto (cópia)') && titles.includes('Mar (cópia)') && titles.includes('Mar'));
 });
+
+const { createNotes } = require('../electron/core/notes.cjs');
+
+test('notas no registro: aparecem com favorito e abertura; excluir, restaurar e duplicar', async () => {
+  const dir = fixture(); const notes = createNotes({ dataDir: dir });
+  const sent: string[] = [];
+  const ws = createWorkspace({ dataDir: dir, notes, osTrash: async (p: string) => { sent.push(path.basename(p)); fs.rmSync(p, { recursive: true }); } });
+  const n = await notes.create('Ideias'); await notes.save(n.id, { body: 'Uma [[ideia]]', tags: ['casa'] });
+  put(dir, 'Memorias/Solta.md', 'sem cabeçalho');
+  await ws.setFavorite(n.id, true); await ws.touch(n.id, 77);
+  const items = await ws.list();
+  const e = items.find((x: { id: string }) => x.id === n.id);
+  assert.equal(e.kind, 'nota'); assert.equal(e.module, 'quadro'); assert.equal(e.title, 'Ideias'); assert.equal(e.path, 'Memorias/Ideias.md');
+  assert.equal(e.favorite, true); assert.equal(e.openedAt, 77);
+  assert.ok(items.some((x: { title: string; kind: string }) => x.title === 'Solta' && x.kind === 'nota'));
+  const before = fs.readFileSync(path.join(dir, 'Memorias/Ideias.md'), 'utf8');
+
+  const c = await ws.duplicate('nota', n.id);
+  assert.equal(c.kind, 'nota'); assert.equal(c.title, 'Ideias (cópia)'); assert.notEqual(c.id, n.id);
+  assert.equal(fs.readFileSync(path.join(dir, 'Memorias/Ideias (cópia).md'), 'utf8'), before.replace(n.id, c.id));
+
+  assert.equal(await ws.trashObject('nota', n.id), 'Lixeira do COGITO');
+  assert.equal(fs.existsSync(path.join(dir, 'Memorias/Ideias.md')), false);
+  assert.equal((await ws.list()).some((x: { id: string }) => x.id === n.id), false);
+  const t = await ws.trashList();
+  assert.equal(t.length, 1); assert.equal(t[0].kind, 'nota'); assert.equal(t[0].title, 'Ideias');
+  put(dir, 'Memorias/Ideias.md', 'outra com o mesmo nome');
+  await assert.rejects(() => ws.trashRestore(t[0].entry), /Já existe uma nota/);
+  fs.rmSync(path.join(dir, 'Memorias/Ideias.md'));
+  assert.deepEqual(await ws.trashRestore(t[0].entry), { kind: 'nota', id: n.id, title: 'Ideias' });
+  assert.equal(fs.readFileSync(path.join(dir, 'Memorias/Ideias.md'), 'utf8'), before, 'volta idêntica');
+  assert.equal((await ws.list()).find((x: { id: string }) => x.id === n.id).favorite, true, 'favorito continua');
+  assert.deepEqual(fs.readdirSync(path.join(dir, 'Lixeira')), []);
+  await ws.trashObject('nota', c.id); assert.equal(await ws.trashEmpty(), 1); assert.equal(sent.length, 1);
+});

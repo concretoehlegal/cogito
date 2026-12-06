@@ -651,15 +651,15 @@ if (!app.requestSingleInstanceLock()) {
     session.defaultSession.setPermissionRequestHandler((_wc, _perm, cb) => cb(false));
     await setupSpellchecker();
     // Registro de objetos (1.0-e): índice, favoritos e recentes em <dados>/.cogito; lixeira do COGITO; duplicar.
-    workspace = createWorkspace({ dataDir: DATA, osTrash: (p) => shell.trashItem(p) });
+    const notes = createNotes({ dataDir: DATA }); // Memórias (1.1-c): notas em <dados>/Memorias/<título>.md
+    workspace = createWorkspace({ dataDir: DATA, osTrash: (p) => shell.trashItem(p), notes });
     planner = createPlanner({ dataDir: DATA, getWin: () => win, dialog, shell, moveToTrash, trashObject: (id) => workspace.trashObject('campanha', id) });
     registerProtocol();
     registerIpc();
     planner.registerIpc(handle);
     workspace.register(handle);
-    // Memórias (1.1-c): notas em <dados>/Memorias/<título>.md.
-    const notes = createNotes({ dataDir: DATA });
     notes.register(handle);
+    handle('notes:delete', (id) => workspace.trashObject('nota', id));
     handle('notes:openFolder', async () => { await fs.promises.mkdir(notes.paths.DIR, { recursive: true }); await shell.openPath(notes.paths.DIR); });
     // Configurações em arquivo (1.0-f): <dados>/.cogito/configuracoes.json; a interface lê ao abrir, antes de desenhar.
     settings = createSettings({ dataDir: DATA });

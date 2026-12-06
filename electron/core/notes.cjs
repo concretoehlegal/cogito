@@ -241,6 +241,16 @@ function createNotes(env) {
     return { id, title: t, updated };
   });
 
+  /** Cópia com id novo e "(cópia)" no nome; o resto do arquivo (etiquetas, cabeçalho, texto) igual. */
+  const duplicate = (id) => serial(async () => {
+    const n = await find(id);
+    if (n.big) throw new Error('Nota grande demais para duplicar.');
+    const title = await freeTitle(`${n.file.replace(/\.md$/i, '')} (cópia)`);
+    const cid = newId();
+    await writeAtomic(path.join(DIR, `${title}.md`), serializeNote({ id: cid, tags: n.tags, other: n.other, body: n.body, eol: n.eol, bom: n.bom }));
+    return { id: cid, title };
+  });
+
   /** Caminho do arquivo de uma nota (para a lixeira e para mostrar na pasta). */
   const fileOf = async (id) => path.join(DIR, (await find(id)).file);
 
@@ -252,7 +262,7 @@ function createNotes(env) {
     handle('notes:rename', (id, title) => rename(id, title));
   }
 
-  return { list, load, save, create, rename, fileOf, scanFiles, register, paths: { DIR, BAK } };
+  return { list, load, save, create, rename, duplicate, fileOf, scanFiles, register, paths: { DIR, BAK } };
 }
 
 module.exports = { createNotes, parseNote, serializeNote, replaceLinks, checkTitle, derivedId, DIR_NAME };
