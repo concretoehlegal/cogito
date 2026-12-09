@@ -56,7 +56,10 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
   também viável; o oxlint mantém os nomes e comentários de regra do ESLint já usados no código).
 
 ## ADR-006 — TipTap 2 → 3 antes de importar documentos de terceiros
-- **Estado:** aprovada (2026-11-25), agendada para a 1.1 (Knowledge).
+- **Estado:** aprovada (2026-11-25); **aplicada em 2026-12-04** (1.1-a): TipTap 3.35 (MIT). Saem os pacotes
+  `@tiptap/extension-underline` e `extension-table-row/header/cell` (o sublinhado vem no StarterKit e as partes da
+  tabela no `@tiptap/extension-table`). Links e parágrafo final automático do StarterKit 3 ficam desligados para o
+  `livro.json` continuar igual.
 - **Contexto:** `npm audit` aponta aviso moderado no `@tiptap/core` ≤ 3.30.3 (`mergeAttributes` e `__proto__`). Pouco
   relevante enquanto só se editam documentos próprios; passa a importar com importação de DOCX/Markdown.
 - **Decisão:** migrar para o TipTap 3 na 1.1, antes de qualquer importação de documentos de terceiros.
@@ -148,6 +151,8 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
   - "Quem já tem campanhas": na primeira abertura desta versão, o app olha a pasta `Planejador` e guarda a escolha
     (`rpg` nas preferências). Desligar só esconde; religar mostra tudo de novo.
   - O item 3 (o RPG usar o quadro do pilar Quadro e Memórias) fica para a 1.1, quando o pilar existir.
+  - **Item 3 aplicado em 2026-12-06 (1.1-b):** o quadro saiu de `src/planner` para o motor de quadro do Core
+    (`src/core/board/`); o Planejador já usa o motor, sem mudança para o usuário nem no `plano.json`.
 - **Alternativas:** manter o RPG como módulo embutido (contraria o foco generalista); separar num app próprio (dois
   produtos para manter).
 
@@ -241,3 +246,41 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
   5. As Configurações continuam numa janela por cima da tela.
 - **Substitui:** no ADR-018, a posição das abas (item 1) e o trilho lateral (item 3).
 - **Volta atrás:** só interface; nenhum arquivo do usuário muda.
+
+## ADR-021 — Plano da 1.1 (Knowledge)
+- **Estado:** aprovada (2026-12-04). Etapas em `ROADMAP.md` (1.1-a a 1.1-g).
+- **Contexto:** a 1.0 foi publicada em 2026-12-03. A 1.1 traz o pilar Quadro e Memórias, a Escrita como editor
+  geral, referências entre itens e busca universal, além das dívidas de segurança marcadas para ela.
+- **Decisões:**
+  1. **Ordem:** segurança e TipTap 3 (1.1-a); motor de quadro no Core (1.1-b); Memórias (1.1-c); Quadros (1.1-d);
+     referências e busca universal (1.1-e); Escrita como editor geral (1.1-f); regressão e versão (1.1-g).
+  2. **Arquivos novos em pastas novas** (nada existente muda de lugar, ADR-004): notas em
+     `Documentos\COGITO\Memorias\<título>.md`, com id e etiquetas num cabeçalho YAML curto no topo; quadros em
+     `Documentos\COGITO\Quadros\quadro-<id>\quadro.json`, com as imagens ao lado.
+  3. **Quadros e campanhas continuam separados:** campanhas seguem em `Planejador\` e na extensão RPG; só o código do
+     quadro passa a ser o mesmo.
+  4. **Renomear uma nota atualiza os links:** os `[[Título antigo]]` das outras notas viram `[[Título novo]]`, com
+     gravação atômica e `.bak`. O texto das notas continua legível fora do app (sem id dentro do link).
+  5. **Escrita na 1.1:** documento de texto corrido, buscar e substituir, contagem de palavras, notas de rodapé e
+     Markdown ida e volta. Ficam para depois: cabeçalho e rodapé, modelos, histórico de versões, EPUB e importar DOCX.
+  6. **Finanças continuam na 1.2** (ADR-014).
+- **Alternativas:** guardar o id no link (`[[Título|id]]`), que não reescreve arquivos mas deixa as notas menos
+  legíveis; trazer Finanças para antes (muda a ordem do ADR-014).
+- **Detalhes da 1.1-c, Memórias (aprovados em 2026-12-06):**
+  1. O planeta e a área **Quadro e Memórias** acendem já na 1.1-c, só com as Memórias; os Quadros aparecem apagados,
+     com "1.1", até a 1.1-d.
+  2. A nota é escrita em **Markdown com pré-visualização** (texto com os símbolos e uma vista formatada, como o modo
+     fonte do Obsidian): o `.md` fica exatamente como foi digitado. O editor visual depende do Markdown ida e volta (1.1-f).
+  3. Nota criada fora do app (sem cabeçalho): o app a lê como está e só escreve o cabeçalho curto com o id quando ela é
+     editada e gravada dentro do app.
+- **Detalhes da 1.1-d, Quadros (aprovados em 2026-12-09):**
+  1. **Cartão de nota ligado ao `.md`:** o cartão guarda só o id da nota e mostra o nome e o começo do texto, sempre
+     atualizados; dois cliques abrem a nota. O texto existe num lugar só. Uma nota pode estar em vários quadros; nota
+     excluída deixa o cartão com o aviso "nota não encontrada" (restaurar a nota o religa).
+  2. **Cartões simples** continuam existindo, com o texto guardado no `quadro.json` (como um post-it). "Transformar em
+     nota" cria o `.md` nas Memórias e troca o cartão por um cartão ligado a ela.
+  3. **Painel "Notas"** à direita do quadro: lista com busca; arrastar para o quadro ou clicar para pôr no centro da
+     tela; as notas que já estão no quadro aparecem marcadas.
+  4. **`[[links]]` nos cartões simples levam às notas das Memórias** (abrem; se não existir, criam), como dentro das
+     Memórias. Ligação entre cartões do mesmo quadro é com as setas.
+- **Volta atrás:** cada etapa é um passo próprio; formatos novos só em pastas novas.

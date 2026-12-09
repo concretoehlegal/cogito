@@ -34,7 +34,8 @@ export interface ModuleManifest {
 
 export const MODULES: ModuleManifest[] = [
   { id: 'escrita', name: 'Escrita', short: 'Escrita', key: '#', num: '01.', sub: 'Livros / Textos', kind: 'pilar', offers: ['area'], requires: [] },
-  { id: 'quadro', name: 'Quadro e Memórias', short: 'Quadro', key: '*', num: '02.', sub: 'Quadro / Notas', kind: 'pilar', plannedFor: '1.1', offers: [], requires: [] },
+  // Acende na 1.1-c só com as Memórias; os Quadros chegam na 1.1-d (ADR-021, detalhes da 1.1-c).
+  { id: 'quadro', name: 'Quadro e Memórias', short: 'Quadro', key: '*', num: '02.', sub: 'Memórias / Notas', kind: 'pilar', offers: ['area'], requires: [] },
   { id: 'financas', name: 'Finanças', short: 'Finanças', key: '$', num: '03.', sub: 'Carteira / Orçamento', kind: 'pilar', plannedFor: '1.2', offers: [], requires: [] },
   { id: 'imagens', name: 'Editor de imagens', short: 'Imagens', key: '%', num: '04.', sub: 'Edição / Criação', kind: 'pilar', plannedFor: '1.3', offers: [], requires: [] },
   {

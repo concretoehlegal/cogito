@@ -13,8 +13,11 @@ const crypto = require('node:crypto');
 const { Readable } = require('node:stream');
 const { createPlanner } = require('./planner.cjs');
 const { createWorkspace } = require('./core/workspace.cjs');
+const { createNotes } = require('./core/notes.cjs');
+const { createBoards } = require('./core/boards.cjs');
 const { createBackup10 } = require('./core/backup10.cjs');
 const { createSettings } = require('./core/settings.cjs');
+const { isRiskyFile } = require('./core/risky.cjs');
 
 const DEV_URL = process.env.COGITO_DEV_URL || '';
 const DIST = path.join(__dirname, '..', 'dist');
@@ -28,6 +31,7 @@ protocol.registerSchemesAsPrivileged([
 
 let DATA, BOOKS, LIB, TRASH, RECOVERY, FONTS;
 let planner = null;
+let boards = null;
 let workspace = null;
 let settings = null;
 let win = null;
@@ -258,12 +262,17 @@ const MIME = {
   '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.bcmap': 'application/octet-stream',
   '.pfb': 'application/octet-stream', '.wasm': 'application/wasm',
 };
-const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'";
+// Arquivos do usuário (imagens, anexos, biblioteca, fontes, imagens das campanhas) vêm da mesma origem do app. Se um
+// deles fosse aberto como página (um SVG com script, um anexo .html), rodaria com o acesso do app: esta política o
+// deixa isolado e sem scripts (sandbox) e impede o navegador de adivinhar outro tipo de arquivo (1.1-a).
+const USER_FILE = { 'Content-Security-Policy': "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'self' data:; sandbox", 'X-Content-Type-Options': 'nosniff' };
+const USER_ROUTES = new Set(['__img', '__ref', '__lib', '__font', '__plan', '__quadro']);
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'";
 
 async function serveFile(file, request, extraHeaders = {}) {
   let st;
   try { st = await fsp.stat(file); if (!st.isFile()) throw new Error('not file'); }
-  catch { return new Response('Não encontrado', { status: 404 }); }
+  catch { return new Response('Não encontrado', { status: 404, headers: extraHeaders }); }
   const headers = {
     'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream',
     'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache', 'Access-Control-Allow-Origin': '*',
@@ -297,11 +306,13 @@ function registerProtocol() {
       const url = new URL(request.url);
       if (url.hostname !== 'app') return new Response('Não encontrado', { status: 404 });
       const parts = url.pathname.split('/').filter(Boolean).map(decodeURIComponent);
-      if (parts[0] === '__img' && parts.length === 3) return serveFile(path.join(bookDir(parts[1]), 'imagens', safeName(parts[2])), request);
-      if (parts[0] === '__ref' && parts.length === 3) return serveFile(path.join(bookDir(parts[1]), 'anexos', safeName(parts[2])), request);
-      if (parts[0] === '__lib' && parts.length === 2) return serveFile(path.join(LIB, safeName(parts[1])), request);
-      if (parts[0] === '__font' && parts.length === 2) return serveFile(path.join(FONTS, safeName(parts[1])), request);
-      if (parts[0] === '__plan' && parts.length === 3) { const f = planner && planner.localFile(parts[1], parts[2]); return f ? serveFile(f, request) : new Response('Não encontrado', { status: 404 }); }
+      if (parts[0] === '__img' && parts.length === 3) return serveFile(path.join(bookDir(parts[1]), 'imagens', safeName(parts[2])), request, USER_FILE);
+      if (parts[0] === '__ref' && parts.length === 3) return serveFile(path.join(bookDir(parts[1]), 'anexos', safeName(parts[2])), request, USER_FILE);
+      if (parts[0] === '__lib' && parts.length === 2) return serveFile(path.join(LIB, safeName(parts[1])), request, USER_FILE);
+      if (parts[0] === '__font' && parts.length === 2) return serveFile(path.join(FONTS, safeName(parts[1])), request, USER_FILE);
+      if (parts[0] === '__plan' && parts.length === 3) { const f = planner && planner.localFile(parts[1], parts[2]); return f ? serveFile(f, request, USER_FILE) : new Response('Não encontrado', { status: 404 }); }
+      if (parts[0] === '__quadro' && parts.length === 3) { const f = boards && boards.localFile(parts[1], parts[2]); return f ? serveFile(f, request, USER_FILE) : new Response('Não encontrado', { status: 404 }); }
+      if (USER_ROUTES.has(parts[0])) return new Response('Não encontrado', { status: 404, headers: USER_FILE });
       const rel = parts.length ? path.join(...parts) : 'index.html';
       const file = path.resolve(DIST, rel);
       if (file !== DIST && !file.startsWith(DIST + path.sep)) return new Response('Proibido', { status: 403 });
@@ -333,6 +344,8 @@ function createWindow() {
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (e, url) => {
     if (!(url.startsWith(APP_ORIGIN) || (DEV_URL && url.startsWith(DEV_URL)))) e.preventDefault();
+    // A janela só mostra o app: nunca um arquivo do usuário como página (ver USER_FILE).
+    else if (url.startsWith(APP_ORIGIN) && USER_ROUTES.has(decodeURIComponent(new URL(url).pathname.split('/')[1] || ''))) e.preventDefault();
   });
   win.webContents.on('before-input-event', (e, input) => {
     if (!app.isPackaged && input.type === 'keyDown' && input.key === 'F12') win.webContents.toggleDevTools();
@@ -415,7 +428,7 @@ function registerIpc() {
   handle('app:info', () => ({ dataDir: DATA, version: app.getVersion(), platform: process.platform }));
   handle('app:openDataFolder', async () => { await shell.openPath(DATA); });
   handle('app:showInFolder', (p) => { if (typeof p === 'string' && approvedExportPaths.has(p)) shell.showItemInFolder(p); });
-  handle('app:readyToClose', async () => { if (planner) await planner.flush().catch(() => {}); if (settings) await settings.flush().catch(() => {}); allowClose = true; if (win) win.close(); });
+  handle('app:readyToClose', async () => { if (planner) await planner.flush().catch(() => {}); if (boards) await boards.flush().catch(() => {}); if (settings) await settings.flush().catch(() => {}); allowClose = true; if (win) win.close(); });
   handle('app:setTheme', (theme) => {
     const t = theme === 'light' ? 'light' : 'dark';
     nativeTheme.themeSource = t;
@@ -536,7 +549,21 @@ function registerIpc() {
     return listRefs(bookId);
   });
   handle('refs:remove', async (bookId, name) => { await moveToTrash(path.join(refsDir(bookId), safeName(name))); return listRefs(bookId); });
-  handle('refs:openExternal', async (bookId, name) => { await shell.openPath(path.join(refsDir(bookId), safeName(name))); });
+  handle('refs:openExternal', async (bookId, name) => {
+    const file = path.join(refsDir(bookId), safeName(name));
+    // Executáveis, scripts e atalhos: pergunta antes (o padrão é não abrir).
+    if (isRiskyFile(file)) {
+      const r = await dialog.showMessageBox(win, {
+        type: 'warning', title: 'Abrir programa?', buttons: ['Não abrir', 'Abrir mesmo assim'], defaultId: 0, cancelId: 0, noLink: true,
+        message: `"${path.basename(file)}" pode rodar um programa no computador.`,
+        detail: 'Abra só se você souber de onde veio este arquivo e confiar nele. O COGITO não verifica o que o programa faz.',
+      });
+      if (r.response !== 1) return false;
+    }
+    const err = await shell.openPath(file);
+    if (err) throw new Error(err);
+    return true;
+  });
 
   /* biblioteca pessoal de PDFs (independente dos livros) */
   handle('library:list', async () => (await readLibrary()).map(libView));
@@ -627,12 +654,20 @@ if (!app.requestSingleInstanceLock()) {
     session.defaultSession.setPermissionRequestHandler((_wc, _perm, cb) => cb(false));
     await setupSpellchecker();
     // Registro de objetos (1.0-e): índice, favoritos e recentes em <dados>/.cogito; lixeira do COGITO; duplicar.
-    workspace = createWorkspace({ dataDir: DATA, osTrash: (p) => shell.trashItem(p) });
+    const notes = createNotes({ dataDir: DATA }); // Memórias (1.1-c): notas em <dados>/Memorias/<título>.md
+    workspace = createWorkspace({ dataDir: DATA, osTrash: (p) => shell.trashItem(p), notes });
     planner = createPlanner({ dataDir: DATA, getWin: () => win, dialog, shell, moveToTrash, trashObject: (id) => workspace.trashObject('campanha', id) });
     registerProtocol();
     registerIpc();
     planner.registerIpc(handle);
     workspace.register(handle);
+    notes.register(handle);
+    handle('notes:delete', (id) => workspace.trashObject('nota', id));
+    handle('notes:openFolder', async () => { await fs.promises.mkdir(notes.paths.DIR, { recursive: true }); await shell.openPath(notes.paths.DIR); });
+    // Quadros (1.1-d): <dados>/Quadros/quadro-<id>/quadro.json, com as imagens ao lado.
+    boards = createBoards({ dataDir: DATA, getWin: () => win, dialog });
+    boards.register(handle);
+    handle('boards:delete', (id) => workspace.trashObject('quadro', id));
     // Configurações em arquivo (1.0-f): <dados>/.cogito/configuracoes.json; a interface lê ao abrir, antes de desenhar.
     settings = createSettings({ dataDir: DATA });
     settings.register(handle, ipcMain);

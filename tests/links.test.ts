@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { linkGeom, nearestSide, sidePoint, sideToward, styleOf } from '../src/planner/links.ts';
+import { linkGeom, nearestSide, sidePoint, sideToward, styleOf } from '../src/core/board/links.ts';
 
 const A = { x: 0, y: 0, w: 100, h: 60 };
 const B = { x: 300, y: 200, w: 100, h: 60 };

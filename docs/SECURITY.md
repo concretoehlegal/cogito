@@ -17,10 +17,10 @@ especializada; ele registra como o app trata dados e o que falta.
 ## Riscos conhecidos (auditoria 2026-11-25)
 | Risco | Gravidade | Plano |
 | --- | --- | --- |
-| `@tiptap/core` ≤ 3.30.3 (`mergeAttributes` e `__proto__`) | moderada; relevante ao importar documentos de terceiros | TipTap 3 na 1.1, antes de importar DOCX/Markdown (ADR-006) |
-| `minimatch` (DoS) via electron-builder | baixa; só na ferramenta de empacotamento | atualizar quando o electron-builder corrigir |
-| SVG de livros servido na mesma origem do app | baixa (só imagens do próprio usuário; navegação direta não ocorre pela interface) | servir SVG com CSP própria ou convertido; bloquear navegação para `__img`/`__ref` |
-| Anexos de "todos os arquivos" abertos pelo programa padrão | baixa (ação do usuário) | aviso antes de abrir executáveis e scripts |
+| `@tiptap/core` ≤ 3.30.3 (`mergeAttributes` e `__proto__`) | moderada; relevante ao importar documentos de terceiros | resolvido na 1.1-a: TipTap 3.35 (ADR-006); `npm audit` sem avisos nas dependências do app |
+| `minimatch` (DoS) e `tar` via electron-builder | baixa; só nas ferramentas de empacotamento, não vão no app | na 1.1-a, `npm audit fix` corrigiu `cross-spawn` e levou o electron-builder a 26.18.1; os dois restantes dependem de versão nova do electron-builder (`npm audit --omit=dev` sem avisos) |
+| SVG de livros servido na mesma origem do app | baixa | resolvido na 1.1-a: imagens, anexos, biblioteca, fontes e arquivos de campanha saem com CSP própria (`default-src 'none'` + `sandbox`) e `nosniff`; a página do app proíbe `frame` (`frame-src 'none'`) e a navegação para essas rotas é bloqueada (roteiro `seguranca-arquivos`) |
+| Anexos de "todos os arquivos" abertos pelo programa padrão | baixa (ação do usuário) | resolvido na 1.1-a: programas, scripts, atalhos, macros e imagens de disco pedem confirmação ("Não abrir" é o padrão); lista em `electron/core/risky.cjs` |
 | Preferências em `localStorage` | resolvido na 1.0-f | arquivo `.cogito/configuracoes.json` (atômico, com `.bak`, até 1 MB, nomes de chave validados) |
 
 ## Regras para o que vem

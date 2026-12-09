@@ -1,6 +1,7 @@
-/* Planejador: tipos de ficha do quadro, valores padrão, links [[…]] e conversão para as cartas. */
+/* Planejador: tipos de ficha do quadro, valores padrão e conversão para as cartas (o resto do quadro vem de src/core/board). */
 import type { Actor, NodeType, PlanNode, Sheet } from '../game/types.ts';
 import { DEFAULT_SYSTEM, blankSheet, kindLabel, listOf, listsFor, numOf, roleStat, statsFor, valOf, type RuleSystem } from '../game/system.ts';
+import { uid } from '../core/board/model.ts';
 
 export interface TypeDef { label: string; plural: string; icon: string; color: string; w: number; h: number; char?: boolean }
 export const TYPES: Record<NodeType, TypeDef> = {
@@ -54,8 +55,6 @@ export function fitCardRoom(nodes: PlanNode[], n: PlanNode) {
 }
 export const isChar = (t: NodeType) => !!TYPES[t].char;
 
-export const uid = (p: string) => `${p}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
-
 /** Ficha nova com os campos do sistema de regras da campanha. */
 export const defaultSheet = (type: NodeType, sys: RuleSystem = DEFAULT_SYSTEM()): Sheet => blankSheet(sys, type);
 
@@ -70,60 +69,6 @@ export function newNode(type: NodeType, x: number, y: number, extra: Partial<Pla
     title: titles[type], subtitle: '', color: d.color, icon: d.icon, image: null, body: '', tags: [],
     ...(isChar(type) ? { sheet: defaultSheet(type, sys) } : {}), ...extra,
   };
-}
-
-/* ───────────── texto e [[links]] ───────────── */
-
-export const norm = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
-const LINK = /\[\[([^\]\n]{1,80})\]\]/g;
-
-/** Títulos citados no texto como [[Título]]. */
-export function linksIn(body: string): string[] {
-  const out: string[] = []; let m: RegExpExecArray | null;
-  LINK.lastIndex = 0;
-  while ((m = LINK.exec(body))) out.push(m[1].trim());
-  return out;
-}
-/** Trechos do texto: texto comum e links (para desenhar os links como etiquetas clicáveis). */
-export function segments(body: string): ({ text: string } | { link: string })[] {
-  const out: ({ text: string } | { link: string })[] = []; let last = 0; let m: RegExpExecArray | null;
-  LINK.lastIndex = 0;
-  while ((m = LINK.exec(body))) {
-    if (m.index > last) out.push({ text: body.slice(last, m.index) });
-    out.push({ link: m[1].trim() });
-    last = m.index + m[0].length;
-  }
-  if (last < body.length) out.push({ text: body.slice(last) });
-  return out;
-}
-export const findByTitle = (nodes: PlanNode[], title: string) => { const t = norm(title); return nodes.find((n) => n.title && norm(n.title) === t) ?? null; };
-/** Fichas que citam esta ([[Título]] no texto). */
-export const backlinks = (nodes: PlanNode[], node: PlanNode) => (node.title ? nodes.filter((n) => n.id !== node.id && linksIn(n.body).some((l) => norm(l) === norm(node.title))) : []);
-
-/** Busca sem acento em título, subtítulo, texto e etiquetas. */
-export const matches = (n: PlanNode, q: string) => { const t = norm(q); return !t || [n.title, n.subtitle, n.body, ...n.tags].some((x) => norm(x).includes(t)); };
-
-/* ───────────── geometria ───────────── */
-
-export interface Box { x: number; y: number; w: number; h: number }
-export const center = (b: Box) => ({ x: b.x + b.w / 2, y: b.y + b.h / 2 });
-/** Ponto em que a reta do centro de A até B sai da borda de A. */
-export function edgePoint(a: Box, toward: { x: number; y: number }) {
-  const c = center(a); const dx = toward.x - c.x; const dy = toward.y - c.y;
-  if (!dx && !dy) return c;
-  const sx = dx ? (a.w / 2) / Math.abs(dx) : Infinity; const sy = dy ? (a.h / 2) / Math.abs(dy) : Infinity;
-  const s = Math.min(sx, sy);
-  return { x: c.x + dx * s, y: c.y + dy * s };
-}
-export const inside = (inner: Box, outer: Box) => inner.x >= outer.x && inner.y >= outer.y && inner.x + inner.w <= outer.x + outer.w && inner.y + inner.h <= outer.y + outer.h;
-
-/** Visão que enquadra todas as fichas na área visível. */
-export function fitView(nodes: Box[], vw: number, vh: number) {
-  if (!nodes.length) return { x: vw / 2, y: vh / 2, zoom: 1 };
-  const minX = Math.min(...nodes.map((n) => n.x)); const minY = Math.min(...nodes.map((n) => n.y));
-  const maxX = Math.max(...nodes.map((n) => n.x + n.w)); const maxY = Math.max(...nodes.map((n) => n.y + n.h));
-  const zoom = Math.max(0.15, Math.min(1.4, Math.min((vw - 120) / (maxX - minX || 1), (vh - 120) / (maxY - minY || 1))));
-  return { x: vw / 2 - ((minX + maxX) / 2) * zoom, y: vh / 2 - ((minY + maxY) / 2) * zoom, zoom };
 }
 
 /* ───────────── Cartas ───────────── */
@@ -144,21 +89,4 @@ export function nodeActor(n: PlanNode, sys: RuleSystem = DEFAULT_SYSTEM()): Acto
     stats: fields.map((f) => ({ id: f.id, name: f.name, short: f.short, icon: f.icon, kind: f.kind, role: f.role, card: f.card, value: valOf(s, f, n.type) })),
     lists: listsFor(sys, n.type).map((l) => ({ id: l.id, name: l.name, icon: l.icon, card: l.card, items: listOf(s, l) })),
   };
-}
-
-/** Posição livre mais próxima de (x, y) para uma ficha w × h, sem cobrir outras fichas (molduras não contam). */
-export function freeSpot(nodes: Box[], x: number, y: number, w: number, h: number, gap = 24) {
-  const hits = (bx: number, by: number) => nodes.some((n) => bx < n.x + n.w + gap && bx + w + gap > n.x && by < n.y + n.h + gap && by + h + gap > n.y);
-  const x0 = Math.round(x - w / 2); const y0 = Math.round(y - h / 2);
-  if (!hits(x0, y0)) return { x: x0, y: y0 };
-  const step = 60;
-  for (let ring = 1; ring < 40; ring++) {
-    for (let i = -ring; i <= ring; i++) {
-      for (const [dx, dy] of [[i, -ring], [i, ring], [-ring, i], [ring, i]]) {
-        const bx = x0 + dx * step; const by = y0 + dy * step;
-        if (!hits(bx, by)) return { x: bx, y: by };
-      }
-    }
-  }
-  return { x: x0, y: y0 };
 }

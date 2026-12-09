@@ -5,12 +5,16 @@
  * Aponta para os arquivos do usuário, sem movê-los nem mudar o formato deles:
  *   Livros/<id>/livro.json      → kind 'livro', módulo 'writer'
  *   Planejador/<id>/plano.json  → kind 'campanha', módulo 'rpg'
+ *   Memorias/<título>.md        → kind 'nota', módulo 'quadro' (1.1-c; lidas por electron/core/notes.cjs, `env.notes`)
+ *   Quadros/<id>/quadro.json    → kind 'quadro', módulo 'quadro' (1.1-d; electron/core/boards.cjs)
  * Arquivos próprios, em <dados>/.cogito/:
  *   indice.json  — o índice; pode ser apagado: é refeito varrendo as pastas a cada listagem;
  *   estado.json  — o que só o usuário sabe (favoritos, últimas aberturas); gravação atômica com .bak.
  * Lixeira do COGITO (decisão de 2026-12-03): excluir move a pasta inteira para <dados>/Lixeira/<id>-<data> e grava ao
  * lado uma ficha <id>-<data>.json (tipo, nome, de onde veio, quando); restaurar devolve a pasta ao lugar com o mesmo id;
  * esvaziar manda para a lixeira do sistema. Itens antigos da pasta Lixeira (sem ficha) são reconhecidos pelo conteúdo.
+ * Uma nota excluída vai, sozinha, para uma pasta <id>-<data> na Lixeira (com a ficha ao lado, como os outros); restaurar
+ * a devolve a Memorias com o mesmo nome de arquivo.
  */
 const path = require('node:path');
 const fsp = require('node:fs').promises;
@@ -20,9 +24,12 @@ const ID_RE = /^[A-Za-z0-9_-]{4,60}$/;
 const KINDS = {
   livro: { dir: 'Livros', file: 'livro.json', module: 'writer', title: (o) => o.title, valid: (o) => typeof o.title === 'string' && Array.isArray(o.chapters) },
   campanha: { dir: 'Planejador', file: 'plano.json', module: 'rpg', title: (o) => o.name || 'Campanha', valid: (o) => Array.isArray(o.nodes) && Array.isArray(o.links) },
+  quadro: { dir: 'Quadros', file: 'quadro.json', module: 'quadro', title: (o) => o.name || 'Quadro', valid: (o) => Array.isArray(o.nodes) && Array.isArray(o.links) },
 };
+/** "um livro", "uma campanha"… para as mensagens. */
+const A_KIND = { livro: 'um livro', campanha: 'uma campanha', quadro: 'um quadro', nota: 'uma nota' };
 const MAX_OPENED = 200;
-const PREFIX = { livro: 'livro', campanha: 'plano' };
+const PREFIX = { livro: 'livro', campanha: 'plano', quadro: 'quadro' };
 /** Nome de um item da lixeira: <id>-AAAAMMDD-HHMMSS (também o formato antigo da pasta Lixeira). */
 const ENTRY_RE = /^([A-Za-z0-9_-]{4,60})-(\d{8}-\d{6})$/;
 
@@ -82,7 +89,7 @@ function createWorkspace(env) {
   }
   const saveState = () => writeJsonAtomic(STATE, state, true);
 
-  /** Varre as pastas e devolve uma entrada por livro ou campanha legível (lê o .bak se o principal estiver ilegível). */
+  /** Varre as pastas e devolve uma entrada por livro, campanha, quadro ou nota legível (lê o .bak se o principal estiver ilegível). */
   async function scan() {
     const out = [];
     for (const [kind, k] of Object.entries(KINDS)) {
@@ -99,6 +106,11 @@ function createWorkspace(env) {
           id: d.name, kind, module: k.module, title: String(k.title(o)).slice(0, 300), path: rel,
           createdAt: Number(o.createdAt) || 0, updatedAt: Number(o.updatedAt) || 0, formatVersion: Number(o.version) || 1,
         });
+      }
+    }
+    if (env.notes) {
+      for (const n of await env.notes.list().catch(() => [])) {
+        out.push({ id: n.id, kind: 'nota', module: 'quadro', title: n.title.slice(0, 300), path: n.path, createdAt: n.createdAt, updatedAt: n.updatedAt, formatVersion: 1 });
       }
     }
     return out;
@@ -133,16 +145,33 @@ function createWorkspace(env) {
   /* ───────────── lixeira ───────────── */
   const TRASH = path.join(DATA, 'Lixeira');
 
-  /** Move a pasta do livro ou campanha para a Lixeira do COGITO, com a ficha ao lado. */
+  /** Pasta nova na lixeira para o id (não repete nome). */
+  async function newEntry(id) {
+    await fsp.mkdir(TRASH, { recursive: true });
+    let entry = `${id}-${stamp()}`;
+    for (let i = 1; await exists(path.join(TRASH, entry)); i++) entry = `${id}-${stamp(new Date(Date.now() + i * 1000))}`;
+    return entry;
+  }
+
+  /** Move a pasta do livro, campanha ou quadro (ou o arquivo da nota) para a Lixeira do COGITO, com a ficha ao lado. */
   async function trashObject(kind, id) {
+    if (kind === 'nota') {
+      checkId(id);
+      if (!env.notes) throw new Error('Tipo de objeto inválido.');
+      const file = await env.notes.fileOf(id);
+      const name = path.basename(file);
+      const entry = await newEntry(id);
+      await fsp.mkdir(path.join(TRASH, entry));
+      await renameRetry(file, path.join(TRASH, entry, name));
+      await writeJsonAtomic(path.join(TRASH, `${entry}.json`), { version: 1, entry, id, kind, title: name.replace(/\.md$/i, ''), from: path.posix.join('Memorias', name), trashedAt: Date.now() }, false);
+      return 'Lixeira do COGITO';
+    }
     const k = kindOf(kind); checkId(id);
     const src = path.join(DATA, k.dir, id);
     if (!(await exists(src))) throw new Error('Não encontrado.');
     let title = id;
     for (const f of [path.join(src, k.file), path.join(src, `${k.file}.bak`)]) { try { const o = await readJson(f); if (k.valid(o)) { title = String(k.title(o)); break; } } catch { /* próximo */ } }
-    await fsp.mkdir(TRASH, { recursive: true });
-    let entry = `${id}-${stamp()}`;
-    for (let i = 1; await exists(path.join(TRASH, entry)); i++) entry = `${id}-${stamp(new Date(Date.now() + i * 1000))}`;
+    const entry = await newEntry(id);
     await renameRetry(src, path.join(TRASH, entry));
     await writeJsonAtomic(path.join(TRASH, `${entry}.json`), { version: 1, entry, id, kind, title, from: path.posix.join(k.dir, id), trashedAt: Date.now() }, false);
     return 'Lixeira do COGITO';
@@ -159,8 +188,8 @@ function createWorkspace(env) {
       const dir = path.join(TRASH, d.name);
       let card = null;
       try { card = await readJson(path.join(TRASH, `${d.name}.json`)); } catch { /* item antigo, sem ficha */ }
-      if (card && KINDS[card.kind] && card.id === m[1]) {
-        out.push({ entry: d.name, id: card.id, kind: card.kind, title: String(card.title || card.id), trashedAt: Number(card.trashedAt) || 0, legacy: false });
+      if (card && (KINDS[card.kind] || card.kind === 'nota') && card.id === m[1]) {
+        out.push({ entry: d.name, id: card.id, kind: card.kind, title: String(card.title || card.id), trashedAt: Number(card.trashedAt) || 0, legacy: false, ...(card.kind === 'nota' ? { from: String(card.from || '') } : {}) });
         continue;
       }
       for (const [kind, k] of Object.entries(KINDS)) {
@@ -180,16 +209,27 @@ function createWorkspace(env) {
     if (!ENTRY_RE.test(String(entry))) throw new Error('Item inválido.');
     const item = (await trashList()).find((x) => x.entry === entry);
     if (!item) throw new Error('Item não está na lixeira.');
+    if (item.kind === 'nota') {
+      const name = path.basename(item.from || `${item.title}.md`);
+      if (!/\.md$/i.test(name) || name.startsWith('.')) throw new Error('Item inválido.');
+      const dest = path.join(DATA, 'Memorias', name);
+      if (await exists(dest)) throw new Error('Já existe uma nota com esse nome em Memorias.');
+      await fsp.mkdir(path.dirname(dest), { recursive: true });
+      await renameRetry(path.join(TRASH, entry, name), dest);
+      await fsp.rm(path.join(TRASH, entry), { recursive: true, force: true });
+      await fsp.rm(path.join(TRASH, `${entry}.json`), { force: true });
+      return { kind: item.kind, id: item.id, title: item.title };
+    }
     const k = KINDS[item.kind];
     const dest = path.join(DATA, k.dir, item.id);
-    if (await exists(dest)) throw new Error(`Já existe ${item.kind === 'livro' ? 'um livro' : 'uma campanha'} com esse identificador.`);
+    if (await exists(dest)) throw new Error(`Já existe ${A_KIND[item.kind]} com esse identificador.`);
     await fsp.mkdir(path.dirname(dest), { recursive: true });
     await renameRetry(path.join(TRASH, entry), dest);
     await fsp.rm(path.join(TRASH, `${entry}.json`), { force: true });
     return { kind: item.kind, id: item.id, title: item.title };
   }
 
-  /** Manda para a lixeira do sistema os livros e campanhas da Lixeira do COGITO (o resto da pasta não é tocado). */
+  /** Manda para a lixeira do sistema os itens reconhecidos da Lixeira do COGITO (o resto da pasta não é tocado). */
   async function trashEmpty() {
     if (typeof env.osTrash !== 'function') throw new Error('Lixeira do sistema indisponível.');
     let n = 0;
@@ -204,10 +244,11 @@ function createWorkspace(env) {
   /* ───────────── duplicar ───────────── */
 
   /**
-   * Copia o livro ou campanha com um id novo e "(cópia)" no nome, com imagens, anexos e arquivos; sem backups nem .bak.
+   * Copia o livro, campanha ou quadro com um id novo e "(cópia)" no nome, com imagens, anexos e arquivos; sem backups nem .bak.
    * O id antigo é trocado pelo novo dentro do arquivo principal (os endereços das imagens dos livros levam o id).
    */
   async function duplicate(kind, id) {
+    if (kind === 'nota') { checkId(id); if (!env.notes) throw new Error('Tipo de objeto inválido.'); return { kind, ...(await env.notes.duplicate(id)) }; }
     const k = kindOf(kind); checkId(id);
     const src = path.join(DATA, k.dir, id);
     const text = await fsp.readFile(path.join(src, k.file), 'utf8');
@@ -222,7 +263,7 @@ function createWorkspace(env) {
     const copy = JSON.parse(text.split(id).join(newId));
     const now = Date.now();
     copy.id = newId; copy.createdAt = now; copy.updatedAt = now;
-    if (kind === 'livro') copy.title = `${o.title} (cópia)`; else copy.name = `${o.name || 'Campanha'} (cópia)`;
+    if (kind === 'livro') copy.title = `${o.title} (cópia)`; else copy.name = `${k.title(o)} (cópia)`;
     await fsp.writeFile(path.join(tmp, k.file), JSON.stringify(copy), 'utf8');
     await renameRetry(tmp, path.join(DATA, k.dir, newId));
     return { kind, id: newId, title: String(k.title(copy)) };

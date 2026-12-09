@@ -101,7 +101,7 @@ function ListCard({ sys, l, i, n, set, move, remove }: { sys: RuleSystem; l: Lis
 }
 
 export function SystemEditor({ onClose }: { onClose: () => void }) {
-  const plan = usePlan((s) => s.plan)!;
+  const plan = usePlan((s) => s.doc)!;
   const [sys, setSys] = useState<RuleSystem>(() => clone(fixSystem(plan.system)));
   const [tab, setTab] = useState<Tab>('campos');
   const [camps, setCamps] = useState<PlanMeta[]>([]);

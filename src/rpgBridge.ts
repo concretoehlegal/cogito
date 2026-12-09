@@ -17,7 +17,7 @@ let loading: Promise<RpgState> | null = null;
 /** Carrega o pacote do RPG (uma vez) e passa a espelhar a campanha aberta em useRpgDoc. */
 export function loadRpg(): Promise<RpgState> {
   loading ??= import('./planner/state').then((m) => {
-    const mirror = (s: ReturnType<typeof m.usePlan.getState>) => useRpgDoc.setState({ id: s.plan?.id ?? null, name: s.plan?.name ?? '', save: s.save, savedAt: s.savedAt });
+    const mirror = (s: ReturnType<typeof m.usePlan.getState>) => useRpgDoc.setState({ id: s.doc?.id ?? null, name: s.doc?.name ?? '', save: s.save, savedAt: s.savedAt });
     mirror(m.usePlan.getState());
     m.usePlan.subscribe(mirror);
     return m;

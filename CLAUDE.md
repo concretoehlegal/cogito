@@ -8,7 +8,7 @@ tornar uma ferramenta generalista (projeto **Genesis**) com quatro pilares: **Es
 | --- | --- |
 | `docs/PRODUCT_VISION.md` | Filosofia, princípios e planos (Free, PRO, Teams) |
 | `docs/ARCHITECTURE.md` | Arquitetura atual (auditoria) e arquitetura-alvo (Core, módulos, motores) |
-| `docs/ROADMAP.md` | Versões e o que entra em cada uma |
+| `docs/ROADMAP.md` | Versões e o que entra em cada uma (1.0 publicada; 1.1 em andamento, ADR-021) |
 | `docs/DECISIONS.md` | Decisões aprovadas (ADRs) — não reverter sem nova aprovação; se duas conflitam, vale a mais recente |
 | `docs/BACKLOG.md` | O que está planejado, em andamento, implementado, testado e concluído |
 | `docs/DATA_MODEL.md` | Formatos dos arquivos no disco e o registro de objetos |
@@ -21,7 +21,7 @@ tornar uma ferramenta generalista (projeto **Genesis**) com quatro pilares: **Es
 | `CHANGELOG.md` (raiz) | Novidades por versão — o fluxo de publicação lê este arquivo |
 
 ## Pilha (ADR-001: manter)
-Electron 45 · React 18 · TypeScript 7 (estrito, `tsc` nativo, sem API JS) · Vite 8 · zustand + immer · TipTap 2 ·
+Electron 45 · React 18 · TypeScript 7 (estrito, `tsc` nativo, sem API JS) · Vite 8 · zustand + immer · TipTap 3 ·
 `docx` · pdf.js · lucide-react · electron-builder. Processo principal em CommonJS (`electron/*.cjs`).
 
 ## Comandos
@@ -64,15 +64,22 @@ Antes de entregar qualquer mudança: `npm run typecheck && npm run lint && npm t
 - `electron/main.cjs` — janela, protocolo `cogito://`, livros, backups, biblioteca, exportação, IPC.
 - `electron/planner.cjs` — campanhas do Planejador (RPG).
 - `electron/core/workspace.cjs` — registro de objetos, favoritos, recentes, lixeira própria, duplicar;
-  `electron/core/backup10.cjs` — cópia de segurança antes da 1.0; `electron/core/settings.cjs` — configurações em arquivo.
+  `electron/core/backup10.cjs` — cópia de segurança antes da 1.0; `electron/core/settings.cjs` — configurações em arquivo;
+  `electron/core/risky.cjs` — anexos que pedem confirmação antes de abrir; `electron/core/notes.cjs` — notas das Memórias
+  (`Memorias\<título>.md`, cabeçalho YAML, renomear atualiza `[[links]]`); `electron/core/boards.cjs` — Quadros
+  (`Quadros\<id>\quadro.json`, imagens, cópias).
+- `src/core/board/` — motor de quadro (quadro infinito, ligações, `[[links]]`, estado com desfazer), usado pelos Quadros e pelo Planejador.
 - `electron/preload.cjs` — a única ponte para a interface (`window.cogito`).
 - `src/store.ts` — estado do Escritor e preferências · `src/model.ts` — formato do livro.
 - `src/components`, `src/editor`, `src/export` — Escritor (futuro módulo Writer).
-- `src/planner`, `src/game` — Planejador de campanhas e sistema de regras (futura extensão RPG; o quadro vira a base de Quadro e Memórias).
+- `src/planner`, `src/game` — Planejador de campanhas e sistema de regras (futura extensão RPG; o quadro vem do motor do Core).
 - `src/core` — Core da interface: shell (balão das áreas, coluna das abas, barra de status), registro de módulos (`modules.ts`), extensões
   ligadas, painel direito recolhível, configurações (`settings.ts`), conta e planos locais (`account.ts`,
   `entitlements.ts`, `plans.ts`). Não importa módulos.
-- `src/docTabs.ts` (abas de documento) e `src/rpgBridge.ts` (ponte para o RPG, carregado sob demanda) — composição do App.
+- `src/memorias/` — Memórias (lista, nota com Escrever/Ver, `[[` com sugestões, citado por), carregadas sob demanda.
+- `src/quadros/` — Quadros (lista, tela do quadro, painel Notas, cartões de nota), carregados sob demanda.
+- `src/docTabs.ts` (abas de documento), `src/rpgBridge.ts`, `src/notesBridge.ts` e `src/boardsBridge.ts` (pontes para o RPG, as Memórias e os Quadros,
+  carregados sob demanda) — composição do App.
 - `src/components/Home.tsx`, `Constellation.tsx`, `Cogito.tsx` + `src/lib/constellation.ts`, `src/lib/cogito.ts` — tela
   Início e o mascote (ADR-017; visual do ADR-019).
 - `tests/*.test.ts` — unidade · `tests/e2e/*.cjs` — interface (Playwright + Electron).

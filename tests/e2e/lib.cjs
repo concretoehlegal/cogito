@@ -49,7 +49,8 @@ async function openArea(win, area) {
 }
 /** Abre Arquivos pelo balão e a seção pedida ('Recentes', 'Favoritos' ou 'Lixeira') pelo seletor em balão. */
 async function openArquivos(win, section) {
-  if (!(await win.locator('.hub-seg').count())) { await win.click('.shell-nav-item[data-nav="arquivos"]'); await win.waitForSelector('.hub-seg'); }
+  // outras áreas também têm seletor em balão (Memórias / Quadros): confere se é o de Arquivos
+  if (!(await win.locator('.hub-seg button:has-text("Lixeira")').count())) { await win.click('.shell-nav-item[data-nav="arquivos"]'); await win.waitForSelector('.hub-seg button:has-text("Lixeira")'); }
   await win.click(`.hub-seg button:has-text("${section}")`);
   await win.waitForSelector(section === 'Lixeira' ? '.arq-lixeira' : `.arq-${section.toLowerCase()}`);
 }

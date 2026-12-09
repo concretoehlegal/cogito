@@ -28,7 +28,15 @@ Volta atrás: como os formatos não mudam, a 0.17 continua abrindo os mesmos liv
 (`.cogito/`) são ignorados por ela.
 
 ## Mudanças futuras previstas
-- **1.1:** TipTap 2 → 3 (ADR-006). O JSON dos documentos é ProseMirror nos dois; validar com testes de ida e volta
-  sobre livros reais antes de liberar.
+- **1.1 (feito na 1.1-a):** TipTap 2 → 3 (ADR-006). Sem migração: o `livro.json` não muda. Validado com o roteiro
+  `escritor-livro-1.0`, que abre um livro gravado pela 1.0, edita todas as páginas e confere que cada uma volta ao
+  disco idêntica (atributos vazios, `null`, contam como ausentes, como já era na 1.0).
+- **1.1-c (feito):** pasta nova `Memorias/` para as notas (ADR-021). Sem migração: nada existente muda; a pasta só é
+  criada ao fazer a primeira nota. Notas que o usuário já tenha posto lá são lidas como estão; o cabeçalho com o id só
+  entra quando a nota é editada no app (a versão anterior fica em `.cogito/bak-memorias/`). Volta atrás: a 1.0 ignora a
+  pasta `Memorias`, e as notas continuam legíveis em qualquer editor de texto.
+- **1.1-d (feito):** pasta nova `Quadros/` (um `quadro.json` por quadro, com `.bak` e cópias em `backups/`). Sem
+  migração: nada existente muda, e as campanhas do Planejador ficam onde estão. Cartões de nota guardam só o id da
+  nota; o texto continua no `.md`. Volta atrás: a 1.0 e a 1.1-c ignoram a pasta `Quadros`.
 - **1.1+:** documentos do Writer fora do formato "livro" (documento simples) — novo tipo, sem converter os livros.
 - **Mudança de pasta** (espaço de trabalho): só com ferramenta própria, cópia de segurança e aprovação.

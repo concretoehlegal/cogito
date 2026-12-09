@@ -1,13 +1,11 @@
 /*
- * Ligações do quadro: saem de um dos 4 lados de cada ficha (ou do lado virado para a outra) e podem ser retas,
- * curvas ou em cotovelo, com traço contínuo, tracejado ou pontilhado e pontas diferentes em cada extremo.
+ * Ligações do quadro (motor de quadro, 1.1-b): saem de um dos 4 lados de cada peça (ou do lado virado para a outra) e
+ * podem ser retas, curvas ou em cotovelo, com traço contínuo, tracejado ou pontilhado e pontas diferentes em cada extremo.
  */
-import type { LinkCap, LinkDash, LinkKind, LinkSide, PlanLink } from '../game/types';
-import type { Box } from './model';
-import { getSetting, setSetting } from '../core/settings.ts';
+import type { BoardLink, Box, LinkCap, LinkDash, LinkKind, LinkSide, Pt } from './model.ts';
+import { getSetting, setSetting } from '../settings.ts';
 
 export type Side = Exclude<LinkSide, 'auto'>;
-export interface Pt { x: number; y: number }
 export const SIDES: Side[] = ['top', 'right', 'bottom', 'left'];
 const NORMAL: Record<Side, Pt> = { top: { x: 0, y: -1 }, right: { x: 1, y: 0 }, bottom: { x: 0, y: 1 }, left: { x: -1, y: 0 } };
 
@@ -33,7 +31,7 @@ export function nearestSide(b: Box, p: Pt): Side {
 
 export interface LinkStyle { kind: LinkKind; dash: LinkDash; startCap: LinkCap; endCap: LinkCap; width: number }
 /** Estilo de uma ligação (valores ausentes = como as ligações antigas: reta com seta no fim). */
-export const styleOf = (l: Partial<PlanLink>): LinkStyle => ({
+export const styleOf = (l: Partial<BoardLink>): LinkStyle => ({
   kind: l.kind ?? 'reta', dash: l.dash ?? 'solido', startCap: l.startCap ?? 'nenhuma', endCap: l.endCap ?? 'seta',
   width: Math.max(1, Math.min(8, l.width ?? 2)),
 });
@@ -50,7 +48,7 @@ export const PRESETS: { id: string; label: string; style: LinkStyle }[] = [
   { id: 'rompido', label: 'Rompido', style: { kind: 'cotovelo', dash: 'tracejado', startCap: 'barra', endCap: 'barra', width: 3 } },
 ];
 
-/** Estilo das ligações novas (o último usado; fica nas configurações). */
+/** Estilo das ligações novas (o último usado; fica nas configurações — a chave mantém o nome da 1.0). */
 export function newLinkStyle(): LinkStyle {
   const v = getSetting<Partial<LinkStyle> | null>('planLinkStyle', null);
   if (v && typeof v === 'object' && v.kind) return styleOf(v as LinkStyle);

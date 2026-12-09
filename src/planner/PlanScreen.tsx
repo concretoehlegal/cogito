@@ -11,14 +11,15 @@ import { Canvas, canvas, type Tool } from './Canvas';
 import { NodePanel } from './NodePanel';
 import { Ficha } from './Ficha';
 import { SystemEditorHost } from './SystemEditor';
-import { ORDER, TYPES, freeSpot, isChar, matches, newNode, uid } from './model';
+import { ORDER, TYPES, isChar, newNode } from './model';
+import { freeSpot, matches, uid } from '../core/board/model';
 import { DEFAULT_SYSTEM, kindLabel } from '../game/system';
 import { edit, redo, select, undo, usePlan } from './state';
 import { getSetting, setSetting } from '../core/settings';
 import './planner.css';
 
 export function PlanScreen() {
-  const plan = usePlan((s) => s.plan);
+  const plan = usePlan((s) => s.doc);
   const canUndo = usePlan((s) => s.past.length > 0);
   const canRedo = usePlan((s) => s.future.length > 0);
   const [search, setSearch] = useState('');
@@ -46,9 +47,9 @@ export function PlanScreen() {
 
   const add = (type: NodeType) => {
     const c = canvas.centerWorld();
-    const sys = usePlan.getState().plan?.system;
+    const sys = usePlan.getState().doc?.system;
     const n = newNode(type, c.x, c.y, sys && isChar(type) ? { title: kindLabel(sys, type) } : {}, sys);
-    if (type !== 'moldura') { const others = (usePlan.getState().plan?.nodes ?? []).filter((m) => m.type !== 'moldura'); const p = freeSpot(others, c.x, c.y, n.w, n.h); n.x = p.x; n.y = p.y; }
+    if (type !== 'moldura') { const others = (usePlan.getState().doc?.nodes ?? []).filter((m) => m.type !== 'moldura'); const p = freeSpot(others, c.x, c.y, n.w, n.h); n.x = p.x; n.y = p.y; }
     edit((d) => { if (type === 'moldura') d.nodes.unshift(n); else d.nodes.push(n); });
     select([n.id]);
     requestAnimationFrame(() => window.dispatchEvent(new CustomEvent('plan:edit-title')));
@@ -76,10 +77,10 @@ export function PlanScreen() {
       const s = usePlan.getState();
       if (mod && e.key.toLowerCase() === 'z' && !e.shiftKey) { e.preventDefault(); undo(); return; }
       if (mod && (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey))) { e.preventDefault(); redo(); return; }
-      if (mod && e.key.toLowerCase() === 'a') { e.preventDefault(); select(s.plan?.nodes.map((n) => n.id) ?? []); return; }
+      if (mod && e.key.toLowerCase() === 'a') { e.preventDefault(); select(s.doc?.nodes.map((n) => n.id) ?? []); return; }
       if (mod && e.key.toLowerCase() === 'd' && s.sel.length) {
         e.preventDefault();
-        const copies = s.plan!.nodes.filter((n) => s.sel.includes(n.id)).map((n) => ({ ...JSON.parse(JSON.stringify(n)), id: uid('n'), x: n.x + 30, y: n.y + 30 }));
+        const copies = s.doc!.nodes.filter((n) => s.sel.includes(n.id)).map((n) => ({ ...JSON.parse(JSON.stringify(n)), id: uid('n'), x: n.x + 30, y: n.y + 30 }));
         edit((d) => { d.nodes.push(...copies); }); select(copies.map((c) => c.id)); return;
       }
       if (e.key === 'Delete' || e.key === 'Backspace') {

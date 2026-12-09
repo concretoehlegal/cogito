@@ -1,12 +1,15 @@
 /* Ponte tipada com o processo principal (arquivos locais, diálogos e exportação). */
 import type { Book, BookMeta } from './model';
 import type { Plan, PlanMeta } from './game/types';
+import type { BoardDoc, BoardNode } from './core/board/model';
 
-/** Um livro ou campanha no registro de objetos (electron/core/workspace.cjs). */
-export interface TrashItem { entry: string; id: string; kind: 'livro' | 'campanha'; title: string; trashedAt: number; legacy: boolean }
+/** Tipos de objeto do registro (electron/core/workspace.cjs): livros (Escrita), campanhas (RPG), notas (Memórias, 1.1-c)
+ *  e quadros (1.1-d). */
+export type ObjectKind = 'livro' | 'campanha' | 'nota' | 'quadro';
+export interface TrashItem { entry: string; id: string; kind: ObjectKind; title: string; trashedAt: number; legacy: boolean }
 
 export interface ObjectEntry {
-  id: string; kind: 'livro' | 'campanha'; module: 'writer' | 'rpg'; title: string;
+  id: string; kind: ObjectKind; module: 'writer' | 'rpg' | 'quadro'; title: string;
   /** Caminho relativo à pasta de dados (ex.: 'Livros/livro-…/livro.json'). */
   path: string;
   createdAt: number; updatedAt: number; formatVersion: number;
@@ -19,6 +22,19 @@ export interface BackupInfo { file: string; at: number; size: number }
 export interface LibraryItem { id: string; title: string; file: string; size: number; addedAt: number; url: string }
 export interface RefFile { name: string; size: number; addedAt: number; url: string }
 export interface ImageRef { url: string; name: string }
+
+/** Nota das Memórias (arquivo <dados>/Memorias/<título>.md). */
+export interface NoteEntry {
+  id: string; title: string; file: string; path: string; tags: string[]; body: string;
+  /** Falso: nota criada fora do app, ainda sem o cabeçalho com o id. */
+  hasHeader: boolean; tooBig: boolean; createdAt: number; updatedAt: number;
+}
+
+/** Peça de um quadro livre: as do motor e, nos cartões ligados a uma nota das Memórias, o id da nota (`note`). */
+export interface QuadroNode extends BoardNode { note?: string }
+/** Quadro livre (<dados>/Quadros/quadro-<id>/quadro.json). */
+export interface QuadroDoc extends BoardDoc<QuadroNode> { version: 1; name: string; createdAt: number; updatedAt: number }
+export interface QuadroMeta { id: string; name: string; createdAt: number; updatedAt: number; nodes: number; links: number; notes: number }
 
 export interface CogitoApi {
   info(): Promise<{ dataDir: string; version: string; platform: string }>;
@@ -50,7 +66,8 @@ export interface CogitoApi {
   listRefs(bookId: string): Promise<RefFile[]>;
   addRefs(bookId: string): Promise<RefFile[]>;
   removeRef(bookId: string, name: string): Promise<RefFile[]>;
-  openRefExternal(bookId: string, name: string): Promise<void>;
+  /** Abre o anexo no programa padrão; executáveis e scripts pedem confirmação antes (false = não abriu). */
+  openRefExternal(bookId: string, name: string): Promise<boolean>;
 
   listLibrary(): Promise<LibraryItem[]>;
   addToLibrary(): Promise<LibraryItem[]>;
@@ -62,10 +79,10 @@ export interface CogitoApi {
   objectsList(): Promise<ObjectEntry[]>;
   objectsFavorite(id: string, on: boolean): Promise<boolean>;
   objectsTouch(id: string): Promise<void>;
-  objectsDuplicate(kind: 'livro' | 'campanha', id: string): Promise<{ kind: 'livro' | 'campanha'; id: string; title: string }>;
+  objectsDuplicate(kind: ObjectKind, id: string): Promise<{ kind: ObjectKind; id: string; title: string }>;
   /** Lixeira do COGITO (1.0-e): itens excluídos, restaurar, esvaziar (manda para a lixeira do sistema). */
   trashList(): Promise<TrashItem[]>;
-  trashRestore(entry: string): Promise<{ kind: 'livro' | 'campanha'; id: string; title: string }>;
+  trashRestore(entry: string): Promise<{ kind: ObjectKind; id: string; title: string }>;
   trashEmpty(): Promise<number>;
   /**
    * Cópia de segurança antes da primeira abertura da 1.0 (ADR-004). 'feita' (com `fresh` se acabou de ser feita),
@@ -76,6 +93,27 @@ export interface CogitoApi {
   settingsSet(patch: Record<string, unknown>): Promise<boolean>;
   settingsMigrate(values: Record<string, unknown>): Promise<{ migrated: boolean; values: Record<string, unknown> }>;
   backupRun10(): Promise<{ state: 'feita' | 'nada' | 'sem-espaco' | 'falhou'; fresh: boolean; dest?: string; files?: number; bytes?: number; need?: number; free?: number; motivo?: string }>;
+  /** Memórias (1.1-c): todas as notas, com o texto (busca, etiquetas, "citado por"). */
+  notesList(): Promise<NoteEntry[]>;
+  notesLoad(id: string): Promise<NoteEntry>;
+  /** Grava texto e etiquetas; se a nota mudou fora do app, o texto vai para uma nota de conflito (`conflict`). */
+  notesSave(id: string, patch: { body?: string; tags?: string[] }): Promise<{ savedAt: number; conflict?: { id: string; title: string } }>;
+  notesCreate(title?: string): Promise<{ id: string; title: string }>;
+  /** Renomeia e atualiza os [[links]] das outras notas; `updated` = quantas mudaram. */
+  notesRename(id: string, title: string): Promise<{ id: string; title: string; updated: number }>;
+  notesOpenFolder(): Promise<void>;
+  /** Exclui a nota (vai para a Lixeira do COGITO). */
+  notesDelete(id: string): Promise<string>;
+  boardsList(): Promise<QuadroMeta[]>;
+  boardsLoad(id: string): Promise<QuadroDoc>;
+  boardsSave(board: QuadroDoc): Promise<{ savedAt: number }>;
+  boardsCreate(name?: string): Promise<QuadroMeta>;
+  boardsRename(id: string, name: string): Promise<QuadroMeta>;
+  /** Imagem arrastada ou colada: devolve o nome do arquivo na pasta imagens do quadro. */
+  boardsPutFile(id: string, name: string, bytes: Uint8Array): Promise<string>;
+  boardsPickImages(id: string): Promise<{ file: string; name: string }[]>;
+  /** Exclui o quadro (vai para a Lixeira do COGITO). */
+  boardsDelete(id: string): Promise<string>;
   planCreate(meta: { name: string; description?: string; icon?: string; color?: string }): Promise<PlanMeta>;
   planLoad(id: string): Promise<Plan>;
   planSave(plan: Plan): Promise<{ savedAt: number }>;

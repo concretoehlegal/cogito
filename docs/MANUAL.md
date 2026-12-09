@@ -31,14 +31,59 @@ rolagem e os dados) é uma **extensão**: liga e desliga em ⚙ Configurações 
 começa com ela ligada; numa instalação nova ela vem desligada. Desligar só esconde: nenhuma campanha ou livro é
 apagado, e livros com blocos de RPG continuam abrindo e exportando iguais. Religar mostra tudo de novo.
 
+## Quadro e Memórias
+
+**Quadro** (no balão do alto) ou o planeta **Quadro e Memórias** na Início abrem a área, com um seletor **Memórias /
+Quadros** à direita do título.
+
+### Memórias: as notas
+
+As **Memórias** são notas em Markdown,
+cada uma um arquivo `.md` em `Documentos\COGITO\Memorias`, que você também pode abrir e editar no Bloco de Notas ou em
+outro editor.
+
+- **Nova nota** cria "Nova nota"; troque o nome no título (Enter ou sair do campo). **Abrir pasta** mostra a pasta no
+  Windows. Busca sem acento no nome, no texto e nas etiquetas; clique numa etiqueta para filtrar.
+- **Escrever** e **Ver** (`Ctrl+E`): escreva em Markdown (`# título`, `**negrito**`, `*itálico*`, `- lista`,
+  `- [ ] tarefa`, `> citação`, blocos de código) e veja formatado. A nota é gravada sozinha logo depois de cada mudança
+  (`Ctrl+S` grava na hora) e também ao trocar de aba, ir a outra área ou fechar o app.
+- **Ligar notas:** digite `[[` e escolha a nota na lista (setas e Enter). Em **Ver**, o link abre a nota; um link para
+  uma nota que ainda não existe aparece em vermelho e, ao clicar, cria a nota.
+- **Ligações** (painel da direita, `Ctrl+.`): **Citado por** (as notas que ligam para esta) e **Links desta nota**.
+- **Etiquetas:** digite embaixo do título e Enter; o `×` tira.
+- **Renomear** atualiza os links nas outras notas. No menu `…` de cada nota: Abrir, Renomear, Duplicar e Excluir (vai
+  para a Lixeira do COGITO). A estrela favorita; as notas também entram em Recentes.
+- Se você editar uma nota fora do COGITO enquanto ela está aberta aqui, o que você escreveu no app não se perde: vai para
+  uma nota "(conflito …)", e um aviso oferece abri-la.
+
+### Quadros
+
+Um **quadro** é uma tela infinita para organizar ideias. Cada um é uma pasta em `Documentos\COGITO\Quadros`.
+
+- **Novo quadro** cria e abre um quadro; troque o nome no título, no alto. Na lista, o menu `…` tem Abrir, Renomear,
+  Duplicar e Excluir (vai para a Lixeira); a estrela favorita, e os quadros entram em Recentes e nas abas de documento.
+- **Ferramentas** (à esquerda): **Mover** (`V`), **Texto** (`T`, clique e escreva), **Caixa** (`B`, arraste para
+  desenhar), **Cartão**, **Moldura** (o que fica dentro anda junto), **Imagem** (também dá para arrastar ou colar
+  imagens), zoom e **Enquadrar tudo**. Dois cliques no fundo criam um cartão.
+- **Cartão simples**: dois cliques para escrever, em Markdown. `[[Nome da nota]]` vira link: clicar abre a nota das
+  Memórias (ou a cria, se ainda não existe). Com o cartão selecionado, **Transformar em nota** (painel da direita)
+  cria uma nota com o texto e põe no lugar um cartão de nota.
+- **Painel Notas** (botão **Notas** no alto): busque e **arraste uma nota para o quadro**, ou clique nela para pô-la no
+  centro. Vira um **cartão de nota**, que mostra o título e o começo do texto e se atualiza quando a nota muda; dois
+  cliques abrem a nota. As notas que já estão no quadro aparecem marcadas com "no quadro". Se a nota for excluída, o
+  cartão avisa "nota não encontrada"; restaurá-la da Lixeira religa o cartão.
+- **Setas**: passe o mouse numa peça e arraste uma das bolinhas até outra peça.
+- Atalhos: `Ctrl+Z`/`Ctrl+Y` desfazem e refazem, `Ctrl+A` seleciona tudo, `Ctrl+D` duplica, `Delete` apaga, as setas
+  empurram (com `Shift`, mais longe) e `Esc` volta ao Mover. O quadro é gravado sozinho, com cópias automáticas.
+
 ## Arquivos: Recentes e Favoritos
 
-**Arquivos**, no balão do alto, tem três seções num seletor em balão, à direita do título: **Recentes** lista os livros
-e campanhas abertos por último neste computador; **Favoritos**, os marcados com a **estrela** — nos cartões de livro e
-nas linhas de campanha. Um clique abre o documento na aba dele. Campanhas só aparecem com o RPG ligado. Favoritos e
+**Arquivos**, no balão do alto, tem três seções num seletor em balão, à direita do título: **Recentes** lista os livros,
+notas, quadros e campanhas abertos por último neste computador; **Favoritos**, os marcados com a **estrela** — nos cartões de livro e
+nas linhas de notas, quadros e campanhas. Um clique abre o documento na aba dele. Campanhas só aparecem com o RPG ligado. Favoritos e
 recentes ficam em `Documentos\COGITO\.cogito` e acompanham a pasta numa cópia de segurança.
 
-**Lixeira**: excluir um livro ou campanha move a pasta para `Documentos\COGITO\Lixeira`. Ali dá para
+**Lixeira**: excluir um livro, nota, quadro ou campanha move a pasta (ou o arquivo `.md`) para `Documentos\COGITO\Lixeira`. Ali dá para
 **Restaurar** (volta igual, no mesmo lugar) ou **Esvaziar lixeira** (com confirmação; os itens vão para a lixeira do
 Windows). Nada sai da lixeira sozinho.
 
@@ -49,19 +94,19 @@ ganha "(cópia)" no nome.
 
 O app sempre abre na **Início**: uma constelação com o **Cogito** — o mascote, um olho em pixel art com bracinhos e
 perninhas — no centro e um **planeta** para cada área, ligado a ele por linhas tracejadas. **Escrita** abre a lista de
-livros e **RPG** (extensão) a lista de campanhas. **Quadro e Memórias**, **Finanças** e **Editor de imagens** aparecem
-apagados, com a versão em que chegam (1.1, 1.2 e 1.3); clicar neles só avisa isso.
+livros, **Quadro e Memórias** as notas e os quadros e **RPG** (extensão) a lista de campanhas. **Finanças** e **Editor de imagens**
+aparecem apagados, com a versão em que chegam (1.2 e 1.3); clicar neles só avisa isso.
 
 O Cogito segue o mouse com o olhar, pisca, aponta para o planeta sob o mouse, sorri e pula ao abrir uma área, faz cara
 de dúvida diante do que ainda não existe e dorme se ninguém mexe por um tempo. Com "reduzir movimento" ligado no
 Windows, ele e os planetas ficam parados (o olhar continua seguindo o mouse).
 
 No alto da janela, no centro, o **balão das áreas**: **Início**, **Escrita**, **Quadro**, **Finanças**, **Imagens**
-(as três últimas apagadas, com a versão em que chegam), **RPG** (se estiver ligado), **Arquivos** e o ícone das
+(as duas últimas apagadas, com a versão em que chegam), **RPG** (se estiver ligado), **Arquivos** e o ícone das
 **Configurações**. A área em que você está fica destacada em verde-oliva. Ir a outra área grava o documento aberto,
 que continua na sua aba. Em janelas mais estreitas, o balão mostra só os ícones (o nome aparece ao parar o mouse).
 
-À esquerda, as **abas dos documentos abertos** (**Abertos**): livros e campanhas, vários ao mesmo tempo, cada um com
+À esquerda, as **abas dos documentos abertos** (**Abertos**): livros, notas e campanhas, vários ao mesmo tempo, cada um com
 o seu `×`. Trocar de aba grava o documento atual e reabre o outro (o "desfazer" recomeça a cada troca); o `×` grava e
 fecha. Atalhos: `Ctrl+Tab` e `Ctrl+Shift+Tab` trocam de aba (passando pela Início), `Ctrl+W` fecha a aba ativa. As abas
 não ficam guardadas ao fechar o app. Embaixo da coluna, o cartão **Uso local, sem conta**. Em janelas estreitas, a
@@ -112,6 +157,8 @@ Documentos\COGITO
 │   ├─ anexos\           arquivos só de consulta (NÃO entram na exportação)
 │   └─ backups\          cópias automáticas com data e hora
 ├─ Planejador\           campanhas do Planejador (quadro, imagens e cópias automáticas)
+├─ Memorias\             suas notas, uma por arquivo .md (abrem em qualquer editor de texto)
+├─ Quadros\              seus quadros (quadro.json, imagens e cópias automáticas)
 ├─ Biblioteca\           PDFs de consulta, independentes dos livros (NÃO entram na exportação)
 ├─ Fontes\               fontes suas (ex.: Bree Serif Bold para os capítulos)
 └─ .cogito\              arquivos do próprio app: suas preferências (configuracoes.json), favoritos e recentes
@@ -192,6 +239,9 @@ Sons de clique e de dados são gerados pelo próprio app (sem arquivos de áudio
 - **Dados**: d4, d6, d8, d10, d12, d20, d100 e fórmulas como `2d6+3`, com animação e som de rolagem;
   histórico com as 6 últimas rolagens.
 - **Biblioteca**: PDFs de consulta abertos dentro do app, ao lado do editor, com busca no texto.
+- **Anexos**: arquivos de consulta do livro, abertos pelo programa padrão do Windows. Anexos que rodam um programa
+  (`.exe`, `.bat`, `.ps1`, `.js`, atalhos, planilhas com macro, imagens de disco…) pedem confirmação antes; abra só se
+  confiar na origem do arquivo.
 - **Exportação**: PDF (idêntico ao que aparece na tela, com sumário clicável) e DOCX (títulos, tabelas, imagens e
   sumário; ao abrir no Word, aceite "atualizar campos" para preencher os números de página).
 

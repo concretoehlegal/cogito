@@ -297,7 +297,8 @@ function RefsPanel() {
   };
   const open = (f: RefFile) => {
     const kind = kindOf(f.name);
-    if (kind === 'other') { void api.openRefExternal(bookId, f.name); return; }
+    // Executáveis e scripts: o processo principal pergunta antes de abrir (1.1-a).
+    if (kind === 'other') { api.openRefExternal(bookId, f.name).catch((e) => toast(`Não foi possível abrir: ${errorText(e)}`, 'error')); return; }
     openViewer({ key: `ref:${f.name}`, kind, title: f.name, url: f.url, source: 'anexo', name: f.name });
   };
 

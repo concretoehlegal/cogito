@@ -43,3 +43,42 @@ Entregas pequenas e verificáveis, nesta ordem. Todas feitas até 2026-12-03, in
 - App abrindo e funcionando offline no Windows. (O instalador é compilado no Windows pelo GitHub Actions; a conferência
   à mão no Windows é feita pelo dono do produto com o instalador publicado.)
 - Nenhuma função indisponível aparece como botão ativo.
+
+## 1.1 — Knowledge (aprovada em 2026-12-04, ADR-021; em andamento)
+Objetivo: o COGITO passa a servir para pensar e organizar qualquer assunto, não só livros e campanhas. Entregas pequenas
+e verificáveis, nesta ordem; cada etapa termina com typecheck, lint, testes de unidade, build e todos os testes de
+interface passando, e com `BACKLOG.md`, `CHANGELOG.md` e o manual em dia.
+
+| Etapa | Entrega | Por quê nesta posição |
+| --- | --- | --- |
+| 1.1-a | **Segurança e base do editor**: TipTap 2 → 3 (ADR-006) sem mudar o `livro.json`; SVG dos livros servido com política própria (sem rodar código); aviso antes de abrir anexos executáveis e scripts; `npm audit` limpo nas dependências do app | Dívidas de segurança marcadas para a 1.1; o TipTap 3 vem antes de importar Markdown ou DOCX |
+| 1.1-b | **Motor de quadro no Core**: o quadro infinito do Planejador (cartões, setas, molduras, textos, imagens, guias, zoom) sai de `src/planner` para um motor sem nada de RPG; o Planejador passa a usá-lo, sem mudar nada para o usuário | Base do pilar Quadro e Memórias; o RPG usa o mesmo quadro (ADR-016, item 3) |
+| 1.1-c | **Memórias**: notas em Markdown, uma por arquivo `.md` legível na pasta do usuário; links `[[…]]` com sugestões, "citado por", etiquetas, lista com busca; entram em Recentes, Favoritos e Lixeira | Primeira metade do pilar; não depende do motor de quadro |
+| 1.1-d | **Quadros**: quadros livres (sem fichas de RPG) com o motor da 1.1-b; uma nota pode virar cartão e o cartão abre a nota; planeta **Quadro e Memórias** acende na Início | Segunda metade do pilar |
+| 1.1-e | **Referências e busca universal**: `cogito://obj/<id>` entre livros, notas, quadros e campanhas; renomear não quebra links; "citado por" entre tipos diferentes; busca em tudo (títulos e conteúdo) com `Ctrl+K` | Precisa de notas e quadros existindo para ter o que ligar e buscar |
+| 1.1-f | **Escrita como editor geral**: **documento** de texto corrido (além do livro paginado); buscar e substituir; contagem de palavras; notas de rodapé; Markdown ida e volta (importação sanitizada); código da Escrita em `src/modules/writer` | Usa o TipTap 3 (1.1-a) e as referências (1.1-e) |
+| 1.1-g | Regressão completa, documentação e versão 1.1.0 | — |
+
+### Decisões (aprovadas em 2026-12-04, ADR-021)
+1. **Ordem das etapas** acima (segurança primeiro; Quadro e Memórias antes da Escrita geral).
+2. **Onde ficam os arquivos novos** (pastas novas, nada existente muda de lugar — ADR-004):
+   notas em `Documentos\COGITO\Memorias\<título>.md`, com o id e as etiquetas num cabeçalho YAML curto no topo do
+   arquivo; quadros em `Documentos\COGITO\Quadros\quadro-<id>\quadro.json` (imagens ao lado, como nas campanhas).
+3. **Quadros e campanhas continuam separados**: campanhas seguem em `Planejador\` e no RPG; o que muda é só o código
+   do quadro, que passa a ser o mesmo.
+4. **Links ao renomear uma nota**: o app atualiza os `[[Título antigo]]` → `[[Título novo]]` nas outras notas que a
+   citam, com gravação atômica e `.bak` (como o Obsidian). A alternativa é guardar o id no link (`[[Título|id]]`),
+   que não precisa reescrever nada mas deixa o arquivo menos legível fora do app.
+5. **Escopo da Escrita na 1.1**: documento corrido, buscar e substituir, contagem de palavras, notas de rodapé e
+   Markdown. Ficam para depois: cabeçalho e rodapé, modelos, histórico de versões, EPUB e importar DOCX.
+6. **Finanças continuam na 1.2** (o protótipo já tem as telas; a ordem do ADR-014 se mantém).
+
+### Critérios de conclusão da 1.1
+- TipTap 3, sem avisos de segurança do `npm audit` nas dependências do app; livros da 1.0 abrem iguais.
+- Planejador idêntico para o usuário depois da troca do motor de quadro (regressão do RPG passando).
+- Notas e quadros criados, abertos, renomeados, favoritados, apagados e restaurados; cada nota legível como `.md` fora
+  do app.
+- Links e "citado por" sobrevivendo a renomear; busca universal encontrando livros, notas, quadros e campanhas.
+- Documento corrido com buscar e substituir, contagem de palavras, notas de rodapé e Markdown ida e volta.
+- Nenhum arquivo da 1.0 movido ou com formato alterado sem migração descrita em `MIGRATION.md`.
+- Pacote inicial do app no máximo uns 10 % maior que o da 1.0 (cada pilar carregado ao abrir).

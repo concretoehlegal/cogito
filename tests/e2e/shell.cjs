@@ -17,7 +17,7 @@ const res = []; const ok = (n, c, x = '') => res.push(`${c ? 'PASS' : 'FAIL'}  $
   const navOn = () => win.locator('.shell-nav-item.on').getAttribute('data-nav');
   ok('Início: nenhuma aba aberta, Início marcada no balão', (await tabs()).length === 0 && (await navOn()) === 'inicio' && (await win.locator('.shell-side-hint').textContent()).startsWith('Nenhum documento aberto'));
   const items = await win.locator('.shell-nav-item').evaluateAll((els) => els.map((e) => e.dataset.nav + (e.getAttribute('aria-disabled') ? '·' : '')));
-  ok('balão com as áreas (futuras apagadas), Arquivos e Configurações', items.join(' ') === 'inicio escrita quadro· financas· imagens· arquivos configuracoes', items.join(' '));
+  ok('balão com as áreas (futuras apagadas), Arquivos e Configurações', items.join(' ') === 'inicio escrita quadro financas· imagens· arquivos configuracoes', items.join(' '));
   const pill = await win.locator('.shell-nav').boundingBox();
   ok('balão centralizado no alto', Math.abs(pill.x + pill.width / 2 - 720) < 90 && pill.y < 20, JSON.stringify(pill));
   ok('conta local no pé da coluna das abas', (await win.locator('.shell-account').textContent()).includes('Uso local, sem conta'));

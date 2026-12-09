@@ -27,7 +27,8 @@ tests/e2e/            testes de interface (Playwright + Electron) — desde a 1.
 
 **Fluxo de dados:** a interface (sandbox, sem Node) chama `window.cogito.*` → `ipcMain.handle` no processo principal →
 arquivos JSON em `Documentos/COGITO`. Imagens e arquivos são servidos pelo protocolo `cogito://app/...` com caminhos
-validados. Gravação atômica (temporário + rename + `.bak`), fila por documento, backups e cópia de recuperação.
+validados; desde a 1.1-a, com CSP própria (`sandbox`, sem scripts) e `nosniff`, e a janela não navega para eles.
+Gravação atômica (temporário + rename + `.bak`), fila por documento, backups e cópia de recuperação.
 
 **Pontos fortes:** isolamento de contexto, sandbox, CSP restritiva, rede bloqueada, permissões negadas, validação de ids
 e nomes, exportação só para caminhos aprovados, gravação à prova de queda.
@@ -93,6 +94,27 @@ Um módulo desligado não é carregado.
 - Configurações (1.0-f): `electron/core/settings.cjs` (`.cogito/configuracoes.json`; a ponte entrega o arquivo lido na
   carga da página) e `src/core/settings.ts` (`getSetting`, `setSetting`, migração do localStorage). Conta e planos,
   só locais: `src/core/plans.ts`, `entitlements.ts`, `account.ts`.
+- Motor de quadro (1.1-b; ADR-016, item 3): `src/core/board/` — `model.ts` (peças, ligações, visão, geometria e links
+  `[[…]]`), `links.ts` (formato e pontas das ligações), `store.ts` (`createBoardStore`: desfazer/refazer, seleção,
+  gravação uma de cada vez), `Board.tsx` (o quadro infinito: zoom, laço, arrastar com guias, molduras, tamanho,
+  ligações, Texto e Caixa de texto, imagens) e `board.css`. Conhece só as peças básicas (`texto`, `caixa`, `moldura`,
+  `nota`, `imagem`); quem usa diz em `BoardSpec` como cada peça aparece, o que abrem os dois cliques e onde ficam as
+  imagens. O Planejador (`src/planner/Canvas.tsx`) e os Quadros (1.1-d) usam o motor. Ganchos opcionais da 1.1-d:
+  `editInline` (dois cliques editam a peça no lugar), `onLink` (o que fazem os `[[links]]`) e `drop` (soltar dados de
+  outro painel no quadro). O
+  motor não importa módulos (teste `tests/board.test.ts`). Os nomes das classes CSS (`plan-canvas`, `pc-*`, `pn-*`) vêm
+  do Planejador e foram mantidos.
+- Memórias (1.1-c; ADR-021): `electron/core/notes.cjs` (pasta `Memorias`, cabeçalho YAML, conflito, renomear com
+  atualização de links; pedidos `notes:*`), registrado no `workspace.cjs` como tipo `nota`. Na interface,
+  `src/memorias/` (`state.ts`: nota aberta e gravação; `links.ts`: funções puras de links, "citado por", busca e
+  etiquetas; `NotesList.tsx`, `NoteScreen.tsx`, `memorias.css`), carregado sob demanda pela ponte `src/notesBridge.ts`
+  (como o RPG). O Markdown leve (`src/core/markdown.ts` + `Markdown.tsx`) saiu do Planejador para o Core e serve aos dois.
+- Quadros (1.1-d; ADR-021): `electron/core/boards.cjs` (pasta `Quadros`, `quadro.json` com `.bak` e cópias, imagens,
+  pedidos `boards:*`, rota `cogito://app/__quadro/…`), registrado no `workspace.cjs` como tipo `quadro`. Na interface,
+  `src/quadros/` (`state.ts`: quadro aberto, gravação, cartões de nota; `BoardScreen.tsx`, `BoardsList.tsx`,
+  `quadros.css`), carregado sob demanda pela ponte `src/boardsBridge.ts`. Os Quadros leem e criam notas pelos pedidos
+  `notes:*` (não importam `src/memorias/`); abrir uma nota a partir do quadro passa pelo `App`, que injeta a função
+  de abrir documento (`setBoardDocOpener`).
 
 ### Referências entre objetos
 Cada objeto tem um id persistente (ex.: `livro-…`, `plano-…`). Referências internas usam `cogito://obj/<id>`, que não
@@ -105,6 +127,7 @@ quebram ao renomear ou mover. Os links `[[Título]]` do Planejador continuam fun
   Na 1.0-e: pacote inicial 279,9 kB (+14 kB: Arquivos, Lixeira, favoritos e o aviso da cópia de segurança); Escritor
   1.170,5 kB (+27 kB, com a estrela e o duplicar da lista de livros).
   Na 1.0-f: pacote inicial 282,3 kB (+2,4 kB: configurações, conta e planos).
+  Na 1.1-a (TipTap 3): pacote inicial 284,1 kB (igual ao da 1.0.0); Escritor 1.286,7 kB.
 - Nenhum motor de edição carregado na inicialização: feito na 1.0-d (o TipTap só carrega ao abrir um livro).
 - Listas extensas virtualizadas (recentes, arquivos, quadros grandes) — a partir de quando passarem de algumas centenas de itens.
 Métricas finas (tempo de abertura, memória) serão definidas medindo o app no computador de referência.

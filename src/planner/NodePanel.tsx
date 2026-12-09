@@ -9,9 +9,10 @@ import type { Card, CombatAction, LinkCap, LinkDash, LinkKind, LinkSide, NodeTyp
 import { DEFAULT_SYSTEM, ROLES, kindLabel, listOf, listsFor, statsFor, valOf, type ListDef, type ListValue } from '../game/system';
 import { statIcon } from './statIcons';
 import { openSystemEditor } from './SystemEditor';
-import { PRESETS, capPath, dashArray, rememberLinkStyle, styleOf, type LinkStyle } from './links';
+import { PRESETS, capPath, dashArray, rememberLinkStyle, styleOf, type LinkStyle } from '../core/board/links';
 import { canvas } from './Canvas';
-import { ORDER, fitCard, fitCardRoom, TYPES, backlinks, defaultSheet, findByTitle, isChar, isText, linksIn, newNode, norm, uid } from './model';
+import { ORDER, fitCard, fitCardRoom, TYPES, defaultSheet, isChar, isText, newNode } from './model';
+import { backlinks, findByTitle, linksIn, norm, uid } from '../core/board/model';
 import { PLAN_COLORS } from './PlanList';
 import { edit, planFileUrl, select, usePlan } from './state';
 
@@ -47,7 +48,7 @@ function ListEditor({ l, items, up }: { l: ListDef; items: ListValue[]; up: (fn:
 }
 
 function SheetEditor({ n }: { n: PlanNode }) {
-  const plan = usePlan((s) => s.plan)!;
+  const plan = usePlan((s) => s.doc)!;
   const sys = plan.system ?? DEFAULT_SYSTEM();
   const s = n.sheet ?? defaultSheet(n.type, sys);
   const [card, setCard] = useState<Card | null>(null);
@@ -158,7 +159,7 @@ function TextEditor({ n }: { n: PlanNode }) {
         </div>
       </div>
       <div className="pp-actions">
-        <button className="btn small" onClick={() => window.dispatchEvent(new CustomEvent('plan:edit-text', { detail: n.id }))}>Escrever no quadro</button>
+        <button className="btn small" onClick={() => canvas.editText(n.id)}>Escrever no quadro</button>
         <button className="btn small danger-ghost" onClick={remove}><Trash2 size={13} /> Excluir</button>
       </div>
     </div>
@@ -166,7 +167,7 @@ function TextEditor({ n }: { n: PlanNode }) {
 }
 
 function NodeEditor({ n }: { n: PlanNode }) {
-  const plan = usePlan((s) => s.plan)!;
+  const plan = usePlan((s) => s.doc)!;
   const titleRef = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
   const bodyRef = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
   const [caret, setCaret] = useState(0);
@@ -310,7 +311,7 @@ const CAPS: { id: LinkCap; label: string }[] = [
 const SIDE_LABEL: Record<LinkSide, string> = { auto: 'Automático', top: 'Cima', right: 'Direita', bottom: 'Baixo', left: 'Esquerda' };
 
 function LinkEditor({ id }: { id: string }) {
-  const plan = usePlan((s) => s.plan)!;
+  const plan = usePlan((s) => s.doc)!;
   const l = plan.links.find((x) => x.id === id);
   if (!l) return null;
   const a = plan.nodes.find((n) => n.id === l.from); const b = plan.nodes.find((n) => n.id === l.to);
@@ -393,7 +394,7 @@ function MultiEditor({ ids }: { ids: string[] }) {
 }
 
 function PlanInfo() {
-  const plan = usePlan((s) => s.plan)!;
+  const plan = usePlan((s) => s.doc)!;
   const counts = ORDER.map((t) => [t, plan.nodes.filter((n) => n.type === t).length] as const).filter(([, c]) => c > 0);
   return (
     <div className="pp-body">
@@ -427,7 +428,7 @@ function PlanInfo() {
 }
 
 export function NodePanel() {
-  const plan = usePlan((s) => s.plan);
+  const plan = usePlan((s) => s.doc);
   const sel = usePlan((s) => s.sel);
   const selLink = usePlan((s) => s.selLink);
   if (!plan) return null;
