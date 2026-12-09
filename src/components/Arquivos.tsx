@@ -1,5 +1,5 @@
 /*
- * Arquivos (1.0-e): Recentes e Favoritos — livros, notas e campanhas juntos, tirados do registro de objetos. Um clique abre o
+ * Arquivos (1.0-e): Recentes e Favoritos — livros, notas, quadros e campanhas juntos, tirados do registro de objetos. Um clique abre o
  * documento na aba dele. Campanhas só aparecem com a extensão RPG ligada.
  */
 import { useEffect } from 'react';
@@ -17,8 +17,8 @@ export type ArquivosMode = 'recentes' | 'favoritos';
 export const KIND_ICON: Record<ObjectKind, ReactNode> = { livro: <BookOpen size={16} />, nota: <FileText size={16} />, quadro: <LayoutGrid size={16} />, campanha: <Dices size={16} /> };
 export const KIND_LABEL: Record<ObjectKind, string> = { livro: 'Livro', nota: 'Nota', quadro: 'Quadro', campanha: 'Campanha' };
 const TEXT: Record<ArquivosMode, { title: string; sub: string; empty: string }> = {
-  recentes: { title: 'Recentes', sub: 'Livros, notas e campanhas abertos por último neste computador.', empty: 'Nada aberto ainda.' },
-  favoritos: { title: 'Favoritos', sub: 'Livros, notas e campanhas marcados com a estrela.', empty: 'Nenhum favorito ainda. Marque com a estrela nos livros, nas notas e nas campanhas.' },
+  recentes: { title: 'Recentes', sub: 'Livros, notas, quadros e campanhas abertos por último neste computador.', empty: 'Nada aberto ainda.' },
+  favoritos: { title: 'Favoritos', sub: 'Livros, notas, quadros e campanhas marcados com a estrela.', empty: 'Nenhum favorito ainda. Marque com a estrela nos livros, nas notas, nos quadros e nas campanhas.' },
 };
 
 export function Arquivos({ mode }: { mode: ArquivosMode }) {
@@ -38,7 +38,7 @@ export function Arquivos({ mode }: { mode: ArquivosMode }) {
       <ul className="arq-list">
         {list.map((e) => (
           <li key={e.id} className="arq-row" data-kind={e.kind}>
-            <button type="button" className="arq-open" onClick={() => { if (e.kind !== 'quadro') void activate({ kind: e.kind, id: e.id }); }} title={`Abrir ${e.title}`}>
+            <button type="button" className="arq-open" onClick={() => { void activate({ kind: e.kind, id: e.id }); }} title={`Abrir ${e.title}`}>
               <span className="arq-key" aria-hidden="true">{KIND_ICON[e.kind]}</span>
               <span className="arq-title">{e.title}</span>
               <span className="arq-kind">{KIND_LABEL[e.kind]}</span>

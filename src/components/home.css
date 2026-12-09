@@ -26,9 +26,6 @@
 .hub-seg button { height: 32px; padding: 0 16px; border: 0; border-radius: var(--radius-pill); background: none; color: var(--hub-ink2); font: 500 13px/1 var(--font-ui); }
 .hub-seg button:hover { color: var(--hub-ink); background: var(--surface-hover); }
 .hub-seg button.on { color: var(--hub-ink); background: var(--accent-soft); font-weight: 600; }
-/* aba que ainda não existe (Quadros, 1.1-d): desligada, com a versão */
-.hub-seg button:disabled { opacity: .55; cursor: default; background: none; }
-.hub-soon { margin-left: 6px; padding: 1px 6px; border-radius: var(--radius-pill); background: var(--surface-3); color: var(--text-3); font: 600 10px/1.4 var(--font-ui); }
 
 /* ── conteúdo das listas ── */
 .hub-page { min-height: 0; overflow: auto; scrollbar-gutter: stable; }

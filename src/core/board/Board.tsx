@@ -48,6 +48,12 @@ export interface BoardSpec<N extends BoardNode> {
   putImage?: (file: File, bytes: Uint8Array) => Promise<string>;
   /** O que aparece com o quadro vazio. */
   empty?: ReactNode;
+  /** Clique num [[link]] de uma peça. Sem isto, o motor vai à peça com esse nome (ou cria uma nota com ele). */
+  onLink?: (title: string) => void;
+  /** Peças (além de Texto e Caixa de texto) cujo texto se escreve direto no quadro, com dois cliques. */
+  editInline?: (n: N) => boolean;
+  /** Algo arrastado de fora do quadro (de um painel): o tipo de dado aceito e o que fazer com ele onde foi solto. */
+  drop?: { type: string; put: (data: string, at: { x: number; y: number }) => void };
 }
 
 const BRAND = '#b8ff2c';
@@ -72,6 +78,7 @@ export function TextView({ n }: { n: BoardNode }) {
 
 /** Escrever direto no quadro (Texto e Caixa de texto). Texto vazio é apagado ao sair. */
 function InlineText<D extends BoardDoc>({ n, store, onDone }: { n: BoardNode; store: BoardStore<D>; onDone: () => void }) {
+  const box = isText(n.type) ? (n.type === 'texto' ? 'pn-text' : 'pn-tbox') : 'pn-cardtext';
   const ref = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
     const go = () => { const t = ref.current; if (t && document.activeElement !== t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } };
@@ -86,8 +93,8 @@ function InlineText<D extends BoardDoc>({ n, store, onDone }: { n: BoardNode; st
   useLayoutEffect(() => fit(ref.current));
   return (
     <textarea
-      ref={ref} className={`pn-inline ${n.type === 'texto' ? 'pn-text' : 'pn-tbox'}`} value={n.body} placeholder={n.type === 'texto' ? 'Escreva…' : 'Escreva na caixa…'}
-      style={fontStyle(n)}
+      ref={ref} className={`pn-inline ${box}`} value={n.body} placeholder={n.type === 'texto' ? 'Escreva…' : n.type === 'caixa' ? 'Escreva na caixa…' : 'Escreva no cartão…'}
+      style={isText(n.type) ? fontStyle(n) : undefined}
       onChange={(e) => { const v = e.target.value.slice(0, 5000); store.edit((d) => { const m = d.nodes.find((x) => x.id === n.id); if (m) m.body = v; }, { key: `${n.id}:body` }); fit(e.target); }}
       onPointerDown={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()}
       onKeyDown={(e) => { if (e.key === 'Escape' || (e.key === 'Enter' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); (e.target as HTMLTextAreaElement).blur(); } }}
@@ -332,6 +339,7 @@ export function Board<N extends BoardNode, D extends BoardDoc<N>>({ doc, store, 
   });
 
   const onLink = (title: string) => {
+    if (spec.onLink) { spec.onLink(title); return; }
     const t = findByTitle(nodes, title);
     if (t) { controller.focus(t.id); return; }
     const c = controller.centerWorld(); const node = spec.newNode('nota', c.x, c.y, { title });
@@ -355,6 +363,7 @@ export function Board<N extends BoardNode, D extends BoardDoc<N>>({ doc, store, 
     return out;
   }, [nodes, textLinks]);
 
+  const inline = (n: N) => isText(n.type) || !!spec.editInline?.(n);
   const renderNode = (n: N) => {
     const b = pos(n); const s = sel.includes(n.id);
     return (
@@ -362,9 +371,9 @@ export function Board<N extends BoardNode, D extends BoardDoc<N>>({ doc, store, 
         key={n.id} className={`pn-node t-${n.type}${s ? ' selected' : ''}${searching && !matches(n, search) ? ' dim' : ''}${drag?.ids.includes(n.id) ? ' dragging' : ''}`}
         data-id={n.id}
         style={{ left: b.x, top: b.y, width: b.w, height: ratio(n) != null || n.type === 'texto' ? undefined : b.h, '--nc': n.color } as CSSProperties}
-        onPointerDown={(e) => onNode(e, n)} onDoubleClick={(e) => { e.stopPropagation(); select([n.id]); if (isText(n.type)) { setEditing(n.id); return; } spec.onOpen?.(n); }}
+        onPointerDown={(e) => onNode(e, n)} onDoubleClick={(e) => { e.stopPropagation(); select([n.id]); if (inline(n)) { setEditing(n.id); return; } spec.onOpen?.(n); }}
       >
-        {editing === n.id && isText(n.type)
+        {editing === n.id && inline(n)
           ? <InlineText n={n} store={store} onDone={() => setEditing(null)} />
           : isText(n.type) ? <TextView n={n} /> : spec.renderNode({ ...n, w: b.w }, { selected: s, dim: searching, onLink })}
         {n.type !== 'moldura' && !drag && SIDES.map((sd) => <span key={sd} className={`pn-handle wire ${sd}`} title="Arraste até outra ficha para ligar" onPointerDown={(e) => onWire(e, n, sd)} />)}
@@ -389,9 +398,13 @@ export function Board<N extends BoardNode, D extends BoardDoc<N>>({ doc, store, 
   return (
     <div
       ref={host} className={`plan-canvas tool-${tool}`} onPointerDown={onBackground} onContextMenu={(e) => e.preventDefault()}
-      onDoubleClick={(e) => { if ((e.target as Element).closest('.pn-node')) return; const p = toWorld(e.clientX, e.clientY); const n = spec.newNode('nota', p.x, p.y); edit((d) => { d.nodes.push(n); }); select([n.id]); }}
-      onDragOver={(e) => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } }}
-      onDrop={(e) => { const files = [...e.dataTransfer.files]; if (!files.length) return; e.preventDefault(); void dropImages(files, toWorld(e.clientX, e.clientY)); }}
+      onDoubleClick={(e) => { if ((e.target as Element).closest('.pn-node')) return; const p = toWorld(e.clientX, e.clientY); const n = spec.newNode('nota', p.x, p.y); edit((d) => { d.nodes.push(n); }); select([n.id]); if (inline(n)) setEditing(n.id); }}
+      onDragOver={(e) => { const t = e.dataTransfer.types; if (t.includes('Files') || (spec.drop && t.includes(spec.drop.type))) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } }}
+      onDrop={(e) => {
+        const at = toWorld(e.clientX, e.clientY);
+        if (spec.drop && e.dataTransfer.types.includes(spec.drop.type)) { e.preventDefault(); spec.drop.put(e.dataTransfer.getData(spec.drop.type), at); return; }
+        const files = [...e.dataTransfer.files]; if (!files.length) return; e.preventDefault(); void dropImages(files, at);
+      }}
       style={{ backgroundSize: `${gridSize}px ${gridSize}px`, backgroundPosition: `${view.x}px ${view.y}px` }}
     >
       <div className="pc-world" style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.zoom})` }}>

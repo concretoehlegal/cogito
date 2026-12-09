@@ -18,7 +18,7 @@ export type RightTab = 'inserir' | 'dados' | 'biblioteca' | 'anexos';
  * As áreas da tela inicial: Início (constelação), livros (Escrita) e campanhas (RPG). O app sempre abre na Início
  * (ADR-017); a área aberta por último não é mais lembrada entre sessões.
  */
-export type HomeTab = 'inicio' | 'livros' | 'memorias' | 'planejador' | 'recentes' | 'favoritos' | 'lixeira';
+export type HomeTab = 'inicio' | 'livros' | 'memorias' | 'quadros' | 'planejador' | 'recentes' | 'favoritos' | 'lixeira';
 
 export interface Viewer { key: string; kind: 'pdf' | 'image' | 'other'; title: string; url: string; source: 'biblioteca' | 'anexo'; name?: string }
 export interface Prefs {
@@ -29,6 +29,8 @@ export interface Prefs {
   planRightOpen: boolean;
   /** Painel "Ligações" das Memórias aberto (ausente = aberto). */
   notePanelOpen?: boolean;
+  /** Painel Notas aberto no quadro (1.1-d). */
+  boardPanelOpen?: boolean;
   /**
    * Extensão RPG ligada (ADR-016). Ausente = ainda não decidido: na primeira abertura, liga se a pasta Planejador tiver
    * campanhas. Desligar só esconde; nada é apagado.
@@ -42,7 +44,7 @@ export interface Prefs {
 export interface Toast { id: number; kind: 'info' | 'error' | 'ok'; text: string; action?: { label: string; run: () => void } }
 
 interface AppState {
-  screen: 'home' | 'editor' | 'plano' | 'nota';
+  screen: 'home' | 'editor' | 'plano' | 'nota' | 'quadro';
   homeTab: HomeTab;
   books: BookMeta[];
   booksLoaded: boolean;

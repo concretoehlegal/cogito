@@ -1,0 +1,99 @@
+/*
+ * Quadros (1.1-d): lista de quadros e tela do quadro livre. O quadro infinito vem do motor (src/core/board/board.css,
+ * escuro como o do Planejador); aqui ele segue o tema do app com os tokens do Design System (ADR-019).
+ */
+
+/* ---------- lista ---------- */
+.boards-list { margin-top: 4px; }
+
+/* ---------- tela ---------- */
+.qd-screen {
+  --hub-ink: var(--text-1); --hub-ink2: var(--text-2);
+  display: grid; grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+  background: var(--surface-0); color: var(--text-1);
+}
+.qd-screen.with-panel { grid-template-columns: 84px minmax(0, 1fr) 280px; }
+.qd-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; padding: 10px 14px 10px 18px; border-bottom: 1px solid var(--line-1); background: var(--surface-1); }
+.qd-top .grow { flex: 1; }
+.qd-name { min-width: 0; width: min(520px, 60%); padding: 4px 2px; border: 0; border-bottom: 1px solid transparent; outline: 0; background: none; color: var(--text-1); font: 650 19px/1.2 var(--font-ui); letter-spacing: -.01em; }
+.qd-name:hover { border-bottom-color: var(--line-1); }
+.qd-name:focus { border-bottom-color: var(--accent); }
+
+.qd-tools { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 10px 8px; overflow-y: auto; border-right: 1px solid var(--line-1); background: var(--surface-1); }
+.qd-toolset { display: flex; flex-direction: column; gap: 4px; }
+.qd-tools .grow { flex: 1; }
+.qd-sep { height: 1px; margin: 6px 4px; background: var(--line-1); }
+.qd-tool { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border: 0; border-radius: var(--radius-m); background: none; color: var(--text-2); font: 500 11px/1 var(--font-ui); }
+.qd-tool:hover { background: var(--surface-hover); color: var(--text-1); }
+.qd-tool.on { background: var(--accent-soft); color: var(--text-1); }
+.qd-tool.small { padding: 6px 4px; }
+.qd-zoom { text-align: center; color: var(--text-3); font: 500 11px var(--font-ui); }
+
+.qd-main { position: relative; min-width: 0; min-height: 0; }
+.qd-main .plan-canvas { background-color: var(--surface-0); background-image: radial-gradient(circle, var(--line-2) 1px, transparent 1.3px); }
+.qd-main .pn-node { --nc: var(--text-2); }
+.qd-main .pn-node.selected::after { border-color: var(--accent); border-radius: calc(var(--radius-l) + 4px); }
+.qd-main .pn-node.t-moldura.selected::after, .qd-main .pn-node.t-texto.selected::after { border-radius: var(--radius-s); }
+.qd-main .pn-node.t-moldura { border-radius: var(--radius-l); border: 1.5px dashed var(--line-2); background: color-mix(in srgb, var(--text-1) 3%, transparent); }
+.qd-main .pn-frame-label { color: var(--text-2); font: 600 14px/1 var(--font-ui); }
+.qd-main .pn-text { color: var(--text-1); }
+.qd-main .pn-tbox { border: 1px solid var(--line-2); border-radius: var(--radius-l); background: var(--surface-2); color: var(--text-1); box-shadow: var(--shadow-1); }
+.qd-main .pn-text-empty, .qd-main .pc-empty { color: var(--text-3); }
+.qd-main .pc-empty strong { color: var(--text-1); }
+.qd-main .pc-empty svg { color: var(--text-3); }
+.qd-main textarea.pn-inline.pn-text { border-color: var(--accent); background: var(--surface-1); color: var(--text-1); }
+.qd-main textarea.pn-inline.pn-tbox { border-color: var(--accent); }
+.qd-main textarea.pn-inline.pn-cardtext {
+  width: 100%; height: 100%; padding: 12px 14px; border: 1.5px solid var(--accent); border-radius: var(--radius-l);
+  background: var(--surface-2); color: var(--text-1); font: 400 14px/1.55 var(--font-ui); box-shadow: var(--shadow-1);
+}
+
+/* cartões */
+.qd-card { position: relative; width: 100%; height: 100%; overflow: hidden; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--radius-l); background: var(--surface-2); color: var(--text-1); box-shadow: var(--shadow-1); }
+.qd-empty { color: var(--text-3); font-size: 13px; }
+.qd-md { font: 400 14px/1.55 var(--font-ui); }
+.qd-md > * { margin: 0 0 8px; }
+.qd-md h1 { font: 650 18px/1.25 var(--font-ui); }
+.qd-md h2 { font: 650 16px/1.3 var(--font-ui); }
+.qd-md h3 { font: 600 14px/1.35 var(--font-ui); }
+.qd-md ul, .qd-md ol { padding-left: 18px; }
+.qd-md .md-tasks { padding-left: 0; list-style: none; }
+.qd-md .md-tasks li.done { color: var(--text-3); text-decoration: line-through; }
+.qd-md code { padding: 0 4px; border-radius: var(--radius-s); background: var(--surface-3); font: 500 12.5px var(--font-mono); }
+.qd-md pre { overflow: hidden; padding: 8px 10px; border-radius: var(--radius-m); background: var(--surface-1); }
+.qd-md blockquote { padding-left: 10px; border-left: 3px solid var(--line-2); color: var(--text-2); }
+.qd-md hr { border: 0; border-top: 1px solid var(--line-1); }
+.qd-link { display: inline; padding: 0; margin: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent-soft); text-underline-offset: 3px; cursor: pointer; }
+.qd-link:hover { text-decoration-color: var(--accent); }
+.qd-link.missing { color: var(--danger); text-decoration-style: dotted; text-decoration-color: var(--danger); }
+
+.qd-note { border-left: 3px solid var(--accent); }
+.qd-note-head { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; overflow: hidden; color: var(--text-1); font: 650 14px/1.3 var(--font-ui); white-space: nowrap; text-overflow: ellipsis; }
+.qd-note-head svg { flex: none; color: var(--accent); }
+.qd-excerpt { margin: 0; color: var(--text-2); font: 400 13px/1.5 var(--font-ui); }
+.qd-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.qd-tags span { padding: 1px 7px; border-radius: var(--radius-pill); background: var(--surface-3); color: var(--text-3); font: 500 11px/1.5 var(--font-ui); }
+.qd-note.missing { border-left-color: var(--danger); }
+.qd-note.missing .qd-note-head, .qd-note.missing .qd-note-head svg { color: var(--danger); }
+
+.qd-image { width: 100%; height: 100%; overflow: hidden; display: grid; place-items: center; border-radius: var(--radius-l); background: var(--surface-2); box-shadow: var(--shadow-1); }
+.qd-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- painel Notas ---------- */
+.qd-panel { min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 8px; padding: 16px 14px; border-left: 1px solid var(--line-1); background: var(--surface-1); color: var(--text-2); font-size: 12.5px; }
+.qd-panel h4 { display: flex; align-items: center; gap: 6px; margin: 4px 0 0; color: var(--text-1); font: 600 12px/1 var(--font-ui); text-transform: uppercase; letter-spacing: .04em; }
+.qd-panel h4 small { color: var(--text-3); font-weight: 500; }
+.qd-panel .muted { margin: 0; color: var(--text-3); line-height: 1.45; }
+.qd-sel { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px; margin-bottom: 6px; border: 1px solid var(--line-1); border-radius: var(--radius-l); background: var(--surface-2); }
+.qd-sel strong { color: var(--text-1); font: 600 13px var(--font-ui); }
+.qd-search { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 4px 0 10px; border: 1px solid var(--line-1); border-radius: var(--radius-pill); background: var(--surface-field); color: var(--text-3); }
+.qd-search:focus-within { border-color: var(--accent); }
+.qd-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text-1); font: 400 13px var(--font-ui); }
+.qd-hint { font-size: 11.5px; }
+.qd-notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.qd-note-item { display: flex; align-items: center; gap: 7px; width: 100%; padding: 6px 8px; border: 0; border-radius: var(--radius-s); background: none; color: var(--text-1); font: 400 13px var(--font-ui); text-align: left; cursor: grab; }
+.qd-note-item:hover { background: var(--surface-hover); }
+.qd-note-item svg { flex: none; color: var(--text-3); }
+.qd-note-item span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qd-note-item small { flex: none; color: var(--accent); font-size: 11px; }
+.qd-note-item.on svg { color: var(--accent); }

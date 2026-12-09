@@ -1,5 +1,5 @@
 /*
- * Lixeira do COGITO (1.0-e): livros, notas e campanhas excluídos. Restaurar devolve ao lugar com o mesmo id; esvaziar manda
+ * Lixeira do COGITO (1.0-e): livros, notas, quadros e campanhas excluídos. Restaurar devolve ao lugar com o mesmo id; esvaziar manda
  * tudo para a lixeira do sistema (com confirmação). Nada sai daqui sozinho.
  */
 import { useCallback, useEffect, useState } from 'react';
@@ -40,7 +40,7 @@ export function Lixeira() {
   return (
     <div className="arq arq-lixeira">
       <div className="home-head">
-        <div><h2>Lixeira</h2><p className="muted">Livros, notas e campanhas excluídos. Ficam aqui até você restaurar ou esvaziar.</p></div>
+        <div><h2>Lixeira</h2><p className="muted">Livros, notas, quadros e campanhas excluídos. Ficam aqui até você restaurar ou esvaziar.</p></div>
         {!!items?.length && <button type="button" className="btn danger" onClick={() => { void empty(); }}><Trash2 size={15} /> Esvaziar lixeira</button>}
       </div>
       {items && !items.length && <p className="arq-empty">A lixeira está vazia.</p>}
