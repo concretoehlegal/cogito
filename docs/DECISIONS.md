@@ -273,4 +273,14 @@ Cada decisão tem contexto, decisão, alternativas e estado. **Aprovada** = o do
      fonte do Obsidian): o `.md` fica exatamente como foi digitado. O editor visual depende do Markdown ida e volta (1.1-f).
   3. Nota criada fora do app (sem cabeçalho): o app a lê como está e só escreve o cabeçalho curto com o id quando ela é
      editada e gravada dentro do app.
+- **Detalhes da 1.1-d, Quadros (aprovados em 2026-12-09):**
+  1. **Cartão de nota ligado ao `.md`:** o cartão guarda só o id da nota e mostra o nome e o começo do texto, sempre
+     atualizados; dois cliques abrem a nota. O texto existe num lugar só. Uma nota pode estar em vários quadros; nota
+     excluída deixa o cartão com o aviso "nota não encontrada" (restaurar a nota o religa).
+  2. **Cartões simples** continuam existindo, com o texto guardado no `quadro.json` (como um post-it). "Transformar em
+     nota" cria o `.md` nas Memórias e troca o cartão por um cartão ligado a ela.
+  3. **Painel "Notas"** à direita do quadro: lista com busca; arrastar para o quadro ou clicar para pôr no centro da
+     tela; as notas que já estão no quadro aparecem marcadas.
+  4. **`[[links]]` nos cartões simples levam às notas das Memórias** (abrem; se não existir, criam), como dentro das
+     Memórias. Ligação entre cartões do mesmo quadro é com as setas.
 - **Volta atrás:** cada etapa é um passo próprio; formatos novos só em pastas novas.

@@ -19,7 +19,7 @@ export function Lixeira() {
   const restore = async (it: TrashItem) => {
     try {
       const r = await api.trashRestore(it.entry);
-      toast(`${KIND_LABEL[r.kind]} ${r.kind === 'livro' ? 'restaurado' : 'restaurada'}: ${r.title}.`, 'ok');
+      toast(`${KIND_LABEL[r.kind]} ${r.kind === 'livro' || r.kind === 'quadro' ? 'restaurado' : 'restaurada'}: ${r.title}.`, 'ok');
       say(`Restaurado: ${r.title}`);
       await Promise.all([load(), refreshBooks(), refreshObjects()]);
     } catch (e) { toast(errorText(e), 'error'); }

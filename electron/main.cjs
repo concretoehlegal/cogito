@@ -14,6 +14,7 @@ const { Readable } = require('node:stream');
 const { createPlanner } = require('./planner.cjs');
 const { createWorkspace } = require('./core/workspace.cjs');
 const { createNotes } = require('./core/notes.cjs');
+const { createBoards } = require('./core/boards.cjs');
 const { createBackup10 } = require('./core/backup10.cjs');
 const { createSettings } = require('./core/settings.cjs');
 const { isRiskyFile } = require('./core/risky.cjs');
@@ -30,6 +31,7 @@ protocol.registerSchemesAsPrivileged([
 
 let DATA, BOOKS, LIB, TRASH, RECOVERY, FONTS;
 let planner = null;
+let boards = null;
 let workspace = null;
 let settings = null;
 let win = null;
@@ -264,7 +266,7 @@ const MIME = {
 // deles fosse aberto como página (um SVG com script, um anexo .html), rodaria com o acesso do app: esta política o
 // deixa isolado e sem scripts (sandbox) e impede o navegador de adivinhar outro tipo de arquivo (1.1-a).
 const USER_FILE = { 'Content-Security-Policy': "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'self' data:; sandbox", 'X-Content-Type-Options': 'nosniff' };
-const USER_ROUTES = new Set(['__img', '__ref', '__lib', '__font', '__plan']);
+const USER_ROUTES = new Set(['__img', '__ref', '__lib', '__font', '__plan', '__quadro']);
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'";
 
 async function serveFile(file, request, extraHeaders = {}) {
@@ -309,6 +311,7 @@ function registerProtocol() {
       if (parts[0] === '__lib' && parts.length === 2) return serveFile(path.join(LIB, safeName(parts[1])), request, USER_FILE);
       if (parts[0] === '__font' && parts.length === 2) return serveFile(path.join(FONTS, safeName(parts[1])), request, USER_FILE);
       if (parts[0] === '__plan' && parts.length === 3) { const f = planner && planner.localFile(parts[1], parts[2]); return f ? serveFile(f, request, USER_FILE) : new Response('Não encontrado', { status: 404 }); }
+      if (parts[0] === '__quadro' && parts.length === 3) { const f = boards && boards.localFile(parts[1], parts[2]); return f ? serveFile(f, request, USER_FILE) : new Response('Não encontrado', { status: 404 }); }
       if (USER_ROUTES.has(parts[0])) return new Response('Não encontrado', { status: 404, headers: USER_FILE });
       const rel = parts.length ? path.join(...parts) : 'index.html';
       const file = path.resolve(DIST, rel);
@@ -425,7 +428,7 @@ function registerIpc() {
   handle('app:info', () => ({ dataDir: DATA, version: app.getVersion(), platform: process.platform }));
   handle('app:openDataFolder', async () => { await shell.openPath(DATA); });
   handle('app:showInFolder', (p) => { if (typeof p === 'string' && approvedExportPaths.has(p)) shell.showItemInFolder(p); });
-  handle('app:readyToClose', async () => { if (planner) await planner.flush().catch(() => {}); if (settings) await settings.flush().catch(() => {}); allowClose = true; if (win) win.close(); });
+  handle('app:readyToClose', async () => { if (planner) await planner.flush().catch(() => {}); if (boards) await boards.flush().catch(() => {}); if (settings) await settings.flush().catch(() => {}); allowClose = true; if (win) win.close(); });
   handle('app:setTheme', (theme) => {
     const t = theme === 'light' ? 'light' : 'dark';
     nativeTheme.themeSource = t;
@@ -661,6 +664,10 @@ if (!app.requestSingleInstanceLock()) {
     notes.register(handle);
     handle('notes:delete', (id) => workspace.trashObject('nota', id));
     handle('notes:openFolder', async () => { await fs.promises.mkdir(notes.paths.DIR, { recursive: true }); await shell.openPath(notes.paths.DIR); });
+    // Quadros (1.1-d): <dados>/Quadros/quadro-<id>/quadro.json, com as imagens ao lado.
+    boards = createBoards({ dataDir: DATA, getWin: () => win, dialog });
+    boards.register(handle);
+    handle('boards:delete', (id) => workspace.trashObject('quadro', id));
     // Configurações em arquivo (1.0-f): <dados>/.cogito/configuracoes.json; a interface lê ao abrir, antes de desenhar.
     settings = createSettings({ dataDir: DATA });
     settings.register(handle, ipcMain);

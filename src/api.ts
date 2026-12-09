@@ -1,10 +1,11 @@
 /* Ponte tipada com o processo principal (arquivos locais, diálogos e exportação). */
 import type { Book, BookMeta } from './model';
 import type { Plan, PlanMeta } from './game/types';
+import type { BoardDoc, BoardNode } from './core/board/model';
 
-/** Um livro ou campanha no registro de objetos (electron/core/workspace.cjs). */
-/** Tipos de objeto do registro: livros (Escrita), campanhas (RPG) e notas (Memórias, 1.1-c). */
-export type ObjectKind = 'livro' | 'campanha' | 'nota';
+/** Tipos de objeto do registro (electron/core/workspace.cjs): livros (Escrita), campanhas (RPG), notas (Memórias, 1.1-c)
+ *  e quadros (1.1-d). */
+export type ObjectKind = 'livro' | 'campanha' | 'nota' | 'quadro';
 export interface TrashItem { entry: string; id: string; kind: ObjectKind; title: string; trashedAt: number; legacy: boolean }
 
 export interface ObjectEntry {
@@ -28,6 +29,12 @@ export interface NoteEntry {
   /** Falso: nota criada fora do app, ainda sem o cabeçalho com o id. */
   hasHeader: boolean; tooBig: boolean; createdAt: number; updatedAt: number;
 }
+
+/** Peça de um quadro livre: as do motor e, nos cartões ligados a uma nota das Memórias, o id da nota (`note`). */
+export interface QuadroNode extends BoardNode { note?: string }
+/** Quadro livre (<dados>/Quadros/quadro-<id>/quadro.json). */
+export interface QuadroDoc extends BoardDoc<QuadroNode> { version: 1; name: string; createdAt: number; updatedAt: number }
+export interface QuadroMeta { id: string; name: string; createdAt: number; updatedAt: number; nodes: number; links: number; notes: number }
 
 export interface CogitoApi {
   info(): Promise<{ dataDir: string; version: string; platform: string }>;
@@ -97,6 +104,16 @@ export interface CogitoApi {
   notesOpenFolder(): Promise<void>;
   /** Exclui a nota (vai para a Lixeira do COGITO). */
   notesDelete(id: string): Promise<string>;
+  boardsList(): Promise<QuadroMeta[]>;
+  boardsLoad(id: string): Promise<QuadroDoc>;
+  boardsSave(board: QuadroDoc): Promise<{ savedAt: number }>;
+  boardsCreate(name?: string): Promise<QuadroMeta>;
+  boardsRename(id: string, name: string): Promise<QuadroMeta>;
+  /** Imagem arrastada ou colada: devolve o nome do arquivo na pasta imagens do quadro. */
+  boardsPutFile(id: string, name: string, bytes: Uint8Array): Promise<string>;
+  boardsPickImages(id: string): Promise<{ file: string; name: string }[]>;
+  /** Exclui o quadro (vai para a Lixeira do COGITO). */
+  boardsDelete(id: string): Promise<string>;
   planCreate(meta: { name: string; description?: string; icon?: string; color?: string }): Promise<PlanMeta>;
   planLoad(id: string): Promise<Plan>;
   planSave(plan: Plan): Promise<{ savedAt: number }>;
