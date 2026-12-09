@@ -17,6 +17,10 @@ Documentos/COGITO/
     arquivos/               imagens e capa da campanha
     backups/                cópias periódicas
   Memorias/<título>.md      notas em Markdown (1.1-c): uma por arquivo, só no primeiro nível (subpastas são ignoradas)
+  Quadros/<quadro-id>/      quadros livres (1.1-d)
+    quadro.json (+ .bak)    peças, ligações, visão e nome do quadro
+    imagens/img-<12 hex>.<ext>  imagens postas no quadro (até 25 MB cada)
+    backups/quadro-AAAAMMDD-HHMMSS.json  até 30 cópias, a cada 5 min de trabalho
   Biblioteca/               PDFs de consulta + biblioteca.json (títulos)
   Fontes/                   fontes do usuário
   Bestiario/fundos/         imagens de fundo do Bestiário (sem uso desde a 1.0; fica intocada — ADR-015)
@@ -72,6 +76,22 @@ texto em Markdown, com [[Outra nota]], [[Outra nota#Seção]] e [[Outra nota|ape
 - **Renomear** troca o nome do arquivo e atualiza os `[[links]]` das outras notas (comparando sem acento e sem
   maiúsculas; mantém `#seção` e `|apelido`), cada uma com gravação atômica e `.bak`.
 
+### Quadro (`Quadros/<quadro-id>/quadro.json`) — `electron/core/boards.cjs` (1.1-d)
+```
+{ version: 1, id: "quadro-<12 hex>", name, createdAt, updatedAt,
+  view: { x, y, zoom },
+  nodes: [ { id, type, x, y, w, h, text?, title?, color?, src?, note? } ],
+  links: [ { id, from, to, … } ] }   // mesmo formato de ligações do Planejador
+```
+- Tipos de peça: `nota` (cartão simples, texto Markdown no próprio `quadro.json`, com `[[links]]` para as Memórias),
+  `memoria` (cartão ligado a uma nota: guarda só `note`, o id da nota; título e começo do texto vêm do `.md`),
+  `texto`, `caixa`, `moldura` e `imagem` (`src` = nome do arquivo em `imagens/`).
+- Cartão de nota cuja nota não existe mais mostra "nota não encontrada" e não perde o id: restaurar a nota da
+  Lixeira religa o cartão.
+- Leitura tolerante (`normalizeBoard`): campos desconhecidos são mantidos; peças e ligações sem `id` são descartadas;
+  se o `quadro.json` estiver ilegível, abre o `.bak`.
+- Imagens são servidas à interface por `cogito://app/__quadro/<quadro-id>/<arquivo>`, só com nomes `img-<12 hex>.<ext>`.
+
 ### Ids
 Gerados no processo principal: prefixo + aleatório (`livro-<12 hex>`, `plano-<…>`); validados por `^[A-Za-z0-9_-]{4,60}$`.
 Já são estáveis e independentes do nome — a base do registro de objetos.
@@ -94,11 +114,11 @@ interface ObjectEntry {
 }
 ```
 - Guardado em `Documentos/COGITO/.cogito/indice.json` (arquivo novo, nunca substitui dados do usuário). Pode ser apagado:
-  é reconstruído varrendo `Livros/`, `Planejador/` e `Memorias/`.
+  é reconstruído varrendo `Livros/`, `Planejador/`, `Memorias/` e `Quadros/`.
 - Estado do usuário que não está nos arquivos (favorito, último acesso) fica em `Documentos/COGITO/.cogito/estado.json`
   para acompanhar a pasta em backups.
 - Referências internas: `cogito://obj/<id>`; renomear ou mover não quebra (1.1).
-- **Feito na 1.0-e** (`electron/core/workspace.cjs`): cada entrada do índice tem `id`, `kind` (`livro`, `campanha` e, desde a 1.1-c, `nota`, do módulo `quadro`),
+- **Feito na 1.0-e** (`electron/core/workspace.cjs`): cada entrada do índice tem `id`, `kind` (`livro`, `campanha` e, do módulo `quadro`, `nota` desde a 1.1-c e `quadro` desde a 1.1-d),
   `module`, `title`, `path`, `createdAt`, `updatedAt` e `formatVersion`; `favorite` e `openedAt` vêm do `estado.json`.
   `tags`, `archived`, `trashedAt`, `refs` e `sync` ainda não existem. Itens excluídos não entram no índice: ficam na
   `Lixeira/` com a ficha ao lado.

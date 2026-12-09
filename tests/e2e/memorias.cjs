@@ -27,7 +27,7 @@ const fail = setTimeout(() => { console.log(res.join('\n')); console.error('temp
   // a lista monta antes de ler as notas: espera as linhas
   await win.click('.shell-nav-item[data-nav="quadro"]'); await win.waitForSelector('.notes .note-row', { timeout: 5000 }).catch(() => {});
   ok('balão Quadro abre a lista de notas', await win.locator('.note-row').count() === 1);
-  ok('Quadros aparece desligado com a versão', await win.locator('.hub-seg button[data-tab="quadros"]').isDisabled() && (await win.locator('.hub-seg button[data-tab="quadros"]').textContent()).includes('1.1'));
+  ok('Quadros aparece ligado ao lado das Memórias', await win.locator('.hub-seg button[data-tab="quadros"]').isEnabled() && !(await win.locator('.hub-seg button[data-tab="quadros"]').textContent()).includes('1.1'));
   ok('nota de fora aparece com trecho', (await win.locator('.note-row .note-excerpt').textContent()).includes('Escrita fora do app'));
 
   // Nova nota: nome e texto com [[ sugerindo a nota existente.

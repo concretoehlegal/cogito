@@ -10,11 +10,16 @@ Para baixar, use a página de [Releases](../../releases).
   pasta `Documentos\COGITO\Memorias`, que também abre no Bloco de Notas. Escreva e veja formatado (`Ctrl+E`), ligue
   notas com `[[` (o app sugere os nomes), veja quem cita a nota no painel **Ligações**, use etiquetas e busque sem se
   preocupar com acentos. Renomear uma nota atualiza os links nas outras. As notas entram em Recentes, Favoritos,
-  Lixeira e nas abas de documento. Os **Quadros** livres chegam na próxima etapa.
+  Lixeira e nas abas de documento.
+- **Quadros**: quadros infinitos livres, ao lado das Memórias (seletor **Memórias / Quadros** na área). Ponha
+  cartões, textos, caixas, molduras e imagens e ligue tudo com setas. Arraste uma nota do painel **Notas** (ou clique
+  nela) e ela vira um cartão que mostra o título e o começo do texto; dois cliques abrem a nota. Cartões simples
+  aceitam `[[links]]` para as notas e podem virar nota com **Transformar em nota**. Cada quadro é uma pasta em
+  `Documentos\COGITO\Quadros` e entra em Recentes, Favoritos, Lixeira e nas abas de documento.
 
 ### Por dentro
-- **Motor de quadro**: o quadro infinito do Planejador virou uma peça comum do app, que os Quadros do pilar
-  **Quadro e Memórias** vão usar. Nada muda nas campanhas.
+- **Motor de quadro**: o quadro infinito do Planejador virou uma peça comum do app, usada pelos Quadros e pelo
+  Planejador. Nada muda nas campanhas.
 - **Editor atualizado** (TipTap 3): corrige um aviso de segurança do editor antigo e prepara a importação de
   documentos. Os livros abrem e são gravados exatamente como antes.
 - **Anexos mais seguros**: abrir um anexo que roda um programa (`.exe`, `.bat`, scripts, atalhos, planilhas com macro…)

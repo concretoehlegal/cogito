@@ -31,11 +31,16 @@ rolagem e os dados) é uma **extensão**: liga e desliga em ⚙ Configurações 
 começa com ela ligada; numa instalação nova ela vem desligada. Desligar só esconde: nenhuma campanha ou livro é
 apagado, e livros com blocos de RPG continuam abrindo e exportando iguais. Religar mostra tudo de novo.
 
-## Quadro e Memórias: as notas
+## Quadro e Memórias
 
-**Quadro** (no balão do alto) ou o planeta **Quadro e Memórias** na Início abrem as **Memórias**: notas em Markdown,
+**Quadro** (no balão do alto) ou o planeta **Quadro e Memórias** na Início abrem a área, com um seletor **Memórias /
+Quadros** à direita do título.
+
+### Memórias: as notas
+
+As **Memórias** são notas em Markdown,
 cada uma um arquivo `.md` em `Documentos\COGITO\Memorias`, que você também pode abrir e editar no Bloco de Notas ou em
-outro editor. Os **Quadros** livres chegam na próxima etapa da 1.1 e aparecem desligados por enquanto.
+outro editor.
 
 - **Nova nota** cria "Nova nota"; troque o nome no título (Enter ou sair do campo). **Abrir pasta** mostra a pasta no
   Windows. Busca sem acento no nome, no texto e nas etiquetas; clique numa etiqueta para filtrar.
@@ -51,14 +56,34 @@ outro editor. Os **Quadros** livres chegam na próxima etapa da 1.1 e aparecem d
 - Se você editar uma nota fora do COGITO enquanto ela está aberta aqui, o que você escreveu no app não se perde: vai para
   uma nota "(conflito …)", e um aviso oferece abri-la.
 
+### Quadros
+
+Um **quadro** é uma tela infinita para organizar ideias. Cada um é uma pasta em `Documentos\COGITO\Quadros`.
+
+- **Novo quadro** cria e abre um quadro; troque o nome no título, no alto. Na lista, o menu `…` tem Abrir, Renomear,
+  Duplicar e Excluir (vai para a Lixeira); a estrela favorita, e os quadros entram em Recentes e nas abas de documento.
+- **Ferramentas** (à esquerda): **Mover** (`V`), **Texto** (`T`, clique e escreva), **Caixa** (`B`, arraste para
+  desenhar), **Cartão**, **Moldura** (o que fica dentro anda junto), **Imagem** (também dá para arrastar ou colar
+  imagens), zoom e **Enquadrar tudo**. Dois cliques no fundo criam um cartão.
+- **Cartão simples**: dois cliques para escrever, em Markdown. `[[Nome da nota]]` vira link: clicar abre a nota das
+  Memórias (ou a cria, se ainda não existe). Com o cartão selecionado, **Transformar em nota** (painel da direita)
+  cria uma nota com o texto e põe no lugar um cartão de nota.
+- **Painel Notas** (botão **Notas** no alto): busque e **arraste uma nota para o quadro**, ou clique nela para pô-la no
+  centro. Vira um **cartão de nota**, que mostra o título e o começo do texto e se atualiza quando a nota muda; dois
+  cliques abrem a nota. As notas que já estão no quadro aparecem marcadas com "no quadro". Se a nota for excluída, o
+  cartão avisa "nota não encontrada"; restaurá-la da Lixeira religa o cartão.
+- **Setas**: passe o mouse numa peça e arraste uma das bolinhas até outra peça.
+- Atalhos: `Ctrl+Z`/`Ctrl+Y` desfazem e refazem, `Ctrl+A` seleciona tudo, `Ctrl+D` duplica, `Delete` apaga, as setas
+  empurram (com `Shift`, mais longe) e `Esc` volta ao Mover. O quadro é gravado sozinho, com cópias automáticas.
+
 ## Arquivos: Recentes e Favoritos
 
 **Arquivos**, no balão do alto, tem três seções num seletor em balão, à direita do título: **Recentes** lista os livros,
-notas e campanhas abertos por último neste computador; **Favoritos**, os marcados com a **estrela** — nos cartões de livro e
-nas linhas de notas e campanhas. Um clique abre o documento na aba dele. Campanhas só aparecem com o RPG ligado. Favoritos e
+notas, quadros e campanhas abertos por último neste computador; **Favoritos**, os marcados com a **estrela** — nos cartões de livro e
+nas linhas de notas, quadros e campanhas. Um clique abre o documento na aba dele. Campanhas só aparecem com o RPG ligado. Favoritos e
 recentes ficam em `Documentos\COGITO\.cogito` e acompanham a pasta numa cópia de segurança.
 
-**Lixeira**: excluir um livro, nota ou campanha move a pasta (ou o arquivo `.md`) para `Documentos\COGITO\Lixeira`. Ali dá para
+**Lixeira**: excluir um livro, nota, quadro ou campanha move a pasta (ou o arquivo `.md`) para `Documentos\COGITO\Lixeira`. Ali dá para
 **Restaurar** (volta igual, no mesmo lugar) ou **Esvaziar lixeira** (com confirmação; os itens vão para a lixeira do
 Windows). Nada sai da lixeira sozinho.
 
@@ -69,7 +94,7 @@ ganha "(cópia)" no nome.
 
 O app sempre abre na **Início**: uma constelação com o **Cogito** — o mascote, um olho em pixel art com bracinhos e
 perninhas — no centro e um **planeta** para cada área, ligado a ele por linhas tracejadas. **Escrita** abre a lista de
-livros, **Quadro e Memórias** as notas e **RPG** (extensão) a lista de campanhas. **Finanças** e **Editor de imagens**
+livros, **Quadro e Memórias** as notas e os quadros e **RPG** (extensão) a lista de campanhas. **Finanças** e **Editor de imagens**
 aparecem apagados, com a versão em que chegam (1.2 e 1.3); clicar neles só avisa isso.
 
 O Cogito segue o mouse com o olhar, pisca, aponta para o planeta sob o mouse, sorri e pula ao abrir uma área, faz cara
@@ -133,6 +158,7 @@ Documentos\COGITO
 │   └─ backups\          cópias automáticas com data e hora
 ├─ Planejador\           campanhas do Planejador (quadro, imagens e cópias automáticas)
 ├─ Memorias\             suas notas, uma por arquivo .md (abrem em qualquer editor de texto)
+├─ Quadros\              seus quadros (quadro.json, imagens e cópias automáticas)
 ├─ Biblioteca\           PDFs de consulta, independentes dos livros (NÃO entram na exportação)
 ├─ Fontes\               fontes suas (ex.: Bree Serif Bold para os capítulos)
 └─ .cogito\              arquivos do próprio app: suas preferências (configuracoes.json), favoritos e recentes

@@ -35,5 +35,8 @@ Volta atrás: como os formatos não mudam, a 0.17 continua abrindo os mesmos liv
   criada ao fazer a primeira nota. Notas que o usuário já tenha posto lá são lidas como estão; o cabeçalho com o id só
   entra quando a nota é editada no app (a versão anterior fica em `.cogito/bak-memorias/`). Volta atrás: a 1.0 ignora a
   pasta `Memorias`, e as notas continuam legíveis em qualquer editor de texto.
+- **1.1-d (feito):** pasta nova `Quadros/` (um `quadro.json` por quadro, com `.bak` e cópias em `backups/`). Sem
+  migração: nada existente muda, e as campanhas do Planejador ficam onde estão. Cartões de nota guardam só o id da
+  nota; o texto continua no `.md`. Volta atrás: a 1.0 e a 1.1-c ignoram a pasta `Quadros`.
 - **1.1+:** documentos do Writer fora do formato "livro" (documento simples) — novo tipo, sem converter os livros.
 - **Mudança de pasta** (espaço de trabalho): só com ferramenta própria, cópia de segurança e aprovação.

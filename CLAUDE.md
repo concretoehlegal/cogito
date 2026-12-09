@@ -66,8 +66,9 @@ Antes de entregar qualquer mudança: `npm run typecheck && npm run lint && npm t
 - `electron/core/workspace.cjs` — registro de objetos, favoritos, recentes, lixeira própria, duplicar;
   `electron/core/backup10.cjs` — cópia de segurança antes da 1.0; `electron/core/settings.cjs` — configurações em arquivo;
   `electron/core/risky.cjs` — anexos que pedem confirmação antes de abrir; `electron/core/notes.cjs` — notas das Memórias
-  (`Memorias\<título>.md`, cabeçalho YAML, renomear atualiza `[[links]]`).
-- `src/core/board/` — motor de quadro (quadro infinito, ligações, `[[links]]`, estado com desfazer), usado pelo Planejador.
+  (`Memorias\<título>.md`, cabeçalho YAML, renomear atualiza `[[links]]`); `electron/core/boards.cjs` — Quadros
+  (`Quadros\<id>\quadro.json`, imagens, cópias).
+- `src/core/board/` — motor de quadro (quadro infinito, ligações, `[[links]]`, estado com desfazer), usado pelos Quadros e pelo Planejador.
 - `electron/preload.cjs` — a única ponte para a interface (`window.cogito`).
 - `src/store.ts` — estado do Escritor e preferências · `src/model.ts` — formato do livro.
 - `src/components`, `src/editor`, `src/export` — Escritor (futuro módulo Writer).
@@ -76,7 +77,8 @@ Antes de entregar qualquer mudança: `npm run typecheck && npm run lint && npm t
   ligadas, painel direito recolhível, configurações (`settings.ts`), conta e planos locais (`account.ts`,
   `entitlements.ts`, `plans.ts`). Não importa módulos.
 - `src/memorias/` — Memórias (lista, nota com Escrever/Ver, `[[` com sugestões, citado por), carregadas sob demanda.
-- `src/docTabs.ts` (abas de documento), `src/rpgBridge.ts` e `src/notesBridge.ts` (pontes para o RPG e as Memórias,
+- `src/quadros/` — Quadros (lista, tela do quadro, painel Notas, cartões de nota), carregados sob demanda.
+- `src/docTabs.ts` (abas de documento), `src/rpgBridge.ts`, `src/notesBridge.ts` e `src/boardsBridge.ts` (pontes para o RPG, as Memórias e os Quadros,
   carregados sob demanda) — composição do App.
 - `src/components/Home.tsx`, `Constellation.tsx`, `Cogito.tsx` + `src/lib/constellation.ts`, `src/lib/cogito.ts` — tela
   Início e o mascote (ADR-017; visual do ADR-019).

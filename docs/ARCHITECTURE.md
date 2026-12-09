@@ -99,7 +99,9 @@ Um módulo desligado não é carregado.
   gravação uma de cada vez), `Board.tsx` (o quadro infinito: zoom, laço, arrastar com guias, molduras, tamanho,
   ligações, Texto e Caixa de texto, imagens) e `board.css`. Conhece só as peças básicas (`texto`, `caixa`, `moldura`,
   `nota`, `imagem`); quem usa diz em `BoardSpec` como cada peça aparece, o que abrem os dois cliques e onde ficam as
-  imagens. O Planejador (`src/planner/Canvas.tsx`) já usa o motor; os Quadros do pilar (1.1-d) vão usar o mesmo. O
+  imagens. O Planejador (`src/planner/Canvas.tsx`) e os Quadros (1.1-d) usam o motor. Ganchos opcionais da 1.1-d:
+  `editInline` (dois cliques editam a peça no lugar), `onLink` (o que fazem os `[[links]]`) e `drop` (soltar dados de
+  outro painel no quadro). O
   motor não importa módulos (teste `tests/board.test.ts`). Os nomes das classes CSS (`plan-canvas`, `pc-*`, `pn-*`) vêm
   do Planejador e foram mantidos.
 - Memórias (1.1-c; ADR-021): `electron/core/notes.cjs` (pasta `Memorias`, cabeçalho YAML, conflito, renomear com
@@ -107,6 +109,12 @@ Um módulo desligado não é carregado.
   `src/memorias/` (`state.ts`: nota aberta e gravação; `links.ts`: funções puras de links, "citado por", busca e
   etiquetas; `NotesList.tsx`, `NoteScreen.tsx`, `memorias.css`), carregado sob demanda pela ponte `src/notesBridge.ts`
   (como o RPG). O Markdown leve (`src/core/markdown.ts` + `Markdown.tsx`) saiu do Planejador para o Core e serve aos dois.
+- Quadros (1.1-d; ADR-021): `electron/core/boards.cjs` (pasta `Quadros`, `quadro.json` com `.bak` e cópias, imagens,
+  pedidos `boards:*`, rota `cogito://app/__quadro/…`), registrado no `workspace.cjs` como tipo `quadro`. Na interface,
+  `src/quadros/` (`state.ts`: quadro aberto, gravação, cartões de nota; `BoardScreen.tsx`, `BoardsList.tsx`,
+  `quadros.css`), carregado sob demanda pela ponte `src/boardsBridge.ts`. Os Quadros leem e criam notas pelos pedidos
+  `notes:*` (não importam `src/memorias/`); abrir uma nota a partir do quadro passa pelo `App`, que injeta a função
+  de abrir documento (`setBoardDocOpener`).
 
 ### Referências entre objetos
 Cada objeto tem um id persistente (ex.: `livro-…`, `plano-…`). Referências internas usam `cogito://obj/<id>`, que não
